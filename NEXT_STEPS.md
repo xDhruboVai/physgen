@@ -199,7 +199,7 @@ python -m physgen card --root $R            # then copy card, stats/probes.csv, 
 
 Throughput on the laptop used so far (pilot scenes): about 12,500 pairs/hour with 4 workers; YCB meshes and moving cameras will
 slow it down, so measure on the first few hundred scenes. Run each split in a separate command (they resume). M2 is about 20k
-pairs, roughly 30,000+ clips and on the order of 45 GB of shards (estimate from 1.44 MB per clip), so check free disk first. Do not start M2 before 6C is pushed.
+pairs, roughly 30,000+ clips and on the order of 45 GB of shards (estimate from the pilot's 1.56 MB per clip on disk), so check free disk first. Do not start M2 before 6C is pushed.
 
 ### 6E. M2 baselines and write-up (stage 7)  (estimate 3-6 h)
 

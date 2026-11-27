@@ -98,6 +98,8 @@ dataset_root/
   manifest/clips.parquet               one row per clip (all metadata; nested fields as JSON)
   manifest/pairs.parquet               one row per (c0, violating) pair
   configs/<split>/s<seed>.json         full scene config incl. chosen violations
+  config-<split>.json                  the resolved generator config of each `generate` run
+  splits/heldout.json                  held-out asset ids, shapes, scenarios and subtypes
   stats/                               balance tables, probes.csv
   features/<model>-w<W>-s<S>/          optional backbone features + index.parquet
   logs/                                rejected attempts and errors per run
@@ -142,11 +144,12 @@ Measured with `tests/benchmark.py` and the generation logs:
 | Rendering (raster) | frames per second, 224 px, 4 motion-blur samples | 66 | 117 |
 | Rendering (Blender Cycles, 32 spp, OptiX, per-pass OIDN) | seconds per frame (+~1 s per call) | 1.5 | not yet measured |
 | Writing (JPEG q95) | clips per second, one core | 44 | 76.9 |
-| End to end (raster, 6 workers) | pairs per hour | ~6,300 (150 scenes in 216 s) | not yet measured |
+| End to end (raster) | pairs per hour | ~6,300 (6 workers, 150 scenes in 216 s) | ~12,300 (4 workers, 1,900 train scenes in 24 min) |
 | End to end (Blender, 1 worker) | seconds per scene (c0 + 3 violations) | ~245 | not yet measured |
-| Storage (JPEG q95) | MB per clip | 1.44 | 1.43 |
+| Storage (JPEG q95) | MB per clip, frames only (on disk with tar and JSON: about 1.6) | 1.44 | 1.43 |
 
-So the M1 pilot (~5k pairs) takes about an hour on this PC, and ~26 GB per 5k scenes.
+So the M1 pilot (~5k pairs) takes about an hour on the GTX 1050 Ti PC (2,900 raster scenes in 62 minutes, 1.28 s per scene)
+and about 0.76 s per scene on the RTX 5070 Laptop (1,900 train scenes in 24 minutes), and ~26 GB per 5k scenes.
 
 ## Baseline (doc section 10)
 
@@ -154,14 +157,14 @@ Frozen VideoMAE V2 encoder + trainable temporal head (`baseline/`). Features are
 backbone; the head sees one feature per 2 frames (tubelet) over the whole clip, assembled from the
 16-frame windows, and predicts {normal, c1, c2, c3} per time step.
 
-The pilot export uses stride 16 (non-overlapping windows) instead of the doc's stride 8: on the
-GTX 1050 Ti the encoder runs at ~3.8 windows/s, and the per-2-frame timeline keeps the same temporal
-resolution either way. Windows that end before a violating clip's onset are copied from its c0
-clip (identical frames, identical features). Use `--stride 8` on a faster GPU.
+The first pilot export (GTX 1050 Ti) used stride 16 (non-overlapping windows) instead of the doc's stride 8: the encoder
+ran at ~3.8 windows/s there, and the per-2-frame timeline keeps the same temporal resolution either way. On the
+RTX 5070 Laptop the stride-8 export of the pilot (10,176 clips) took 30 minutes. Windows that end before a violating clip's
+onset are copied from its c0 clip (identical frames, identical features).
 
 ```bash
-.venv/Scripts/python -m physgen export-features --root datasets/pilot --stride 16   # VideoMAE V2-Base
-.venv/Scripts/python -m baseline train --root datasets/pilot --out results/head [--pairwise]
+.venv/Scripts/python -m physgen export-features --root datasets/pilot --stride 8 --batch 16   # VideoMAE V2-Base (--stride 16 for the first pilot numbers)
+.venv/Scripts/python -m baseline train --root datasets/pilot --features OpenGVLab__VideoMAEv2-Base-w16-s8 --out results/head [--pairwise] [--seed N]
 .venv/Scripts/python -m baseline evaluate --root datasets/pilot --run results/head
 ```
 
