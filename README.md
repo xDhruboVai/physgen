@@ -29,8 +29,6 @@ python3.11 -m venv .venv            # Windows: py -3.11 -m venv .venv
 .venv/Scripts/python -m physgen fetch-assets          # restores exactly the assets in assets/manifest.json
 ```
 
-- A venv is optional: the code also runs on a global Python 3.12 install (tested with torch 2.11+cu128, transformers 5.24,
-  numpy 2.5, pandas 3.1); only the packages missing from `requirements.txt` need installing.
 - pybullet: on Linux `pip install pybullet`. On Windows there are no wheels and building needs MSVC;
   instead extract `pybullet-3.25-py311*.conda` from conda-forge (win-64) and copy its
   `Lib/site-packages/*` into `.venv/Lib/site-packages`, plus `zlib.dll` from conda-forge `libzlib`
