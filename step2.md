@@ -1,5 +1,8 @@
 # Step 2: continue the thesis dataset work on the new PC
 
+> **Status update:** stages 1-3 are done (stage 2 except the Blender split), stage 4 has code but no real run, stages 5-7 are open.
+> The current state, measurements and detailed remaining steps are in `NEXT_STEPS.md`; this file is the original plan.
+
 Instructions for Claude Code. The user cloned this repo on a PC with an RTX 3060 Ti or 4060 Ti
 (8 GB VRAM) and gave you the design doc PDF ("Physics-Violation Dataset Generator: Design and Data
 Documentation"). Work through the stages below without waiting for the user, except where it says
