@@ -34,7 +34,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
   download.blender.org) unpacked to `third_party/blender-4.2.23-windows-x64/` (git-ignored). It starts (`--version` works), but a
   Cycles/OptiX render on this GPU has **not been tried**.
 - Assets: `python -m physgen fetch-assets` restored all 243 manifest entries (Poly Haven textures/HDRIs, procedural patterns,
-  35 YCB meshes with VHACD collision hulls). Slow part: the YCB convex decomposition (about 10 minutes on one core).
+  35 YCB meshes with VHACD collision hulls). Slow part: downloading and convex-decomposing the YCB meshes, one mesh at a time on a single core (tens of minutes in total; it can be sped up by running `physgen.meshes.ycb_one` for different meshes in parallel processes).
 - VideoMAE V2 weights are downloaded by the code into `third_party/hf-cache/` (safetensors only, no repository code).
 
 ### Tests (all pass)
@@ -52,12 +52,12 @@ Blender speed and end-to-end numbers on this GPU were not measured.
 - Generated from commit `349f059` (every clip records it; `physgen/` has not changed since `7458069`), 4 workers,
   about 12,500 pairs/hour. `python -m physgen validate`: **10,176 clips, 7,276 pairs, 0 errors, 0 warnings**.
 - Counts vs `docs/pilot/dataset_card.md`: identical except two cells off by one clip (train class 2: 1,816 vs 1,817;
-  test_ood_scenario class 2: 141 vs 140), which is the renderer/GPU-dependent V6 visibility check. The missing 114 clips of
+  test_ood_scenario class 2: 141 vs 140); `step2.md` expects such small differences, because whether a subtle violation passes the V6 visibility check depends on rendered pixels (not investigated further). The missing 114 clips of
   the card's 10,290 are exactly the Blender `test_renderer` split.
-- `python -m physgen audit`: all binary probes (P1-P6) at 0.4998-0.5011, 4-class probes within 0.01 of the old values
+- `python -m physgen audit`: all binary probes (P1-P6) at 0.4998-0.5011, 4-class probes within 0.011 of the old values
   (`datasets/pilot/stats/probes.csv` vs `docs/pilot/probes.csv`). No shortcut found.
 - Data live in `datasets/pilot` (16 GB, not in git). It is a pure function of (seed, generator code, asset manifest), so it can
-  be regenerated with the commands in section 5A.
+  be regenerated with the commands in `step2.md` stage 2.
 
 ### Stride-8 baselines (stage 3)
 
@@ -87,7 +87,7 @@ laptop (or share the machine):
 - A simple guard that worked: a bash loop that starts the job in the background, polls
   `nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits` every 10-15 s, and `taskkill //F //T //PID <pid>` at
   79 °C or when `(Get-CimInstance Win32_Battery).BatteryStatus` is not 2 (AC), then waits for < 66 °C and restarts.
-- Use at most about 4-6 raster workers. Raster generation is CPU-bound (CPU at 80-97%), the GPU barely loads, yet it runs hot.
+- Use at most about 4-6 raster workers. During generation total CPU load was 70-97% (shared with another job), `nvidia-smi` showed almost no GPU use for the raster renderer, yet the GPU temperature still rose to 69-76 °C.
 - Do not commit changes under `physgen/` while a generation run is in progress: each clip records the generator commit and
   adds `-dirty` if `physgen/` has uncommitted changes. Changes elsewhere (baseline/, docs) do not matter.
 
@@ -102,7 +102,6 @@ laptop (or share the machine):
 ## 5. Practical notes and pitfalls
 
 - Console output on Windows can mangle "±" unless `PYTHONUTF8=1`; the files themselves are UTF-8.
-- When writing files from shell heredocs, avoid backslash escapes such as `\n` inside Python source; use an editor.
 - The Hugging Face cache warns about symlinks on Windows; harmless.
 - `baseline train --features` defaults to the stride-16 export name; for stride 8 pass
   `--features OpenGVLab__VideoMAEv2-Base-w16-s8` (the folder name under `datasets/<root>/features/`).
@@ -157,8 +156,9 @@ Things not yet verified in this code: the resume path after a mid-epoch pause, `
 
 ### 6C. Generator improvements (stage 5)
 
-1. **Subtype balance.** In the pilot, per-class subtype counts differ up to about 5x (e.g. c2: S2.2 742 / S2.3 726 vs S2.4 148 /
-   S2.6 179; c1: S1.1 721 vs S1.5 113 / S1.6 201). Counts are over all splits of the pilot. Required: per-class subtype counts within about 2x of each other. Mechanism in
+1. **Subtype balance.** In the pilot, per-class subtype counts differ up to about 5x (counts over all splits of the pilot; c2: S2.2 742 / S2.3 726 vs S2.4 148 /
+   S2.5 201 / S2.6 179; c1: S1.1 721 vs S1.6 201; S1.5 and S2.7 are held-out subtypes that exist only in
+   `test_ood_subtype`, so leave them out of this comparison). Required: per-class subtype counts within about 2x of each other. Mechanism in
    the code: `pipeline.generate_scene` draws, per class, a weighted random order of the allowed subtypes
    (`violations.subtypes` weights) and gives each subtype up to three tries, so subtypes that are often infeasible (S2.4 needs an
    airborne object, S2.5, S2.6, S1.6) lose. Proposed solution that keeps scenes a pure function of (seed, config): a command
@@ -199,11 +199,11 @@ python -m physgen card --root $R            # then copy card, stats/probes.csv, 
 
 Throughput on the laptop used so far (pilot scenes): about 12,500 pairs/hour with 4 workers; YCB meshes and moving cameras will
 slow it down, so measure on the first few hundred scenes. Run each split in a separate command (they resume). M2 is about 20k
-pairs, roughly 28k clips and about 40 GB of shards, so check free disk first. Do not start M2 before 6C is pushed.
+pairs, roughly 30,000+ clips and on the order of 45 GB of shards (estimate from 1.44 MB per clip), so check free disk first. Do not start M2 before 6C is pushed.
 
 ### 6E. M2 baselines and write-up (stage 7)  (estimate 3-6 h)
 
-Features at stride 8 for M2 (about 1.5 h for 28k clips on this GPU), frozen heads independent and pairwise with 3 seeds, the
+Features at stride 8 for M2 (the pilot took 30 minutes for 10,176 clips; expect about 1.5-2 h), frozen heads independent and pairwise with 3 seeds, the
 fine-tuned model from 6B (retrain on M2 if time allows; otherwise say it was the pilot's), all evaluated on every M2 split. Write
 in `results/README.md`: tables per split, breakdowns by class, subtype, severity, scenario, camera mode, short observations (what
 is hard, OOD and renderer gaps, effect of each ablation); turn the README "Pilot results" section into a general results
@@ -220,7 +220,7 @@ option C is 50k+).
 ### 6G. Final documentation
 
 Update `README.md` (results summary, performance table with Blender numbers), regenerate the dataset card for M2, update
-`docs/supervisor/*` numbers, keep `results/README.md` reproducible (commands at the bottom), and tag the release.
+`docs/supervisor/*` numbers, and keep `results/README.md` reproducible (commands at the bottom).
 
 ## 7. Where things are
 

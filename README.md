@@ -197,8 +197,9 @@ within one clip per cell, probes at chance). Frozen VideoMAE V2 + temporal head 
 | independent | 0.739 ± 0.014 | 0.762 ± 0.028 | 0.577 ± 0.014 | 0.385 ± 0.018 |
 | + pairwise loss | 0.773 ± 0.008 | 0.834 ± 0.011 | 0.601 ± 0.005 | 0.301 ± 0.014 |
 
-The pairwise loss improves detection and ranking and costs temporal localisation; difficulty follows the severity levels, and
-OOD splits (unseen objects, zero-shot subtypes) drop the most. Details: `results/README.md`, `results/pilot_s8_summary.md`.
+The pairwise loss improves detection and ranking and costs temporal localisation. Among the OOD splits, unseen objects and
+zero-shot subtypes are the hardest. Per-class, per-subtype and per-severity breakdowns are in each run's `metrics.md`; details
+in `results/README.md` and `results/pilot_s8_summary.md`.
 
 ## Known limits and open items
 
