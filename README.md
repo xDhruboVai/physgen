@@ -120,19 +120,19 @@ V4 minimum motion, V5 pre-onset identity, V6 visibility per severity, V7 energy,
 class/subtype counts (V10). `audit` writes balance tables and runs probes P1-P6 (logistic
 regression, grouped by scene) and P5b (interval duration, informational).
 
-## Measured performance (this PC: Ryzen 5 5600, GTX 1050 Ti 4 GB)
+## Measured performance (GTX 1050 Ti PC: Ryzen 5 5600, 4 GB; RTX 5070 Laptop PC: Ryzen AI 9 HX 370, 8 GB)
 
 Measured with `tests/benchmark.py` and the generation logs:
 
-| Stage | Metric | Measured |
-|---|---|---|
-| Simulation | c0 simulations per second, one core (64+16 frames, 960 Hz solver) | 5.3 |
-| Rendering (raster) | frames per second, 224 px, 4 motion-blur samples | 66 |
-| Rendering (Blender Cycles, 32 spp, OptiX, per-pass OIDN) | seconds per frame (+~1 s per call) | 1.5 |
-| Writing (JPEG q95) | clips per second, one core | 44 |
-| End to end (raster, 6 workers) | pairs per hour | ~6,300 (150 scenes in 216 s) |
-| End to end (Blender, 1 worker) | seconds per scene (c0 + 3 violations) | ~245 |
-| Storage (JPEG q95) | MB per clip | 1.44 |
+| Stage | Metric | GTX 1050 Ti PC | RTX 5070 Laptop PC |
+|---|---|---|---|
+| Simulation | c0 simulations per second, one core (64+16 frames, 960 Hz solver) | 5.3 | 8.4 |
+| Rendering (raster) | frames per second, 224 px, 4 motion-blur samples | 66 | 117 |
+| Rendering (Blender Cycles, 32 spp, OptiX, per-pass OIDN) | seconds per frame (+~1 s per call) | 1.5 | not yet measured |
+| Writing (JPEG q95) | clips per second, one core | 44 | 76.9 |
+| End to end (raster, 6 workers) | pairs per hour | ~6,300 (150 scenes in 216 s) | not yet measured |
+| End to end (Blender, 1 worker) | seconds per scene (c0 + 3 violations) | ~245 | not yet measured |
+| Storage (JPEG q95) | MB per clip | 1.44 | 1.43 |
 
 So the M1 pilot (~5k pairs) takes about an hour on this PC, and ~26 GB per 5k scenes.
 
