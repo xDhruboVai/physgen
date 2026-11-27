@@ -48,7 +48,9 @@ def fake_dataset(root, scenes=80, T=64, D=16, seed=0):
 
 
 def test_head_learns_synthetic_timeline():
-    with tempfile.TemporaryDirectory(dir=os.path.join(ROOT, "third_party", "tmp")) as root:
+    tmp_base = os.path.join(ROOT, "third_party", "tmp")
+    os.makedirs(tmp_base, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=tmp_base) as root:
         fake_dataset(root)
         out = os.path.join(root, "run")
         train.train(root, out, features="fake", epochs=25, pairwise=True)
