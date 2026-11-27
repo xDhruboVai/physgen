@@ -5,7 +5,19 @@ Every scene yields a physics-compliant clip (c0) and up to three violating clips
 seed (c1 shadow/lighting, c2 rigid-body mechanics, c3 causality), with exact frame-level onset
 and offset labels.
 
-All tools, assets and Python packages live on E: (`.venv`, `third_party/`, `assets/`).
+All tools, assets and Python packages live in the project folder (`.venv`, `third_party/`, `assets/`).
+
+## Project status
+
+| Milestone | State |
+|---|---|
+| M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine; the 30-scene Blender renderer split is still to be regenerated there |
+| Baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
+| Encoder fine-tuning ablation | Implemented and unit-tested (`baseline/finetune.py`), not yet run on real data |
+| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated, balancing not implemented |
+| M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
+
+**What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
 
 ## Setup on a new machine
 
@@ -17,6 +29,8 @@ python3.11 -m venv .venv            # Windows: py -3.11 -m venv .venv
 .venv/Scripts/python -m physgen fetch-assets          # restores exactly the assets in assets/manifest.json
 ```
 
+- A venv is optional: the code also runs on a global Python 3.12 install (tested with torch 2.11+cu128, transformers 5.24,
+  numpy 2.5, pandas 3.1); only the packages missing from `requirements.txt` need installing.
 - pybullet: on Linux `pip install pybullet`. On Windows there are no wheels and building needs MSVC;
   instead extract `pybullet-3.25-py311*.conda` from conda-forge (win-64) and copy its
   `Lib/site-packages/*` into `.venv/Lib/site-packages`, plus `zlib.dll` from conda-forge `libzlib`
@@ -160,13 +174,33 @@ camera mode. Thresholds are tuned on val. VideoMAE V2 weights (CC BY-NC 4.0) are
 built-in transformers VideoMAE model without running repository code (`tests/test_videomaev2.py`
 checks the mapping against an independent reference). Fine-tuning the encoder does not fit on a 4 GB GPU.
 
+End-to-end fine-tuning of the encoder (frozen vs fine-tuned ablation) is `baseline/finetune.py`: the last N ViT blocks
+are trained in bf16 with gradient checkpointing on frames read from the shards, same head, splits and metrics. It resumes
+from a checkpoint and can pause after a time limit (exit code 3):
+
+```bash
+.venv/Scripts/python -m baseline finetune --root datasets/pilot --out results/pilot_ft_u4 --unfreeze 4 --epochs 6 --max-minutes 80
+.venv/Scripts/python -m baseline.aggregate --out results/summary.md "frozen=results/pilot_s8_head_s?" "fine-tuned=results/pilot_ft_u4"
+```
+
+`baseline.aggregate` prints mean ± std over seeds per split. `tests/test_finetune.py` checks the split forward against the
+plain model, which blocks get gradients, the sharing of pre-onset windows, and that a training step reduces the loss.
+
 The real / AI-generated test set needs data collected by hand; see `docs/real_test_protocol.md`.
 
 ## Pilot results
 
-The M1 pilot dataset (`docs/pilot/dataset_card.md`) and baseline results (`results/README.md`):
-frozen VideoMAE V2 + temporal head reaches test_id AUROC 0.70-0.75 and segment F1@0.5 up to 0.38;
-difficulty follows the severity levels, and OOD splits drop as expected.
+The M1 pilot dataset (`docs/pilot/dataset_card.md`) and baseline results (`results/README.md`). The pilot was first built on
+a GTX 1050 Ti (stride 16, single seed) and then regenerated on an RTX 5070 Laptop (same seeds, `validate` 0 errors, counts
+within one clip per cell, probes at chance). Frozen VideoMAE V2 + temporal head at the doc's stride 8, 3 seeds, test_id:
+
+| Head | AUROC | Ranking acc | 4-class F1 | Segment F1@0.5 |
+|---|---|---|---|---|
+| independent | 0.739 ± 0.014 | 0.762 ± 0.028 | 0.577 ± 0.014 | 0.385 ± 0.018 |
+| + pairwise loss | 0.773 ± 0.008 | 0.834 ± 0.011 | 0.601 ± 0.005 | 0.301 ± 0.014 |
+
+The pairwise loss improves detection and ranking and costs temporal localisation; difficulty follows the severity levels, and
+OOD splits (unseen objects, zero-shot subtypes) drop the most. Details: `results/README.md`, `results/pilot_s8_summary.md`.
 
 ## Known limits and open items
 
