@@ -42,6 +42,16 @@ def infer(model, X, device, bs=256):
     return torch.cat(score).numpy(), torch.cat(viol).numpy(), torch.cat(cls).numpy()
 
 
+def tune_thresholds(Mv, sv, vv, cv, fps_slot):
+    """Thresholds tuned on val: clip decision (balanced accuracy) and frame decision (mean tIoU)."""
+    yv = (Mv["class"] > 0).to_numpy()
+    cands = np.quantile(sv, np.linspace(0.02, 0.98, 49))
+    thr_clip = float(max(cands, key=lambda t: 0.5 * ((sv > t)[yv].mean() + (sv <= t)[~yv].mean())))
+    thr_frame = float(max(np.linspace(0.2, 0.8, 13), key=lambda t: metrics.summarize(
+        metrics.predictions(Mv, sv, vv, cv, fps_slot, thr_clip, t)).get("mean_tiou", 0)))
+    return thr_clip, thr_frame
+
+
 def _val_metric(m):
     return 0.5 * m.get("auroc", 0) + 0.5 * m.get("segment_f1@0.5", 0)
 
@@ -91,12 +101,7 @@ def train(root, out, features=FEATURES, pairwise=False, epochs=60, lr=3e-4, scen
               f"segF1@0.5 {m.get('segment_f1@0.5', 0):.3f} tIoU {m.get('mean_tiou', 0):.3f}", flush=True)
     model.load_state_dict(best[2])
     sv, vv, cv = infer(model, Xv, device)
-    # thresholds tuned on val: clip decision (balanced accuracy) and frame decision (mean tIoU)
-    yv = (Mv["class"] > 0).to_numpy()
-    cands = np.quantile(sv, np.linspace(0.02, 0.98, 49))
-    thr_clip = float(max(cands, key=lambda t: 0.5 * ((sv > t)[yv].mean() + (sv <= t)[~yv].mean())))
-    thr_frame = float(max(np.linspace(0.2, 0.8, 13), key=lambda t: metrics.summarize(
-        metrics.predictions(Mv, sv, vv, cv, fps_slot, thr_clip, t)).get("mean_tiou", 0)))
+    thr_clip, thr_frame = tune_thresholds(Mv, sv, vv, cv, fps_slot)
     os.makedirs(out, exist_ok=True)
     torch.save(model.state_dict(), os.path.join(out, "model.pt"))
     run = dict(features=features, pairwise=pairwise, epochs=epochs, lr=lr, seed=seed, best_epoch=best[1],
@@ -115,7 +120,17 @@ def evaluate(root, run_dir, splits=None):
     model = TemporalHead(run["d_in"], run["slots"]).to(device)
     model.load_state_dict(torch.load(os.path.join(run_dir, "model.pt"), map_location=device))
     X, Y, M, fps_slot = data.load(root, run["features"], splits)
-    results, md = {}, [f"# Results: {os.path.basename(run_dir)}", "",
+
+    def scorer(sel):
+        return infer(model, X[sel], device)
+
+    return report(run_dir, run, M, fps_slot, scorer)
+
+
+def report(run_dir, run, M, fps_slot, scorer, title=None):
+    """Per-split metrics written to run_dir/metrics.{json,md}. scorer(sel) -> (clip score, slot prob, class
+    prob) for the rows of M selected by the boolean mask `sel`. Shared by the frozen and fine-tuned models."""
+    results, md = {}, [f"# Results: {title or os.path.basename(run_dir)}", "",
                        f"features `{run['features']}`, pairwise loss {run['pairwise']}, best epoch {run['best_epoch']}, "
                        f"thresholds clip {run['thr_clip']:.3f} / frame {run['thr_frame']:.2f}", ""]
     tables = []
@@ -123,7 +138,7 @@ def evaluate(root, run_dir, splits=None):
                               "test_ood_subtype", "test_renderer", "train") if s in set(M["split"])]:
         sel = (M["split"] == split).to_numpy()
         Ms = M[sel].reset_index(drop=True)
-        s, v, c = infer(model, X[sel], device)
+        s, v, c = scorer(sel)
         P = metrics.predictions(Ms, s, v, c, fps_slot, run["thr_clip"], run["thr_frame"])
         results[split] = dict(summary=metrics.summarize(P),
                               breakdown={k: t.reset_index().to_dict("records") for k, t in metrics.breakdown(P).items()})

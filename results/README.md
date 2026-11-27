@@ -51,6 +51,28 @@ Full tables: `pilot_head/metrics.md` (cross-entropy only) and `pilot_head_pairwi
   probe (0.35 vs 0.25) stays above chance even within one scenario: violations add image change after the
   onset, which a crude statistic can pick up. See `docs/supervisor/03_shortcut_audit.md`.
 
+## Pilot at the doc's stride 8 (new PC, 3 seeds)
+
+Same dataset regenerated from the same seeds on the RTX machine (`validate`: 0 errors; clip counts match the
+dataset card to within one clip per cell; shortcut probes unchanged, all at chance). Features at stride 8
+(`export-features --stride 8`, 30 min for 10,176 clips), heads trained with seeds 0, 1, 2. Full tables per
+split with standard deviations: `pilot_s8_summary.md`; per-run tables: `pilot_s8_head_s*/`, `pilot_s8_pairwise_s*/`.
+The `test_renderer` (Blender) split is not regenerated yet.
+
+test_id, mean ± std over 3 seeds (stride 16 = the single-seed numbers above):
+
+| Model | AUROC | Ranking acc | 4-class F1 | Mean tIoU | Seg F1@0.5 |
+|---|---|---|---|---|---|
+| independent, stride 8 | 0.739 ± 0.014 | 0.762 ± 0.028 | 0.577 ± 0.014 | 0.423 ± 0.018 | 0.385 ± 0.018 |
+| pairwise, stride 8 | 0.773 ± 0.008 | 0.834 ± 0.011 | 0.601 ± 0.005 | 0.375 ± 0.002 | 0.301 ± 0.014 |
+| independent, stride 16 | 0.698 | 0.717 | 0.526 | 0.405 | 0.379 |
+| pairwise, stride 16 | 0.751 | 0.805 | 0.577 | 0.359 | 0.291 |
+
+Observations: stride 8 gives +4 AUROC for the independent head and +2 for the pairwise head over stride 16
+(the stride-16 numbers are single runs, so the gain is only a rough guide), and the earlier conclusion holds: the pairwise loss improves detection and ranking (+3 AUROC, +7 ranking) and
+costs localisation (-8 points segment F1@0.5). The OOD ordering is unchanged (objects and zero-shot subtypes
+are hardest).
+
 ## Reproduce
 
 ```bash
