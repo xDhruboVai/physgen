@@ -179,7 +179,10 @@ class RasterRenderer:
 
     def __init__(self, cfg, lib):
         self.cfg, self.lib = cfg, lib
-        self.ctx = moderngl.create_standalone_context(require=430)
+        try:
+            self.ctx = moderngl.create_standalone_context(require=430)
+        except Exception:  # headless Linux (no display): fall back to EGL (e.g. Mesa llvmpipe)
+            self.ctx = moderngl.create_standalone_context(require=430, backend="egl")
         c = self.ctx
         self.prog = c.program(vertex_shader=VS, fragment_shader=FS)
         self.sprog = c.program(vertex_shader=SHADOW_VS, fragment_shader=SHADOW_FS)
