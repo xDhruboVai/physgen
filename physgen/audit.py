@@ -78,6 +78,8 @@ def validate(root):
     counts = clips.groupby(["split", "class"]).size().unstack(fill_value=0)
     print("clips per split and class:\n" + counts.to_string())
     print("pairs per subtype:\n" + pairs.groupby(["class", "subtype"]).size().to_string())
+    from . import balance, config
+    warnings += balance.imbalance_warnings(pairs, set(config.load(None)["splits"]["heldout_subtypes"]))
     for w in warnings:
         print("warning:", w)
     for e in errors[:50]:

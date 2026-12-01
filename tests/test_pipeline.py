@@ -98,6 +98,27 @@ def test_labels_validator_rejects_bad_offset():
     raise AssertionError("V8 accepted an offset beyond the clip")
 
 
+def test_balance_update_rule():
+    from physgen import balance
+    cnt = {"S2.2": 742, "S2.3": 726, "S2.4": 148, "S2.5": 201}
+    w = balance.update_weights(cnt, {})
+    assert w["S2.4"] > 1 > w["S2.2"] and all(0.1 <= v <= 20 for v in w.values())
+    assert balance.update_weights({"a": 1, "b": 10000}, {}, lo=0.1, hi=20)["a"] == 20  # clipped
+    assert balance.update_weights({"a": 0, "b": 10}, {})["a"] > 1                      # zero count is finite
+    assert balance.update_weights({"a": 5, "b": 5}, {"a": 3.0}) == {"a": 3.0, "b": 1.0}  # balanced: unchanged
+    assert balance.ratio(cnt) > 4 and balance.ratio({"a": 3, "b": 4}) < 2
+
+
+def test_balance_v10_warning_ignores_heldout_and_class3():
+    import pandas as pd
+    from physgen import balance
+    rows = [(1, "S1.1")] * 100 + [(1, "S1.2")] * 30 + [(1, "S1.5")] * 5 + [(3, "S3.1")] * 100 + [(3, "S3.4")] * 5
+    pairs = pd.DataFrame(rows, columns=["class", "subtype"])
+    msgs = balance.imbalance_warnings(pairs, {"S1.5"})
+    assert len(msgs) == 1 and "class 1" in msgs[0]
+    assert not balance.imbalance_warnings(pairs[pairs["subtype"] != "S1.2"], {"S1.5"})
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

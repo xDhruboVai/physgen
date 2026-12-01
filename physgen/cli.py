@@ -181,6 +181,11 @@ def cmd_audit(a):
     audit(a.root, probes=not a.no_probes)
 
 
+def cmd_balance(a):
+    from .balance import run
+    run(a.root, a.config, a.target_ratio, a.gamma, a.out)
+
+
 def cmd_card(a):
     from .card import write_card
     write_card(a.root)
@@ -237,6 +242,13 @@ def main(argv=None):
     au.add_argument("--root", default="dataset_root")
     au.add_argument("--no-probes", action="store_true")
     au.set_defaults(fn=cmd_audit)
+    ba = sub.add_parser("balance", help="suggest violations.subtypes weights from the subtype counts of a generated batch")
+    ba.add_argument("--root", default="dataset_root")
+    ba.add_argument("--config", help="config the batch was generated with (its current weights are the starting point)")
+    ba.add_argument("--target-ratio", type=float, default=2.0)
+    ba.add_argument("--gamma", type=float, default=0.7)
+    ba.add_argument("--out", help="write the weights as a YAML snippet")
+
     cd = sub.add_parser("card", help="write the dataset card (README.md) into the dataset root")
     cd.add_argument("--root", default="dataset_root")
     cd.set_defaults(fn=cmd_card)
@@ -248,5 +260,6 @@ def main(argv=None):
     ef.add_argument("--batch", type=int, default=8)
     ef.add_argument("--device", default="cuda")
     ef.set_defaults(fn=cmd_export_features)
+    ba.set_defaults(fn=cmd_balance)
     a = p.parse_args(argv)
     a.fn(a)

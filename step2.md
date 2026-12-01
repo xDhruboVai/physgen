@@ -2,6 +2,7 @@
 
 > **Status update:** stages 1-3 are done (stage 2 except the Blender split), stage 4 has code but no real run, stages 5-7 are open.
 > The current state, measurements and detailed remaining steps are in `NEXT_STEPS.md`; this file is the original plan.
+> The machine actually used is a laptop with an RTX 5070 (8 GB), not the RTX 3060 Ti / 4060 Ti named below.
 
 Instructions for Claude Code. The user cloned this repo on a PC with an RTX 3060 Ti or 4060 Ti
 (8 GB VRAM) and gave you the design doc PDF ("Physics-Violation Dataset Generator: Design and Data
