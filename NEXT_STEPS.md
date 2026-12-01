@@ -17,6 +17,32 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | 7. M2 baselines and write-up | **Not started** | |
 | Real / AI-generated test set | **Not started** | Needs people: `docs/real_test_protocol.md`. |
 
+## 1b. Work plan: rounds, owners, dependencies
+
+The six jobs of section 6 (6A-6E, and 6F as a separate item), in the order they can run. Jobs in the same round do not depend
+on each other and can run at the same time on different machines. K = Kaggle, C = Colab (a T4 GPU), PC = the laptop.
+Kaggle/Colab facts are in `docs/` notes and the Kaggle launcher `kaggle/`; Colab was not measured, it is inferred from Kaggle.
+
+| Round | Job | What | Owner | Where | Depends on |
+|---|---|---|---|---|---|
+| 1 | 1 | Blender `test_renderer` split on the pilot (30 scenes, 6A) | Gourob | K/C | pilot `configs/test_id/` |
+| 1 | 2 | Encoder fine-tuning ablation (6B) | Maidul | K/C | pilot shards (about 16 GB, uploaded) |
+| 1 | 3 | Generator fixes: subtype balance + OOD classes (6C) | Dhrubo | PC | nothing |
+| 2 | 4 | M2 raster generation, all splits except Blender (6D) | Dhrubo | PC | **3** (final weights pushed in `configs/full.yaml`) |
+| 3 | 5 | M2 Blender `test_renderer` split, 200 scenes (6D) | Aman | K/C | **4** (its `test_id` split: Blender replays the stored `test_id` scenes) and 3 |
+| 4 | 6 | M2 features, baselines, write-up (6E) | Dhrubo | PC | **4** and **5** (data); **2** (fine-tuning code, if the fine-tuned model is retrained on M2) |
+
+Why these places: raster generation needs a fast local GPU (Kaggle measured about 445 pairs/h, the laptop about 12,500/h), so
+job 4 cannot run on Kaggle/Colab. Blender with OptiX/CUDA works on a T4 (Kaggle: about 492 s per scene, so 200 scenes are about
+27 h; split them into `--start` ranges across sessions), so job 5 belongs there. The M2 shards (about 45 GB) do not fit
+Kaggle's 20 GB output, so job 6 stays on the PC.
+
+Unassigned and independent of every job: the real / AI-generated test set (6F, needs people, protocol in `docs/real_test_protocol.md`),
+and the final documentation (6G, after round 4).
+
+Rules for the laptop only: the thermal guard and dashboard (section 3) apply to the PC. They are not needed on Kaggle or Colab.
+Do not edit `physgen/` on the PC while a generation run is going (section 3); jobs 1, 2, 5 on K/C are not affected.
+
 ## 2. What was done and measured
 
 ### Machine and software (the machine this was run on)
@@ -84,7 +110,8 @@ laptop (or share the machine):
 - All long jobs here resume: `generate` skips committed scenes, `export-features` skips finished shards, `baseline finetune`
   resumes from `out/ckpt.pt` and has `--max-minutes` / `--stop-file` (exit code 3 means "paused, rerun the same command").
   So the pattern is: run, stop on heat or time, cool down, rerun the identical command.
-- A simple guard that worked: a bash loop that starts the job in the background, polls
+- Use `tools/guarded.py` (see README, "Running long jobs on a shared laptop") and the dashboard `tools/monitor.py`; limits used: pause CPU 75 C / GPU 83-84 C, resume CPU 70 C / GPU 74-76 C, hard limit 88 C. CPU boost was disabled (`powercfg ... PERFBOOSTMODE 0`) because it made the CPU spike 15 C in seconds; the original value was 2.
+- The older, manual version of such a guard: a bash loop that starts the job in the background, polls
   `nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits` every 10-15 s, and `taskkill //F //T //PID <pid>` at
   79 °C or when `(Get-CimInstance Win32_Battery).BatteryStatus` is not 2 (AC), then waits for < 66 °C and restarts.
 - Use at most about 4-6 raster workers. During generation total CPU load was 70-97% (shared with another job), `nvidia-smi` showed almost no GPU use for the raster renderer, yet the GPU temperature still rose to 69-76 °C.
@@ -161,12 +188,12 @@ Things not yet verified in this code: the resume path after a mid-epoch pause, `
    `test_ood_subtype`, so leave them out of this comparison). Required: per-class subtype counts within about 2x of each other. Mechanism in
    the code: `pipeline.generate_scene` draws, per class, a weighted random order of the allowed subtypes
    (`violations.subtypes` weights) and gives each subtype up to three tries, so subtypes that are often infeasible (S2.4 needs an
-   airborne object, S2.5, S2.6, S1.6) lose. Proposed solution that keeps scenes a pure function of (seed, config): a command
+   airborne object, S2.5, S2.6, S1.6) lose. **Implemented (tooling only, no calibration run yet):** `physgen/balance.py`, the command
    `python -m physgen balance --root <dir with a generated batch> [--target-ratio 2]` that reads the per-class subtype counts of
    the manifest and prints/writes updated `violations.subtypes` weights (multiplicative update, w <- w * (target/observed)^0.7,
    clipped to [0.1, 20]), then generate a 300-400 scene batch with `configs/full.yaml`, recalibrate, repeat 2-3 times, and put the
-   final weights in `configs/full.yaml`. Add a unit test for the update rule and a check in `validate` (V10) that warns when the
-   ratio exceeds 2. Notes: c3 has exactly one subtype per scenario (`sampler.SCENARIOS`), so c3 balance is controlled by the
+   final weights in `configs/full.yaml`. The unit tests (`test_balance_*` in `tests/test_pipeline.py`) and the V10 warning in `validate` exist. **Still to do:** the calibration
+   batches and the final weights in `configs/full.yaml`. Notes: c3 has exactly one subtype per scenario (`sampler.SCENARIOS`), so c3 balance is controlled by the
    scenario weights; held-out subtypes (S1.5, S2.7, S3.3) appear only in `test_ood_subtype`; keep defaults of `default.yaml`
    unchanged (the new weights go in `full.yaml`).
 2. **OOD classes.** In the pilot `test_ood_subtype` had no c3 because stack (the S3.3 scenario) was disabled; `configs/full.yaml`

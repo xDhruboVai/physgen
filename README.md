@@ -48,11 +48,22 @@ python3.11 -m venv .venv            # Windows: py -3.11 -m venv .venv
 .venv/Scripts/python -m physgen validate --root dataset_root
 .venv/Scripts/python -m physgen audit --root dataset_root
 .venv/Scripts/python -m physgen export-features --root dataset_root --model MCG-NJU/videomae-base
+.venv/Scripts/python -m physgen balance --root dataset_root --config configs/full.yaml --out weights.yaml   # subtype weights from a batch
 .venv/Scripts/python tests/test_pipeline.py
 ```
 
+The commands use `.venv/Scripts/python`; a global Python 3.12 with the same packages also works (the RTX 5070 Laptop
+run used no venv, see `NEXT_STEPS.md`).
+
 `generate` resumes: rerunning the same command skips scenes whose shard was committed.
 Disjoint `--start` ranges can run on several machines and be merged into one `dataset_root`.
+
+## Running long jobs on a shared laptop
+
+`tools/guarded.py` runs any command under a thermal/power guard (suspends the process tree when the CPU or GPU is hot, on battery
+or when RAM is nearly full, resumes when safe; hard limit 88 C): `python tools/guarded.py --name job1-<label> -- <command>`.
+`tools/monitor.py` serves a live dashboard (GPU/CPU temperature and usage, per-job progress from `tools/jobs.json`) on
+http://127.0.0.1:8765. `tools/wait_cool.py` blocks until the machine is cool. `kaggle/` holds the earlier Kaggle launcher and jobs.
 
 ## Options (every decision in the doc is a config switch)
 
@@ -131,7 +142,7 @@ are retried with other parameters or subtypes; each attempt is logged in `logs/`
 At generation: V1 stability, V2 penetration (5 mm), V3 visibility and readable size (14 px median),
 V4 minimum motion, V5 pre-onset identity, V6 visibility per severity, V7 energy, V8 labels.
 `validate` re-checks V5/V8 on the stored files, near-duplicates (V9), orphan shards and prints
-class/subtype counts (V10). `audit` writes balance tables and runs probes P1-P6 (logistic
+class/subtype counts (V10; it warns when the subtype counts of a class differ by more than 2x, held-out subtypes and class 3 excluded). `audit` writes balance tables and runs probes P1-P6 (logistic
 regression, grouped by scene) and P5b (interval duration, informational).
 
 ## Measured performance (GTX 1050 Ti PC: Ryzen 5 5600, 4 GB; RTX 5070 Laptop PC: Ryzen AI 9 HX 370, 8 GB)
@@ -211,7 +222,8 @@ in `results/README.md` and `results/pilot_s8_summary.md`.
 - S2.6 (mass inconsistency) is only detectable when the masses were observable earlier in the clip;
   results per subtype will show this. c3 strikers still react at `t_c` (doc 13, open item).
 - Some subtypes are rarely feasible in some scenarios (S2.4, S2.5, S2.6); check `validate` counts
-  and raise their weight in `violations.subtypes` if a quota matters.
+  and run `python -m physgen balance --root <batch> --config <cfg> --out weights.yaml`, which suggests updated
+  `violations.subtypes` weights from the counts of a generated batch (calibrate on 300-400 scenes, repeat 2-3 times).
 - `audit` P3 (4-class) and P5b sit above chance because c3 exists only in some scenarios and its
   interval is short by definition; P5 (onset only) should stay near chance.
 - The Blender backend approximates S1.6 by changing the light size per frame; with EEVEE, c1
