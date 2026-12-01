@@ -12,7 +12,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | 2. Reproduce the pilot (M1) | **Done except the Blender split** | 7 raster splits regenerated and validated. `test_renderer` (30 Blender scenes) not generated yet. |
 | 3. Pilot baselines at stride 8, 3 seeds | **Done** | Independent and pairwise heads, `results/pilot_s8_*`, summary in `results/README.md`. |
 | 4. Encoder fine-tuning ablation | **Code written and unit-tested, never run on real data** | `baseline/finetune.py`. No run yet, so memory use and epoch time are unknown. |
-| 5. Generator improvements (subtype balance, OOD classes) | **Not started** | Design proposed in section 6C. |
+| 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
 | 6. Milestone M2 data | **Not started** | |
 | 7. M2 baselines and write-up | **Not started** | |
 | Real / AI-generated test set | **Not started** | Needs people: `docs/real_test_protocol.md`. |
@@ -188,18 +188,24 @@ Things not yet verified in this code: the resume path after a mid-epoch pause, `
    `test_ood_subtype`, so leave them out of this comparison). Required: per-class subtype counts within about 2x of each other. Mechanism in
    the code: `pipeline.generate_scene` draws, per class, a weighted random order of the allowed subtypes
    (`violations.subtypes` weights) and gives each subtype up to three tries, so subtypes that are often infeasible (S2.4 needs an
-   airborne object, S2.5, S2.6, S1.6) lose. **Implemented (tooling only, no calibration run yet):** `physgen/balance.py`, the command
+   airborne object, S2.5, S2.6, S1.6) lose. **Done:** `physgen/balance.py`, the command
    `python -m physgen balance --root <dir with a generated batch> [--target-ratio 2]` that reads the per-class subtype counts of
    the manifest and prints/writes updated `violations.subtypes` weights (multiplicative update, w <- w * (target/observed)^0.7,
    clipped to [0.1, 20]), then generate a 300-400 scene batch with `configs/full.yaml`, recalibrate, repeat 2-3 times, and put the
-   final weights in `configs/full.yaml`. The unit tests (`test_balance_*` in `tests/test_pipeline.py`) and the V10 warning in `validate` exist. **Still to do:** the calibration
-   batches and the final weights in `configs/full.yaml`. Notes: c3 has exactly one subtype per scenario (`sampler.SCENARIOS`), so c3 balance is controlled by the
+   final weights in `configs/full.yaml`. The unit tests (`test_balance_*` in `tests/test_pipeline.py`) and the V10 warning in `validate` exist. **Calibration result (4 batches of 350 `full.yaml` train scenes, 2026-12-02):** class 1 / class 2 subtype-count ratio 3.4x / 9.1x
+   (pilot weights) -> 1.46x / 3.95x -> 1.27x / 2.30x -> **1.25x / 1.96x** (batch 4, both within the 2x target; `validate` 0 errors, 0
+   warnings). The weights that produced batch 4 are the final ones in `configs/full.yaml`. Each batch took about 11 min on the laptop.
+   The V10 warning can still fire on small OOD batches (40 scenes per split, scenarios restricted); it is meant for the train split. Notes: c3 has exactly one subtype per scenario (`sampler.SCENARIOS`), so c3 balance is controlled by the
    scenario weights; held-out subtypes (S1.5, S2.7, S3.3) appear only in `test_ood_subtype`; keep defaults of `default.yaml`
    unchanged (the new weights go in `full.yaml`).
 2. **OOD classes.** In the pilot `test_ood_subtype` had no c3 because stack (the S3.3 scenario) was disabled; `configs/full.yaml`
    enables it. Generate ~40 scenes of every OOD split with `configs/full.yaml` and confirm each split has all classes the design
    allows. Known by design: `projectile_bin` (held out for `test_ood_scenario`) has no c3 pair, so `test_ood_scenario` has c1/c2
    only; document that in the card.
+
+**OOD check result (40 scenes per OOD split, `full.yaml`, `validate` 0 errors):** pairs per class c1 / c2 / c3: test_ood_env 39 / 34 / 24,
+   test_ood_objects 40 / 28 / 20, test_ood_scenario 40 / 37 / **0** (by design: only `projectile_bin`, which has no c3), test_ood_subtype
+   34 / 30 / 11 (S1.5, S2.7 and S3.3; c3 now exists because stack is enabled). Document the missing c3 in `test_ood_scenario` in the M2 card.
 
 Do not edit `physgen/` while a generation run is going (section 3). Commit and push stage 5 before generating M2.
 

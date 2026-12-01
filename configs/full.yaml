@@ -6,3 +6,17 @@ camera:
 assets:
   meshes: [primitives, ycb]   # run `python -m physgen fetch-assets --ycb 35` first
   mesh_fraction: 0.4
+violations:
+  subtypes:   # calibrated with `python -m physgen balance` (calibration loop, 6C)
+    S1.1: 0.636
+    S1.2: 0.881
+    S1.3: 1.246
+    S1.4: 0.857
+    S1.6: 2.315
+    S2.1: 0.859
+    S2.2: 0.415
+    S2.3: 0.439
+    S2.4: 7.715
+    S2.5: 4.735
+    S2.6: 1.289
+    S2.8: 1.029
