@@ -29,11 +29,12 @@ def tree(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cpu-pause", type=float, default=75.0)
-    ap.add_argument("--cpu-resume", type=float, default=71.0)
-    ap.add_argument("--gpu-pause", type=float, default=80.0)
-    ap.add_argument("--gpu-resume", type=float, default=70.0)
+    ap.add_argument("--cpu-pause", type=float, default=85.0)
+    ap.add_argument("--cpu-resume", type=float, default=78.0)
+    ap.add_argument("--gpu-pause", type=float, default=83.0)
+    ap.add_argument("--gpu-resume", type=float, default=74.0)
     ap.add_argument("--ram-pause", type=float, default=88.0)
+    ap.add_argument("--cores", type=int, default=6, help="limit the job to the first N logical CPUs (0 = all)")
     ap.add_argument("--name", default="job")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
@@ -50,6 +51,11 @@ def main():
 
     job = subprocess.Popen(cmd, creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
     root = psutil.Process(job.pid)
+    if a.cores:
+        try:
+            root.cpu_affinity(list(range(a.cores)))  # children inherit it
+        except psutil.Error:
+            pass
     paused, pauses, why, start, peak = False, 0, "", time.time(), [0.0, 0.0]
 
     def write(status):
@@ -60,7 +66,7 @@ def main():
 
     try:
         while job.poll() is None:
-            time.sleep(1.0)
+            time.sleep(0.5)
             r = s.read()
             peak = [max(x or 0, y or 0) for x, y in zip(peak, (r["cpu_temp"], r["gpu_temp"]))]
             reasons = []
