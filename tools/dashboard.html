@@ -29,7 +29,9 @@ h1{font-size:20px;margin:0 0 4px}
 .badge{font-size:11px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);margin-left:8px;color:var(--mute)}
 .badge.running{color:var(--ok);border-color:var(--ok)}.badge.paused{color:var(--warn);border-color:var(--warn)}.badge.done{color:var(--cpu);border-color:var(--cpu)}
 .pb{height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden}.pb i{display:block;height:100%;background:var(--cpu);transition:width .5s}
-.pb i.running{background:var(--ok)}.pb i.paused{background:var(--warn)}
+.pb i.running{background:var(--ok)}
+.pb i.ind{width:100%!important;background:repeating-linear-gradient(45deg,var(--ok) 0 12px,transparent 12px 24px);background-size:34px 34px;animation:slide 1s linear infinite;opacity:.55}
+@keyframes slide{to{background-position:34px 0}}.pb i.paused{background:var(--warn)}
 canvas{width:100%;height:150px;display:block}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
@@ -102,11 +104,12 @@ async function tick(){
     if(gd.active){const p=gd.status==='paused';dot.style.background=p?'var(--warn)':'var(--ok)';
       $('jobtxt').textContent=p?`Job “${gd.name}” PAUSED by guard: ${gd.why}`:`Job “${gd.name}” running${gd.pauses?` (paused ${gd.pauses}× so far)`:''}`}
     else{dot.style.background='var(--mute)';$('jobtxt').textContent=gd.status==='finished'?`Last job “${gd.name}” finished`:'No guarded job running'}
+    const el=gd.active&&gd.started?Math.round((n.t-gd.started)/60):0;
     const fmt=s=>s==null?'':s>3600?(s/3600).toFixed(1)+' h left':Math.max(1,Math.round(s/60))+' min left';
     $('jobs').innerHTML=(d.jobs||[]).map((j,i)=>{const p=Math.min(100,j.done/j.total*100);
       return `<div class="job"><div class="jh"><span><span class="jt">${i+1}. ${j.title}</span><span class="badge ${j.status}">${j.status}</span></span>
-      <span class="jm">${j.done.toLocaleString()} / ${j.total.toLocaleString()} ${j.unit} · ${p.toFixed(0)}% · est. ${j.estimate}${j.eta?' · '+fmt(j.eta):''}${j.note?' · '+j.note:''}</span></div>
-      <div class="pb"><i class="${j.status}" style="width:${p}%"></i></div></div>`}).join('');
+      <span class="jm">${j.done.toLocaleString()} / ${j.total.toLocaleString()} ${j.unit} · ${p.toFixed(0)}% · est. ${j.estimate}${j.eta?' · '+fmt(j.eta):''}${(j.status==='running'||j.status==='paused')?' · running '+el+' min':''}${j.note?' · '+j.note:''}</span></div>
+      <div class="pb"><i class="${j.status}${(j.status==='running'&&j.done===0)?' ind':''}" style="width:${p}%"></i></div></div>`}).join('');
     const t1=n.t,t0=t1-1800,sel=k=>h.map(p=>[p.t,p[k]]);
     draw($('c1'),[{pts:sel('cpu_temp'),color:'--cpu',t0,t1},{pts:sel('gpu_temp'),color:'--gpu',t0,t1}],100,LIM);
     draw($('c2'),[{pts:sel('cpu_util'),color:'--cpu',t0,t1},{pts:sel('gpu_util'),color:'--gpu',t0,t1}],100,null);
