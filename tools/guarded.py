@@ -29,8 +29,8 @@ def tree(p):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cpu-pause", type=float, default=85.0)
-    ap.add_argument("--cpu-resume", type=float, default=78.0)
+    ap.add_argument("--cpu-pause", type=float, default=86.0)
+    ap.add_argument("--cpu-resume", type=float, default=82.0)
     ap.add_argument("--gpu-pause", type=float, default=83.0)
     ap.add_argument("--gpu-resume", type=float, default=74.0)
     ap.add_argument("--ram-pause", type=float, default=88.0)
