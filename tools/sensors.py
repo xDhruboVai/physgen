@@ -12,7 +12,7 @@ import psutil
 _PS_LOOP = (
     "while($true){ try { $s=(Get-Counter '\\Thermal Zone Information(*)\\Temperature' -ErrorAction Stop).CounterSamples;"
     " ($s | ForEach-Object { '{0}={1}' -f $_.InstanceName, $_.CookedValue }) -join ';' } catch { 'ERR' };"
-    " Start-Sleep -Milliseconds 1200 }"
+    " Start-Sleep -Milliseconds 300 }"
 )
 _NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
