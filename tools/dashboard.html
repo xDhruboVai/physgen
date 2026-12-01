@@ -41,7 +41,7 @@ canvas{width:100%;height:150px;display:block}
 <body>
 <main>
   <h1>Laptop health</h1>
-  <p class="sub">Hard limit 88 &deg;C. Guarded jobs pause themselves at 75 &deg;C (CPU) / 80 &deg;C (GPU) and resume when cool.</p>
+  <p class="sub">Hard limits: CPU 92 &deg;C, GPU 88 &deg;C. Guarded jobs pause themselves at 86 &deg;C (CPU) / 83 &deg;C (GPU) and resume when cool.</p>
 
   <div class="banner" id="job"><span class="dot"></span><span id="jobtxt">Waiting for data&hellip;</span></div>
 
@@ -58,7 +58,7 @@ canvas{width:100%;height:150px;display:block}
   </div>
 
   <div class="charts">
-    <div class="card"><div class="lab">Temperatures, last 30 min</div><canvas id="c1"></canvas><div class="legend"><span style="color:var(--cpu)">&#9632;</span> CPU &nbsp; <span style="color:var(--gpu)">&#9632;</span> GPU &nbsp; <span style="color:var(--lim)">- - 88 &deg;C limit</span></div></div>
+    <div class="card"><div class="lab">Temperatures, last 30 min</div><canvas id="c1"></canvas><div class="legend"><span style="color:var(--cpu)">&#9632;</span> CPU &nbsp; <span style="color:var(--gpu)">&#9632;</span> GPU &nbsp; <span style="color:var(--lim)">- - 92 &deg;C CPU limit</span></div></div>
     <div class="card"><div class="lab">Usage, last 30 min</div><canvas id="c2"></canvas><div class="legend"><span style="color:var(--cpu)">&#9632;</span> CPU &nbsp; <span style="color:var(--gpu)">&#9632;</span> GPU</div></div>
   </div>
 

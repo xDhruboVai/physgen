@@ -13,7 +13,7 @@ sys.path.insert(0, HERE)
 from sensors import Sensors  # noqa: E402
 
 PORT = 8765
-LIMIT = 88.0
+LIMIT = 92.0  # CPU hard limit (GPU stays under 88)
 S = Sensors()
 HIST = collections.deque(maxlen=900)  # 30 minutes at 2 s
 
