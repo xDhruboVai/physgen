@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "health-dashboard",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/monitor.py"],
+      "port": 8765
+    }
+  ]
+}

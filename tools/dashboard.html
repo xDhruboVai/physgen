@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop Health</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1b1a;--mute:#6d6c66;--line:#e3e1da;--ok:#1f8a4c;--warn:#c47a00;--bad:#c62828;--cpu:#2a62d9;--gpu:#8a3fd1;--lim:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a988f;--line:#32312d;--ok:#4cc27d;--warn:#f0a93a;--bad:#ff6b66;--cpu:#6c9bff;--gpu:#c392f5;--lim:#ff6b66}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:13px}
+.banner{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mute);flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.lab{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.big{font-size:34px;font-weight:650;font-variant-numeric:tabular-nums;margin:4px 0 2px}
+.unit{font-size:16px;color:var(--mute);font-weight:500}
+.meta{color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s,background .4s}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+canvas{width:100%;height:150px;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
+.legend{color:var(--mute);font-size:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Laptop health</h1>
+  <p class="sub">Hard limit 88 &deg;C. Guarded jobs pause themselves at 82 &deg;C (CPU) / 80 &deg;C (GPU) and resume when cool.</p>
+
+  <div class="banner" id="job"><span class="dot"></span><span id="jobtxt">Waiting for data&hellip;</span></div>
+
+  <div class="grid">
+    <div class="card"><div class="lab">GPU temperature</div><div class="big"><span id="gt">&ndash;</span><span class="unit"> &deg;C</span></div><div class="meta" id="gtm"></div><div class="bar"><i id="gtb"></i></div></div>
+    <div class="card"><div class="lab">GPU usage</div><div class="big"><span id="gu">&ndash;</span><span class="unit"> %</span></div><div class="meta" id="gum"></div><div class="bar"><i id="gub"></i></div></div>
+    <div class="card"><div class="lab">CPU temperature</div><div class="big"><span id="ct">&ndash;</span><span class="unit"> &deg;C</span></div><div class="meta" id="ctm"></div><div class="bar"><i id="ctb"></i></div></div>
+    <div class="card"><div class="lab">CPU usage</div><div class="big"><span id="cu">&ndash;</span><span class="unit"> %</span></div><div class="meta" id="cum"></div><div class="bar"><i id="cub"></i></div></div>
+  </div>
+
+  <div class="charts">
+    <div class="card"><div class="lab">Temperatures, last 30 min</div><canvas id="c1"></canvas><div class="legend"><span style="color:var(--cpu)">&#9632;</span> CPU &nbsp; <span style="color:var(--gpu)">&#9632;</span> GPU &nbsp; <span style="color:var(--lim)">- - 88 &deg;C limit</span></div></div>
+    <div class="card"><div class="lab">Usage, last 30 min</div><canvas id="c2"></canvas><div class="legend"><span style="color:var(--cpu)">&#9632;</span> CPU &nbsp; <span style="color:var(--gpu)">&#9632;</span> GPU</div></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+</main>
+<script>
+const LIM=88;
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function tone(t,pause){return t>=LIM-2?'--bad':t>=pause?'--warn':'--ok'}
+function setTemp(id,v,pause){
+  if(v==null){$(id).textContent='–';return}
+  $(id).textContent=v.toFixed(0);
+  const c=tone(v,pause);$(id).style.color='var('+c+')';
+  const b=$(id+'b');b.style.width=Math.min(100,v/LIM*100)+'%';b.style.background='var('+c+')';
+}
+function setPct(id,v){
+  $(id).textContent=v==null?'–':v.toFixed(0);
+  const b=$(id+'b');b.style.width=(v||0)+'%';
+}
+function draw(cv,series,max,limit){
+  const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  cv.width=w*dpr;cv.height=h*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,w,h);
+  const m={l:30,r:6,t:6,b:16},pw=w-m.l-m.r,ph=h-m.t-m.b;
+  const Y=v=>m.t+ph*(1-v/max);
+  g.font='11px system-ui';g.fillStyle=css('--mute');g.strokeStyle=css('--line');g.lineWidth=1;
+  for(let v=0;v<=max;v+=max/4){g.beginPath();g.moveTo(m.l,Y(v));g.lineTo(w-m.r,Y(v));g.stroke();g.fillText(Math.round(v),2,Y(v)+4)}
+  if(limit){g.save();g.setLineDash([5,4]);g.strokeStyle=css('--lim');g.beginPath();g.moveTo(m.l,Y(limit));g.lineTo(w-m.r,Y(limit));g.stroke();g.restore()}
+  for(const s of series){
+    g.strokeStyle=css(s.color);g.lineWidth=2;g.beginPath();let first=true;
+    s.pts.forEach(([t,v])=>{if(v==null)return;const x=m.l+pw*(t-s.t0)/(s.t1-s.t0);const y=Y(Math.min(v,max));first?g.moveTo(x,y):g.lineTo(x,y);first=false});
+    g.stroke();
+  }
+}
+async function tick(){
+  try{
+    const d=await (await fetch('/api/stats')).json(),n=d.now,h=d.hist,gd=d.guard;
+    setTemp('gt',n.gpu_temp,80);setTemp('ct',n.cpu_temp,82);setPct('gu',n.gpu_util);setPct('cu',n.cpu_util);
+    $('gtm').textContent=n.gpu_power!=null?`${n.gpu_power.toFixed(0)} W · ${n.gpu_clock.toFixed(0)} MHz`:'';
+    $('gum').textContent=n.gpu_mem_total?`VRAM ${(n.gpu_mem_used/1024).toFixed(1)} / ${(n.gpu_mem_total/1024).toFixed(1)} GB`:'';
+    $('ctm').textContent='ACPI thermal zone (hottest)';$('cum').textContent=`RAM ${n.ram_pct.toFixed(0)} %`;
+    const j=$('job'),dot=j.querySelector('.dot');
+    if(gd.active){const p=gd.status==='paused';dot.style.background=p?'var(--warn)':'var(--ok)';
+      $('jobtxt').textContent=p?`Job “${gd.name}” PAUSED by guard: ${gd.why}`:`Job “${gd.name}” running${gd.pauses?` (paused ${gd.pauses}× so far)`:''}`}
+    else{dot.style.background='var(--mute)';$('jobtxt').textContent=gd.status==='finished'?`Last job “${gd.name}” finished`:'No guarded job running'}
+    const t1=n.t,t0=t1-1800,sel=k=>h.map(p=>[p.t,p[k]]);
+    draw($('c1'),[{pts:sel('cpu_temp'),color:'--cpu',t0,t1},{pts:sel('gpu_temp'),color:'--gpu',t0,t1}],100,LIM);
+    draw($('c2'),[{pts:sel('cpu_util'),color:'--cpu',t0,t1},{pts:sel('gpu_util'),color:'--gpu',t0,t1}],100,null);
+    $('chips').innerHTML=[n.ac===false?'⚠ ON BATTERY':n.ac?'AC power':'',n.battery!=null?`Battery ${n.battery.toFixed(0)} %`:'',n.fresh?'Sensors OK':'⚠ Sensors stale']
+      .filter(Boolean).map(x=>`<span class="chip">${x}</span>`).join('');
+  }catch(e){$('jobtxt').textContent='Dashboard server not reachable'}
+}
+tick();setInterval(tick,2000);
+</script>
+</body>
+</html>
