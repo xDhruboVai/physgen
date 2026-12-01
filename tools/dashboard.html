@@ -32,7 +32,7 @@ canvas{width:100%;height:150px;display:block}
 <body>
 <main>
   <h1>Laptop health</h1>
-  <p class="sub">Hard limit 88 &deg;C. Guarded jobs pause themselves at 82 &deg;C (CPU) / 80 &deg;C (GPU) and resume when cool.</p>
+  <p class="sub">Hard limit 88 &deg;C. Guarded jobs pause themselves at 75 &deg;C (CPU) / 80 &deg;C (GPU) and resume when cool.</p>
 
   <div class="banner" id="job"><span class="dot"></span><span id="jobtxt">Waiting for data&hellip;</span></div>
 
@@ -82,7 +82,7 @@ function draw(cv,series,max,limit){
 async function tick(){
   try{
     const d=await (await fetch('/api/stats')).json(),n=d.now,h=d.hist,gd=d.guard;
-    setTemp('gt',n.gpu_temp,80);setTemp('ct',n.cpu_temp,82);setPct('gu',n.gpu_util);setPct('cu',n.cpu_util);
+    setTemp('gt',n.gpu_temp,80);setTemp("ct",n.cpu_temp,75);setPct('gu',n.gpu_util);setPct('cu',n.cpu_util);
     $('gtm').textContent=n.gpu_power!=null?`${n.gpu_power.toFixed(0)} W · ${n.gpu_clock.toFixed(0)} MHz`:'';
     $('gum').textContent=n.gpu_mem_total?`VRAM ${(n.gpu_mem_used/1024).toFixed(1)} / ${(n.gpu_mem_total/1024).toFixed(1)} GB`:'';
     $('ctm').textContent='ACPI thermal zone (hottest)';$('cum').textContent=`RAM ${n.ram_pct.toFixed(0)} %`;
