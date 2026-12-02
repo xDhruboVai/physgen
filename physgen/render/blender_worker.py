@@ -31,16 +31,27 @@ def main(job_path, clip_path, out_path):
     sc.render.fps = job["fps"]
     if cycles:
         prefs = bpy.context.preferences.addons["cycles"].preferences
+        used = "CPU"
         if r["device"] != "CPU":
-            prefs.compute_device_type = r["device"]
-            prefs.get_devices()
+            try:
+                prefs.compute_device_type = r["device"]
+                prefs.get_devices()
+            except TypeError as e:  # invalid device type for this Blender build
+                used = f"CPU (configured {r['device']}, invalid: {e})"
             for d in prefs.devices:
                 d.use = d.type == r["device"]
             sc.cycles.device = "GPU"
+            if used == "CPU":
+                on = [d.name for d in prefs.devices if d.use]
+                seen = [(d.name, d.type) for d in prefs.devices]
+                used = f"{r['device']} {on}" if on else f"CPU (configured {r['device']}, no {r['device']} device found: {seen})"
+        print("PHYSGEN_DEVICE physgen blender device:", used, flush=True)
         sc.cycles.samples = r["samples"]
         sc.cycles.use_denoising = r["denoise"]
         sc.cycles.seed = 0
         sc.cycles.use_animated_seed = False
+    else:
+        print("PHYSGEN_DEVICE physgen blender device: engine", r["engine"], flush=True)
     shutter, blur = job["shutter"], job["blur_samples"] > 1
     sc.render.use_motion_blur = blur
     sc.render.motion_blur_shutter = shutter

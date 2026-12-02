@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 
 import numpy as np
@@ -14,6 +15,8 @@ from .. import camera, shapes
 from . import common
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_SEEN = set()  # device lines already forwarded (once per distinct line per process, not per scene)
+TAG = "PHYSGEN_DEVICE "
 WORKER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "blender_worker.py")
 
 
@@ -87,6 +90,10 @@ class BlenderRenderer:
                  shadow_dir=track["shadow_dir"], sun_angle=angle, cam_eye=np.array(eyes), cam_quat=np.array(quats))
         res = subprocess.run([self.exe, "-b", "--factory-startup", "-noaudio", "-P", WORKER, "--",
                               os.path.join(prep["dir"], "job.json"), clip, out], capture_output=True, text=True)
+        for line in res.stdout.splitlines():
+            if line.startswith(TAG) and line not in _SEEN:
+                _SEEN.add(line)
+                print(line[len(TAG):], file=sys.stderr, flush=True)
         if res.returncode != 0 or not os.path.exists(out):
             raise RuntimeError(f"Blender failed ({res.returncode}):\n{res.stdout[-3000:]}\n{res.stderr[-3000:]}")
         lin = np.load(out)
