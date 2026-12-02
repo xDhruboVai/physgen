@@ -9,7 +9,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | Stage (from `step2.md`) | Status | Notes |
 |---|---|---|
 | 1. Setup of the new machine | **Done** | RTX 5070 Laptop (8 GB). Tests pass, benchmark in README. |
-| 2. Reproduce the pilot (M1) | **Done except the Blender split** | 7 raster splits regenerated and validated. `test_renderer` (30 Blender scenes) not generated yet. |
+| 2. Reproduce the pilot (M1) | **Done** | 7 raster splits regenerated and validated; the Blender `test_renderer` split (30 scenes) was regenerated on Kaggle on 2026-12-02 (6A). Baselines not yet re-evaluated on `test_renderer`. |
 | 3. Pilot baselines at stride 8, 3 seeds | **Done** | Independent and pairwise heads, `results/pilot_s8_*`, summary in `results/README.md`. |
 | 4. Encoder fine-tuning ablation | **Code written and unit-tested, never run on real data** | `baseline/finetune.py`. No run yet, so memory use and epoch time are unknown. |
 | 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
@@ -25,8 +25,8 @@ Kaggle/Colab facts are in `docs/` notes and the Kaggle launcher `kaggle/`; Colab
 
 | Round | Job | What | Owner | Where | Depends on |
 |---|---|---|---|---|---|
-| 1 | 1 | Blender `test_renderer` split on the pilot (30 scenes, 6A) | Gourob | K/C | pilot `configs/test_id/` |
-| 1 | 2 | Encoder fine-tuning ablation (6B) | Maidul | K/C | [private Kaggle dataset](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2), see `kaggle/JOB2.md` |
+| 1 | 1 | Blender `test_renderer` split on the pilot (30 scenes, 6A). **Done** 2026-12-02 | Gourob | K/C | pilot `configs/test_id/` |
+| 1 | 2 | Encoder fine-tuning ablation (6B) | Maidul | K/C | [private Kaggle dataset](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2), see `kaggle/JOB2.md` (copy as `job2_pilot.zip` in the shared Drive folder, README "Data downloads") |
 | 1 | 3 | Generator fixes: subtype balance + OOD classes (6C) | Dhrubo | PC | nothing |
 | 2 | 4 | M2 raster generation, all splits except Blender (6D) | Dhrubo | PC | **3** (final weights pushed in `configs/full.yaml`) |
 | 3 | 5 | M2 Blender `test_renderer` split, 200 scenes (6D) | Aman | K/C | **4** (its `test_id` split: Blender replays the stored `test_id` scenes) and 3 |
@@ -137,9 +137,9 @@ laptop (or share the machine):
 
 ## 6. Remaining work, in order
 
-### 6A. Finish the pilot: Blender renderer split (about 1-2 h of GPU, estimate)
+### 6A. Finish the pilot: Blender renderer split (done on Kaggle, 2026-12-02: about 5.4 h)
 
-Not generated yet. Needs the pilot root (or regenerate it, commands below). The split replays the stored `test_id` violations
+Generated on Kaggle on 2026-12-02 (result below); the steps on the laptop are still open. Needs the pilot root (or regenerate it, commands below). The split replays the stored `test_id` violations
 with Cycles, so `datasets/pilot/configs/test_id/` must exist.
 
 ```bash
@@ -156,6 +156,47 @@ OptiX works (`renderer.blender.device: OPTIX` in `physgen/default.yaml`; fall ba
 rejects it, and note that in the README). Regenerate `docs/pilot/dataset_card.md` with
 `python -m physgen card --root datasets/pilot` and compare with the committed card. Expected: 30/30/30/24 clips in
 `test_renderer` as in the original card (small differences are acceptable; report them).
+
+**Running it on Kaggle.** The job file is `kaggle/job4.py` (named before the job numbering of section 1b; `kaggle/CURRENT` points to it).
+Push it with the local helper `kaggle/push.py`, for example `python kaggle/push.py --account ~/.kaggle-gourob --user NAME push`, then
+`... status`, `... logs -f` and `... output --out results/kaggle`. A teammate's token goes in its own folder as `access_token`
+(chmod 600); the helper refuses to push if the token resolves to a different account than `--user`. Measured runtime: 71 min
+for test_id plus 4.1 h for 30 Blender scenes at about 490 s/scene on a T4. The account must be phone-verified (GPU and internet).
+
+**Result (Kaggle, 2026-12-02).** Notebook `gourobg/physgen-6a` (Gourob's account), pushed with `kaggle/push.py`, T4 x2 accelerator,
+`kaggle/job4.py`, generator commit `b467847` (clean). Setup about 6.5 min (apt, pip, fetch-assets 243/243, Blender 4.2.23 download).
+`test_id` (200 scenes, raster on the Kaggle CPU, Mesa llvmpipe, 4 workers): 733 clips, 0 failed, 4,244 s (71 min), about 452 pairs/h.
+`test_renderer` (30 scenes, Cycles, 1 worker): 114 clips, 0 failed, 14,715 s (4.1 h), about 490 s per scene. Total about 5.4 h;
+output 1.3 GB (3 test_id shards and 1 test_renderer shard of 160 MB). `validate`: 847 clips, 617 pairs, 0 errors, 2 warnings (V10 subtype
+balance, class 1 4.0x, class 2 9.9x; expected, the pilot uses the old `pilot.yaml` subtype weights and V10 is meant for `full.yaml`
+train batches). Clips per class: test_id 200/200/192/141, test_renderer 30/30/30/24, identical to `docs/pilot/dataset_card.md`. Every
+`test_renderer` scene seed is one of the `test_id` seeds; subtype, severity, scenario and offset match the raster clip of the same scene
+and class for all 114 clips; all clips have 64 frames; shards and manifest list the same 847 clips.
+
+Two differences from the raster split:
+1. `onset_frame` is the first frame whose rendered pixels differ from the c0 clip (`physgen/pipeline.py`, about lines 243-246), so it
+   depends on the renderer. In 13 of 114 Blender clips it is earlier than in the raster clip of the same scene: by 1-2 frames for 11
+   clips (S3.1, S2.6, S2.1, S1.3 transient) and by 15 and 27 frames for two persistent S1.3 clips (Cycles soft shadows change pixels
+   earlier). Renderer-gap comparisons must therefore use each clip's own labels, not the `test_id` labels.
+2. The card lists asset manifest hash `f54d6907c8ea`; these clips record `15d8792e5de9`, the sha1[:12] of the committed
+   `assets/manifest.json` (unchanged since the first commit 8890b78). The card's hash was computed on the old PC, most likely from the
+   same file with Windows line endings (not verified). The assets are identical (fetch-assets restored all 243 entries).
+
+Not verified: whether Cycles used the T4. `physgen/render/blender_worker.py` (lines 34-39) enables only devices of the configured type
+(OPTIX) and sets `cycles.device = "GPU"`; if no OptiX device is found Cycles renders on the CPU without a message, and the log does not
+say which. 490 s per scene on a T4 against about 245 s on the old GTX 1050 Ti PC suggests a CPU fallback or the per-pass OIDN denoise on
+Kaggle's 4 CPU cores. Follow-up: run a `kaggle/job5.py`-style device probe and print the enabled device in the worker.
+
+Still to do on the machine that holds `datasets/pilot` (the Windows laptop): copy `shards/test_renderer/`, `configs/test_renderer/`,
+`manifest/parts/test_renderer-*.parquet` and `logs/generate-test_renderer-*.jsonl` from the Kaggle output into `datasets/pilot` (the
+Kaggle `test_id` copy is not needed), then:
+
+```bash
+python -m physgen validate --root datasets/pilot
+python -m physgen export-features --root datasets/pilot --stride 8 --batch 16        # only the new shard
+# re-evaluate the six stride-8 runs and rerun baseline.aggregate (commands above), then
+python -m physgen card --root datasets/pilot
+```
 
 ### 6B. Encoder fine-tuning ablation (stage 4)  (estimate 2-4 GPU hours, not measured)
 
