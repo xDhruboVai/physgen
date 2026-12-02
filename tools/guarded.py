@@ -36,6 +36,7 @@ def main():
     ap.add_argument("--ram-pause", type=float, default=88.0)
     ap.add_argument("--cores", type=int, default=6, help="limit the job to the first N logical CPUs (0 = all)")
     ap.add_argument("--name", default="job")
+    ap.add_argument("--allow-battery", action="store_true", help="do not pause on battery (temperature limits stay)")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
@@ -76,7 +77,7 @@ def main():
                 reasons.append(f"CPU {r['cpu_temp']:.0f}C")
             if r["gpu_temp"] is not None and r["gpu_temp"] >= (a.gpu_resume if paused else a.gpu_pause):
                 reasons.append(f"GPU {r['gpu_temp']:.0f}C")
-            if r["ac"] is False:
+            if r["ac"] is False and not a.allow_battery:
                 reasons.append("on battery")
             if r["ram_pct"] >= a.ram_pause:
                 reasons.append(f"RAM {r['ram_pct']:.0f}%")

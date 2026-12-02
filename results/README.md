@@ -57,7 +57,8 @@ Same dataset regenerated from the same seeds on the RTX machine (`validate`: 0 e
 dataset card to within one clip per cell; shortcut probes unchanged, all at chance). Features at stride 8
 (`export-features --stride 8`, 30 min for 10,176 clips), heads trained with seeds 0, 1, 2. Full tables per
 split with standard deviations: `pilot_s8_summary.md`; per-run tables: `pilot_s8_head_s*/`, `pilot_s8_pairwise_s*/`.
-The `test_renderer` (Blender) split was regenerated on Kaggle (`NEXT_STEPS.md` 6A) but these runs are not yet evaluated on it.
+The `test_renderer` (Blender) split was regenerated on Kaggle (`NEXT_STEPS.md` 6A). On it (3 seeds): AUROC 0.719 ± 0.018
+(independent) / 0.727 ± 0.011 (pairwise), segment F1@0.5 0.375 ± 0.018 / 0.259 ± 0.032.
 
 test_id, mean ± std over 3 seeds (stride 16 = the single-seed numbers above):
 

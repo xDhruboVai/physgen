@@ -56,8 +56,8 @@
 
 | model (runs) | AUROC | Ranking acc | 4-class F1 | Mean tIoU | Seg F1@0.5 |
 |---|---|---|---|---|---|
-| stride 8, independent (3) | n/a | n/a | n/a | n/a | n/a |
-| stride 8, pairwise (3) | n/a | n/a | n/a | n/a | n/a |
+| stride 8, independent (3) | 0.719 ± 0.018 | 0.734 ± 0.015 | 0.546 ± 0.012 | 0.426 ± 0.016 | 0.375 ± 0.018 |
+| stride 8, pairwise (3) | 0.727 ± 0.011 | 0.794 ± 0.024 | 0.503 ± 0.031 | 0.396 ± 0.014 | 0.259 ± 0.032 |
 | stride 16, independent (old PC) (1) | 0.671 | 0.667 | 0.492 | 0.430 | 0.333 |
 | stride 16, pairwise (old PC) (1) | 0.683 | 0.714 | 0.478 | 0.411 | 0.299 |
 

@@ -9,7 +9,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | Stage (from `step2.md`) | Status | Notes |
 |---|---|---|
 | 1. Setup of the new machine | **Done** | RTX 5070 Laptop (8 GB). Tests pass, benchmark in README. |
-| 2. Reproduce the pilot (M1) | **Done** | 7 raster splits regenerated and validated; the Blender `test_renderer` split (30 scenes) was regenerated on Kaggle on 2026-12-02 (6A). Baselines not yet re-evaluated on `test_renderer`. |
+| 2. Reproduce the pilot (M1) | **Done** | 7 raster splits regenerated and validated; the Blender `test_renderer` split (30 scenes) was regenerated on Kaggle on 2026-12-02 (6A). Baselines evaluated on `test_renderer`. |
 | 3. Pilot baselines at stride 8, 3 seeds | **Done** | Independent and pairwise heads, `results/pilot_s8_*`, summary in `results/README.md`. |
 | 4. Encoder fine-tuning ablation | **Code written and unit-tested, never run on real data** | `baseline/finetune.py`. No run yet, so memory use and epoch time are unknown. |
 | 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
@@ -18,6 +18,8 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | Real / AI-generated test set | **Not started** | Needs people: `docs/real_test_protocol.md`. |
 
 ## 1b. Work plan: rounds, owners, dependencies
+
+**Jobs 1 and 3 are done and closed (2026-12-02). Open: jobs 2, 4, 5 and 6.**
 
 The six jobs of section 6 (6A-6E, and 6F as a separate item), in the order they can run. Jobs in the same round do not depend
 on each other and can run at the same time on different machines. K = Kaggle, C = Colab (a T4 GPU), PC = the laptop.
@@ -139,7 +141,7 @@ laptop (or share the machine):
 
 ### 6A. Finish the pilot: Blender renderer split (done on Kaggle, 2026-12-02: about 5.4 h)
 
-Generated on Kaggle on 2026-12-02 (result below); the steps on the laptop are still open. Needs the pilot root (or regenerate it, commands below). The split replays the stored `test_id` violations
+Generated on Kaggle on 2026-12-02 and merged on the laptop (results below). Needs the pilot root (or regenerate it, commands below). The split replays the stored `test_id` violations
 with Cycles, so `datasets/pilot/configs/test_id/` must exist.
 
 ```bash
@@ -188,16 +190,10 @@ say which. 490 s per scene on a T4 against about 245 s on the old GTX 1050 Ti PC
 Kaggle's 4 CPU cores. The worker now prints the device it used, or why it
 fell back to the CPU (commit `9922817`, added after this run). Still open: confirm it on a Kaggle run before job 5.
 
-Still to do on the machine that holds `datasets/pilot` (the Windows laptop): copy `shards/test_renderer/`, `configs/test_renderer/`,
-`manifest/parts/test_renderer-*.parquet` and `logs/generate-test_renderer-*.jsonl` from the Kaggle output into `datasets/pilot` (the
-Kaggle `test_id` copy is not needed), then:
-
-```bash
-python -m physgen validate --root datasets/pilot
-python -m physgen export-features --root datasets/pilot --stride 8 --batch 16        # only the new shard
-# re-evaluate the six stride-8 runs and rerun baseline.aggregate (commands above), then
-python -m physgen card --root datasets/pilot
-```
+**Finished on the laptop (2026-12-02).** The Kaggle files were merged into `datasets/pilot`; `validate`: 10,290 clips, 7,360
+pairs, 0 errors, 2 warnings (V10, as above). Features exported and the six stride-8 runs re-evaluated; `test_renderer` AUROC
+0.719 ± 0.018 (independent) / 0.727 ± 0.011 (pairwise), all splits in `results/pilot_s8_summary.md`. `docs/pilot/dataset_card.md`
+was regenerated (a few cells differ by one or two clips from the old PC's card). **Job 1 is closed.**
 
 ### 6B. Encoder fine-tuning ablation (stage 4)  (estimate 2-4 GPU hours, not measured)
 
