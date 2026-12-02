@@ -53,7 +53,7 @@ def pack():
 
 def unpack(archive, dest):
     with zipfile.ZipFile(archive) as z:
-        names = z.namelist()
+        names = [n for n in z.namelist() if not n.endswith("/")]  # folder entries are not files
         for i, name in enumerate(names, 1):
             xz = name.endswith(".tar.xz")
             out = Path(dest) / (name[:-3] if xz else name)
