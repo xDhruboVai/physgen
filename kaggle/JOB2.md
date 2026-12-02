@@ -1,40 +1,39 @@
 # Job 2: encoder fine-tuning ablation (NEXT_STEPS.md section 6B)
 
-The code is in this repository. The pilot data (`job2_pilot.zip`, small download, about 16 GB once unpacked) is shared privately through Google
-Drive: ask the repository owner. Do not re-share it. The fine-tuning code has not been run on real data yet, so expect
-some debugging. It needs a GPU with 8 GB or more.
+The code is in this repository. The pilot data is in a **private** Kaggle dataset, `xdhrubo/physgen-pilot-job2`
+(one file, `job2_pilot.pack`, about 1.2 GB; about 16 GB once unpacked): ask the owner to add you as a viewer. Do not
+re-share it. The fine-tuning code has not been run on real data yet, so expect some debugging.
 
-## Google Colab (free T4)
+## Kaggle (free GPU)
 
-In Drive, find the shared zip under "Shared with me", then Organize > Add shortcut > My Drive.
-In Colab choose Runtime > Change runtime type > T4 GPU, then run:
+New notebook, Accelerator = GPU T4, Internet on, Add Input = `physgen-pilot-job2`, then run:
 
 ```
-from google.colab import drive
-drive.mount('/content/drive')
-!git clone https://github.com/xDhruboVai/physgen.git /content/physgen
-%cd /content/physgen
+!git clone https://github.com/xDhruboVai/physgen.git /kaggle/working/physgen
+%cd /kaggle/working/physgen
 !pip install -q -r requirements.txt
-!python kaggle/job2_pack.py unpack /content/drive/MyDrive/job2_pilot.zip /content
+!python kaggle/job2_pack.py unpack "$(find /kaggle/input -name job2_pilot.pack)" /tmp
 ```
 
 Smoke test first (check memory and time per step):
 
 ```
-!python -m baseline finetune --root /content/pilot --out /content/ft_smoke --unfreeze 4 --epochs 1 --max-train-scenes 20
+!python -m baseline finetune --root /tmp/pilot --out /kaggle/working/ft_smoke --unfreeze 4 --epochs 1 --max-train-scenes 20
 ```
 
-Real run, with checkpoints saved to your Drive so they survive a disconnect:
+Real run (exit code 3 means paused: run the same line again):
 
 ```
-!python -m baseline finetune --root /content/pilot --out /content/drive/MyDrive/pilot_ft_u4 --unfreeze 4 --epochs 6 --max-minutes 80
+!python -m baseline finetune --root /tmp/pilot --out /kaggle/working/pilot_ft_u4 --unfreeze 4 --epochs 6 --max-minutes 80
 ```
 
-Exit code 3 means paused: run the same line again. In a new session, run the setup cell again first.
+`/kaggle/working` is lost when an interactive session ends: download `pilot_ft_u4` (it holds `ckpt.pt`) and copy it back
+before resuming, or use Save Version > Save & Run All. `/tmp/pilot` has to be unpacked again in each new session.
 
-## Your own PC
+## Your own PC (GPU with 8 GB or more)
 
-Run `python kaggle/job2_pack.py unpack job2_pilot.zip datasets` (a plain unzip is not enough), set up as in the README, and use `--root datasets/pilot`.
+Download the dataset, run `python kaggle/job2_pack.py unpack job2_pilot.pack datasets`, set up as in the README, and use
+`--root datasets/pilot`.
 
 ## Notes
 
