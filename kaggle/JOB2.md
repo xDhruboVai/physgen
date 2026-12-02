@@ -1,6 +1,6 @@
 # Job 2: encoder fine-tuning ablation (NEXT_STEPS.md section 6B)
 
-The code is in this repository. The pilot data is in a **private** Kaggle dataset, `xdhrubo/physgen-pilot-job2`
+The code is in this repository. The pilot data is in a **private** Kaggle dataset, [`xdhrubo/physgen-pilot-job2`](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2)
 (one file, `job2_pilot.pack`, about 1.2 GB; about 16 GB once unpacked): ask the owner to add you as a viewer. Do not
 re-share it. The fine-tuning code has not been run on real data yet, so expect some debugging.
 

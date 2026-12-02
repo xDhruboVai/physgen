@@ -17,6 +17,8 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 | M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated, balancing not implemented |
 | M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
 
+Pilot data for the fine-tuning job: [private Kaggle dataset](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2) (access on request), instructions in `kaggle/JOB2.md`.
+
 **What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
 
 ## Setup on a new machine
