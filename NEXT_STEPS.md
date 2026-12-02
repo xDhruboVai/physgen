@@ -33,7 +33,7 @@ Kaggle/Colab facts are in `docs/` notes and the Kaggle launcher `kaggle/`; Colab
 | 4 | 6 | M2 features, baselines, write-up (6E) | Dhrubo | PC | **4** and **5** (data); **2** (fine-tuning code, if the fine-tuned model is retrained on M2) |
 
 Why these places: raster generation needs a fast local GPU (Kaggle measured about 445 pairs/h, the laptop about 12,500/h), so
-job 4 cannot run on Kaggle/Colab. Blender with OptiX/CUDA works on a T4 (Kaggle: about 492 s per scene, so 200 scenes are about
+job 4 cannot run on Kaggle/Colab. Blender renders on Kaggle's T4 machines (about 490 s per scene, GPU use not verified, see 6A; so 200 scenes are about
 27 h; split them into `--start` ranges across sessions), so job 5 belongs there. The M2 shards (about 45 GB) do not fit
 Kaggle's 20 GB output, so job 6 stays on the PC.
 
@@ -179,13 +179,14 @@ Two differences from the raster split:
    clips (S3.1, S2.6, S2.1, S1.3 transient) and by 15 and 27 frames for two persistent S1.3 clips (Cycles soft shadows change pixels
    earlier). Renderer-gap comparisons must therefore use each clip's own labels, not the `test_id` labels.
 2. The card lists asset manifest hash `f54d6907c8ea`; these clips record `15d8792e5de9`, the sha1[:12] of the committed
-   `assets/manifest.json` (unchanged since the first commit 8890b78). The card's hash was computed on the old PC, most likely from the
-   same file with Windows line endings (not verified). The assets are identical (fetch-assets restored all 243 entries).
+   `assets/manifest.json` (unchanged since the first commit 8890b78). The card's hash is that of the same file with Windows line
+   endings (verified on the laptop: converting CRLF to LF turns `f54d6907c8ea` into `15d8792e5de9`). The assets are identical (fetch-assets restored all 243 entries).
 
 Not verified: whether Cycles used the T4. `physgen/render/blender_worker.py` (lines 34-39) enables only devices of the configured type
 (OPTIX) and sets `cycles.device = "GPU"`; if no OptiX device is found Cycles renders on the CPU without a message, and the log does not
 say which. 490 s per scene on a T4 against about 245 s on the old GTX 1050 Ti PC suggests a CPU fallback or the per-pass OIDN denoise on
-Kaggle's 4 CPU cores. Follow-up: run a `kaggle/job5.py`-style device probe and print the enabled device in the worker.
+Kaggle's 4 CPU cores. The worker now prints the device it used, or why it
+fell back to the CPU (commit `9922817`, added after this run). Still open: confirm it on a Kaggle run before job 5.
 
 Still to do on the machine that holds `datasets/pilot` (the Windows laptop): copy `shards/test_renderer/`, `configs/test_renderer/`,
 `manifest/parts/test_renderer-*.parquet` and `logs/generate-test_renderer-*.jsonl` from the Kaggle output into `datasets/pilot` (the
