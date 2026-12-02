@@ -11,15 +11,27 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 
 | Milestone | State |
 |---|---|
-| M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine; the 30-scene Blender renderer split is still to be regenerated there |
+| M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine, including the Blender `test_renderer` split (regenerated on Kaggle, see `NEXT_STEPS.md` 6A); baselines not yet re-evaluated on it |
 | Baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
 | Encoder fine-tuning ablation | Implemented and unit-tested (`baseline/finetune.py`), not yet run on real data |
-| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated, balancing not implemented |
+| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated; subtype balancing done (calibrated weights in `configs/full.yaml`) |
 | M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
 
-Pilot data for the fine-tuning job: [private Kaggle dataset](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2) (access on request), instructions in `kaggle/JOB2.md`.
-
 **What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
+
+## Data downloads
+
+Large data is never in git (`datasets/` is ignored); every dataset can be regenerated from its configs and the generator commit.
+Shared copies:
+
+- Google Drive folder "thesis p3": https://drive.google.com/drive/folders/1QFjK3e2m6w_A4vuEwfsGE14MWCKw7voY?usp=sharing
+  (link sharing). It holds `job2_pilot.zip` (1.15 GB): the pilot shards job 2 needs, packed with `kaggle/job2_pack.py`.
+- Private Kaggle dataset [`xdhrubo/physgen-pilot-job2`](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2) (access on
+  request): the same pilot data for job 2, to add as notebook input on Kaggle. Instructions: `kaggle/JOB2.md`.
+
+The packs are not ordinary zips: each shard is stored xz-compressed, and because clips of one scene share their frames before the
+onset, about 16 GB of shards pack into about 1.2 GB. Unpack with `python kaggle/job2_pack.py unpack <file> <dest>`, not with unzip.
+The Drive has 15 GB in total; where the M2 data (about 45 GB unpacked) will be shared is not decided yet.
 
 ## Setup on a new machine
 
@@ -151,15 +163,15 @@ regression, grouped by scene) and P5b (interval duration, informational).
 
 Measured with `tests/benchmark.py` and the generation logs:
 
-| Stage | Metric | GTX 1050 Ti PC | RTX 5070 Laptop PC |
-|---|---|---|---|
-| Simulation | c0 simulations per second, one core (64+16 frames, 960 Hz solver) | 5.3 | 8.4 |
-| Rendering (raster) | frames per second, 224 px, 4 motion-blur samples | 66 | 117 |
-| Rendering (Blender Cycles, 32 spp, OptiX, per-pass OIDN) | seconds per frame (+~1 s per call) | 1.5 | not yet measured |
-| Writing (JPEG q95) | clips per second, one core | 44 | 76.9 |
-| End to end (raster) | pairs per hour | ~6,300 (6 workers, 150 scenes in 216 s) | ~12,300 (4 workers, 1,900 train scenes in 24 min) |
-| End to end (Blender, 1 worker) | seconds per scene (c0 + 3 violations) | ~245 | not yet measured |
-| Storage (JPEG q95) | MB per clip, frames only (on disk with tar and JSON: about 1.6) | 1.44 | 1.43 |
+| Stage | Metric | GTX 1050 Ti PC | RTX 5070 Laptop PC | Kaggle (T4 x2, 4 CPU cores) |
+|---|---|---|---|---|
+| Simulation | c0 simulations per second, one core (64+16 frames, 960 Hz solver) | 5.3 | 8.4 | not measured |
+| Rendering (raster) | frames per second, 224 px, 4 motion-blur samples | 66 | 117 | not measured |
+| Rendering (Blender Cycles, 32 spp, OptiX, per-pass OIDN) | seconds per frame (+~1 s per call) | 1.5 | not yet measured | not measured |
+| Writing (JPEG q95) | clips per second, one core | 44 | 76.9 | not measured |
+| End to end (raster) | pairs per hour | ~6,300 (6 workers, 150 scenes in 216 s) | ~12,300 (4 workers, 1,900 train scenes in 24 min) | ~452 (llvmpipe CPU rendering, 4 workers, 200 test_id scenes in 71 min) |
+| End to end (Blender, 1 worker) | seconds per scene (c0 + 3 violations) | ~245 | not yet measured | ~490 (30 scenes in 4.1 h; GPU use not verified) |
+| Storage (JPEG q95) | MB per clip, frames only (on disk with tar and JSON: about 1.6) | 1.44 | 1.43 | not measured |
 
 So the M1 pilot (~5k pairs) takes about an hour on the GTX 1050 Ti PC (2,900 raster scenes in 62 minutes, 1.28 s per scene)
 and about 0.76 s per scene on the RTX 5070 Laptop (1,900 train scenes in 24 minutes), and ~26 GB per 5k scenes.
