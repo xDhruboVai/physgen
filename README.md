@@ -14,7 +14,7 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 | M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine, including the Blender `test_renderer` split (regenerated on Kaggle, see `NEXT_STEPS.md` 6A); baselines not yet re-evaluated on it |
 | Baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
 | Encoder fine-tuning ablation | Implemented and unit-tested (`baseline/finetune.py`), not yet run on real data |
-| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated; subtype balancing done (calibrated weights in `configs/full.yaml`) |
+| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated; subtype balancing done (calibrated weights in `configs/full.yaml`), OOD classes checked |
 | M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
 
 **What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
@@ -24,14 +24,14 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 Large data is never in git (`datasets/` is ignored); every dataset can be regenerated from its configs and the generator commit.
 Shared copies:
 
-- Google Drive folder "thesis p3": https://drive.google.com/drive/folders/1QFjK3e2m6w_A4vuEwfsGE14MWCKw7voY?usp=sharing
-  (link sharing). It holds `job2_pilot.zip` (1.15 GB): the pilot shards job 2 needs, packed with `kaggle/job2_pack.py`.
+- Google Drive folder "thesis p3" (private: ask the owner for access; do not put share links in this public repository).
+  It holds `job2_pilot.zip` (1.15 GB): the pilot shards job 2 needs, packed with `kaggle/job2_pack.py`.
 - Private Kaggle dataset [`xdhrubo/physgen-pilot-job2`](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2) (access on
   request): the same pilot data for job 2, to add as notebook input on Kaggle. Instructions: `kaggle/JOB2.md`.
 
 The packs are not ordinary zips: each shard is stored xz-compressed, and because clips of one scene share their frames before the
 onset, about 16 GB of shards pack into about 1.2 GB. Unpack with `python kaggle/job2_pack.py unpack <file> <dest>`, not with unzip.
-The Drive has 15 GB in total; where the M2 data (about 45 GB unpacked) will be shared is not decided yet.
+That Drive has only 4 GB in total (checked 2026-12-02); where the M2 data (about 45 GB unpacked) will be shared is not decided yet.
 
 ## Setup on a new machine
 
