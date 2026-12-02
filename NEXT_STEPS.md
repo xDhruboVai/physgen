@@ -26,7 +26,7 @@ Kaggle/Colab facts are in `docs/` notes and the Kaggle launcher `kaggle/`; Colab
 | Round | Job | What | Owner | Where | Depends on |
 |---|---|---|---|---|---|
 | 1 | 1 | Blender `test_renderer` split on the pilot (30 scenes, 6A) | Gourob | K/C | pilot `configs/test_id/` |
-| 1 | 2 | Encoder fine-tuning ablation (6B) | Maidul | K/C | pilot shards (about 16 GB, uploaded) |
+| 1 | 2 | Encoder fine-tuning ablation (6B) | Maidul | K/C | [private Kaggle dataset](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2), see `kaggle/JOB2.md` |
 | 1 | 3 | Generator fixes: subtype balance + OOD classes (6C) | Dhrubo | PC | nothing |
 | 2 | 4 | M2 raster generation, all splits except Blender (6D) | Dhrubo | PC | **3** (final weights pushed in `configs/full.yaml`) |
 | 3 | 5 | M2 Blender `test_renderer` split, 200 scenes (6D) | Aman | K/C | **4** (its `test_id` split: Blender replays the stored `test_id` scenes) and 3 |
@@ -158,6 +158,9 @@ rejects it, and note that in the README). Regenerate `docs/pilot/dataset_card.md
 `test_renderer` as in the original card (small differences are acceptable; report them).
 
 ### 6B. Encoder fine-tuning ablation (stage 4)  (estimate 2-4 GPU hours, not measured)
+
+Pilot data for this job: uploaded to the private Kaggle dataset https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2 (ask the owner for access).
+Step-by-step instructions: `kaggle/JOB2.md`.
 
 `baseline/finetune.py` is implemented but has **only been tested on a tiny random model on CPU**. Expect to debug on the first
 real run (VRAM, speed). Design: frames are read from the WebDataset shards, 16-frame windows at stride 8, the frozen first
