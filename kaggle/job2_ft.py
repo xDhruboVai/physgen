@@ -29,7 +29,8 @@ sh("pip install -q -r requirements.txt 2>&1 | tail -3")
 packs = sorted(Path("/kaggle/input").rglob("*.pack"))
 assert len(packs) == 2, f"expected 2 packs in the input, found {packs}"
 for p in packs:
-    sh(f"python kaggle/job2_pack.py unpack '{p}' /tmp | tail -1")
+    sh(f"python kaggle/job2_pack.py unpack '{p}' /tmp > /tmp/unpack.log")
+assert list(ROOT.glob("shards/test_renderer/*.tar")), "the Blender split was not unpacked"
 
 if mode == "smoke":  # one shard each of train, val, test_id: measures speed and memory without scoring everything
     small = Path("/tmp/smoke")

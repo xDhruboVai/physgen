@@ -42,12 +42,20 @@ def _out(x):
     return x[0] if isinstance(x, tuple) else x
 
 
+def amp_dtype():
+    """bf16 where the GPU has it natively (Ampere and newer); fp16 on older cards such as Kaggle's T4, which only
+    emulate bf16 and are several times slower with it."""
+    old = torch.cuda.is_available() and torch.cuda.get_device_capability()[0] < 8
+    return torch.float16 if old else torch.bfloat16
+
+
 class Encoder(nn.Module):
-    """VideoMAE split into a frozen prefix (no gradients, bf16) and `unfreeze` trainable last blocks."""
+    """VideoMAE split into a frozen prefix (no gradients, half precision) and `unfreeze` trainable last blocks."""
 
     def __init__(self, model, post, proc, tubelet, unfreeze, amp=True, ckpt=True):
         super().__init__()
         self.model, self.post, self.tubelet, self.amp, self.ckpt = model, post, tubelet, amp, ckpt
+        self.dtype = amp_dtype()
         layers = model.encoder.layer
         self.k = len(layers) - max(0, min(unfreeze, len(layers)))
         for p in self.parameters():
@@ -65,10 +73,10 @@ class Encoder(nn.Module):
 
     def to_device(self, device):
         self.to(device)
-        if self.amp and str(device).startswith("cuda"):  # frozen part in bf16: half the memory and no casts
-            self.model.embeddings.to(torch.bfloat16)
+        if self.amp and str(device).startswith("cuda"):  # frozen part in half precision: half the memory and no casts
+            self.model.embeddings.to(self.dtype)
             for layer in self.model.encoder.layer[:self.k]:
-                layer.to(torch.bfloat16)
+                layer.to(self.dtype)
         return self
 
     def trainable(self):
@@ -101,7 +109,7 @@ class Encoder(nn.Module):
         for a in range(0, len(windows), chunk):
             x = self.normalize(windows[a:a + chunk])
             dev = x.device.type
-            with torch.autocast(dev, dtype=torch.bfloat16, enabled=self.amp and dev == "cuda"):
+            with torch.autocast(dev, dtype=self.dtype, enabled=self.amp and dev == "cuda"):
                 with torch.no_grad():
                     h = self.model.embeddings(x.to(next(self.model.embeddings.parameters()).dtype), None)
                     for layer in self.model.encoder.layer[:self.k]:
@@ -257,6 +265,8 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
     if enc.trainable():
         groups.append(dict(params=enc.trainable(), lr=lr_backbone, weight_decay=0.01))
     opt = torch.optim.AdamW(groups)
+    # fp16 gradients underflow without loss scaling; a no-op for bf16 and on CPU
+    scaler = torch.amp.GradScaler("cuda", enabled=amp and str(device).startswith("cuda") and enc.dtype == torch.float16)
     n_scenes = train_clips["scene_seed"].nunique()
     total = epochs * max(1, n_scenes // (scenes_per_step * accum))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / 50) * 0.5 * (1 + np.cos(np.pi * min(s, total) / total)))
@@ -269,6 +279,8 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
         enc.load_state_dict(ck["enc"], strict=False)
         opt.load_state_dict(ck["opt"]), sched.load_state_dict(ck["sched"])
         state = ck["state"]
+        if ck.get("scaler"):
+            scaler.load_state_dict(ck["scaler"])
         rng.bit_generator.state = ck["rng"]
         print(f"resumed after epoch {state['epoch']}", flush=True)
     started = t0 = time.time()  # t0: unsaved training time; started: the --max-minutes limit
@@ -280,7 +292,7 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
 
     def checkpoint_now():
         state["seconds"] += time.time() - t0
-        _save(dict(head=head.state_dict(), enc=enc.trainable_state(), opt=opt.state_dict(), sched=sched.state_dict(),
+        _save(dict(head=head.state_dict(), enc=enc.trainable_state(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
                    state=state, rng=rng.bit_generator.state), ck_path)
 
     while not eval_only and state["epoch"] < epochs:
@@ -297,12 +309,13 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
                 s, _ = clip_scores(lg)
                 a, b = torch.tensor(pairs, device=device).T
                 loss = loss + F.relu(margin - (s[a] - s[b])).mean()
-            (loss / accum).backward()
+            scaler.scale(loss / accum).backward()
             losses.append(loss.item())
             micro += 1
             if micro % accum == 0:
+                scaler.unscale_(opt)
                 nn.utils.clip_grad_norm_(list(head.parameters()) + enc.trainable(), 1.0)
-                opt.step(), sched.step(), opt.zero_grad()
+                scaler.step(opt), scaler.update(), sched.step(), opt.zero_grad()
                 step += 1
                 if step % 20 == 0:
                     print(f"epoch {ep} step {step} loss {np.mean(losses[-40:]):.4f} {(time.time() - t0) / 60:.1f} min", flush=True)
@@ -314,6 +327,8 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
             checkpoint_now()
             print("paused on request", flush=True)
             return PAUSED
+        peak = torch.cuda.max_memory_allocated() / 2**30 if str(device).startswith("cuda") else 0.0
+        print(f"epoch {ep} trained in {(time.time() - t0) / 60:.1f} min, peak GPU memory {peak:.1f} GB, {enc.dtype}", flush=True)
         Mv, sv, vv, cv = score_split(enc, head, root, val_clips, window, stride, fps_slot, scenes_per_step)
         m = metrics.summarize(metrics.predictions(Mv, sv, vv, cv, fps_slot, 0.0, 0.5))
         state["history"].append(dict(epoch=ep, loss=float(np.mean(losses)),
@@ -346,7 +361,7 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
     run = dict(features=f"end-to-end {model_id} w{window}-s{stride}, last {unfreeze} blocks trainable",
                pairwise=pairwise, unfreeze=unfreeze, window=window, stride=stride, epochs=epochs,
                lr_head=lr_head, lr_backbone=lr_backbone, scenes_per_step=scenes_per_step, accum=accum, seed=seed,
-               amp=amp, best_epoch=state["best_epoch"], train_minutes=state["seconds"] / 60, thr_clip=thr_clip,
+               amp=amp, amp_dtype=str(enc.dtype), best_epoch=state["best_epoch"], train_minutes=state["seconds"] / 60, thr_clip=thr_clip,
                thr_frame=thr_frame, history=state["history"], trainable_params=int(sum(p.numel() for p in enc.trainable())))
     with open(os.path.join(out, "run.json"), "w") as f:
         json.dump(run, f, indent=1)
