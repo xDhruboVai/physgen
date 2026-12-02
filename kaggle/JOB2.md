@@ -21,10 +21,11 @@ Smoke test first (check memory and time per step):
 !python -m baseline finetune --root /tmp/pilot --out /kaggle/working/ft_smoke --unfreeze 4 --epochs 1 --max-train-scenes 20
 ```
 
-Real run (exit code 3 means paused: run the same line again):
+Real run (exit code 3 means paused: run the same line again). Keep the limit high: an unfinished epoch restarts from its
+beginning, and on a T4 one epoch may take hours (not yet measured with the current code):
 
 ```
-!python -m baseline finetune --root /tmp/pilot --out /kaggle/working/pilot_ft_u4 --unfreeze 4 --epochs 6 --max-minutes 80
+!python -m baseline finetune --root /tmp/pilot --out /kaggle/working/pilot_ft_u4 --unfreeze 4 --epochs 6 --max-minutes 540
 ```
 
 `/kaggle/working` is lost when an interactive session ends: download `pilot_ft_u4` (it holds `ckpt.pt`) and copy it back
