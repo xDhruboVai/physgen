@@ -271,11 +271,12 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
         state = ck["state"]
         rng.bit_generator.state = ck["rng"]
         print(f"resumed after epoch {state['epoch']}", flush=True)
-    t0, step = time.time(), 0
+    started = t0 = time.time()  # t0: unsaved training time; started: the --max-minutes limit
+    step = 0
     val_clips = clips[clips["split"] == "val"]
 
     def stop_requested():
-        return (stop_file and os.path.exists(stop_file)) or (max_minutes and (time.time() - t0) / 60 > max_minutes)
+        return (stop_file and os.path.exists(stop_file)) or (max_minutes and (time.time() - started) / 60 > max_minutes)
 
     def checkpoint_now():
         state["seconds"] += time.time() - t0

@@ -69,7 +69,7 @@ def cmd_push(a, env):
             return 2
     meta = {"id": f"{owner}/{a.slug}", "title": a.slug, "code_file": "run.ipynb", "language": "python",
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
-            "machine_shape": a.accelerator, "dataset_sources": [], "competition_sources": [], "kernel_sources": []}
+            "machine_shape": a.accelerator, "dataset_sources": a.dataset, "competition_sources": [], "kernel_sources": []}
     print(json.dumps(meta, indent=2))
     job = (HERE / "CURRENT").read_text().strip()
     print(f"job file named by kaggle/CURRENT: {job}")
@@ -98,6 +98,7 @@ def main():
     s = sub.add_parser("push", help="push run.ipynb as a private GPU notebook")
     s.add_argument("--accelerator", default="NvidiaTeslaT4")
     s.add_argument("--timeout", type=int, help="seconds, passed to kaggle kernels push -t")
+    s.add_argument("--dataset", action="append", default=[], help="owner/slug to attach as input (repeatable)")
     s.add_argument("--dry-run", action="store_true", help="print the metadata only")
     sub.add_parser("status")
     s = sub.add_parser("logs")
