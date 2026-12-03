@@ -13,7 +13,7 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 |---|---|
 | M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine, including the Blender `test_renderer` split (regenerated on Kaggle, see `NEXT_STEPS.md` 6A); the six stride-8 baselines are evaluated on it |
 | Baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
-| Encoder fine-tuning ablation | Implemented and unit-tested (`baseline/finetune.py`), not yet run on real data |
+| Encoder fine-tuning ablation | Done (3 seeds): test_id AUROC 0.85 against 0.74 frozen, see `results/README.md`; `test_renderer` not yet scored |
 | M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated; subtype balancing done (calibrated weights in `configs/full.yaml`), OOD classes checked |
 | M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
 
