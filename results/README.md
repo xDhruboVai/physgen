@@ -74,6 +74,25 @@ Observations: stride 8 gives +4 AUROC for the independent head and +2 for the pa
 costs localisation (-8 points segment F1@0.5). The OOD ordering is unchanged (objects and zero-shot subtypes
 are hardest).
 
+## Encoder fine-tuning ablation (JOB2)
+
+Last 4 encoder blocks and the temporal head trained end to end, independent (cross-entropy) variant, 6 epochs,
+seeds 0, 1, 2 (best epoch 3, 4, 4, counting from 0), Kaggle T4, 3.7 to 4.3 h of training per seed. Files:
+`pilot_ft_u4*/`; all metrics with std: `pilot_ft_summary.md`. `test_renderer` was not in the data pack used, so it is
+not scored.
+
+| Split (AUROC / seg F1@0.5, mean of 3 seeds) | Frozen, stride 8 | Fine-tuned |
+|---|---|---|
+| test_id | 0.739 / 0.385 | **0.852 / 0.540** |
+| test_ood_env | 0.727 / 0.402 | **0.811 / 0.516** |
+| test_ood_scenario | 0.672 / 0.321 | **0.808 / 0.415** |
+| test_ood_objects | 0.662 / 0.314 | **0.789 / 0.469** |
+| test_ood_subtype | 0.636 / 0.236 | **0.688 / 0.340** |
+
+Mechanics (c2) improved little: class accuracy on test_id 0.35 frozen, 0.38 fine-tuned. On the zero-shot subtypes the
+fine-tuned AUROC (0.688) is close to the frozen pairwise model (0.676), whose ranking accuracy is higher (0.757 against
+0.692).
+
 ## Reproduce
 
 ```bash
