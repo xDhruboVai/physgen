@@ -11,7 +11,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | 1. Setup of the new machine | **Done** | RTX 5070 Laptop (8 GB). Tests pass, benchmark in README. |
 | 2. Reproduce the pilot (M1) | **Done** | 7 raster splits regenerated and validated; the Blender `test_renderer` split (30 scenes) was regenerated on Kaggle on 2026-12-02 (6A). Baselines evaluated on `test_renderer`. |
 | 3. Pilot baselines at stride 8, 3 seeds | **Done** | Independent and pairwise heads, `results/pilot_s8_*`, summary in `results/README.md`. |
-| 4. Encoder fine-tuning ablation | **Code written and unit-tested, never run on real data** | `baseline/finetune.py`. No run yet, so memory use and epoch time are unknown. |
+| 4. Encoder fine-tuning ablation | **Done** (3 seeds, `test_renderer` not scored) | `results/pilot_ft_u4*`, `results/pilot_ft_summary.md`. On a Kaggle T4: about 40 min per epoch, peak GPU memory 2.1 GB. |
 | 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
 | 6. Milestone M2 data | **Not started** | |
 | 7. M2 baselines and write-up | **Not started** | |
@@ -19,7 +19,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 
 ## 1b. Work plan: rounds, owners, dependencies
 
-**Jobs 1 and 3 are done and closed (2026-12-02). Open: jobs 2, 4, 5 and 6.**
+**Jobs 1 and 3 are done and closed (2026-12-02); job 2 is done (2026-12-03) except scoring `test_renderer`. Open: jobs 4, 5 and 6.**
 
 The six jobs of section 6 (6A-6E, and 6F as a separate item), in the order they can run. Jobs in the same round do not depend
 on each other and can run at the same time on different machines. K = Kaggle, C = Colab (a T4 GPU), PC = the laptop.
@@ -196,6 +196,11 @@ pairs, 0 errors, 2 warnings (V10, as above). Features exported and the six strid
 was regenerated (a few cells differ by one or two clips from the old PC's card). **Job 1 is closed.**
 
 ### 6B. Encoder fine-tuning ablation (stage 4)  (estimate 2-4 GPU hours, not measured)
+
+**Update 2026-12-03:** the runs (`--unfreeze 4 --epochs 6`, seeds 0, 1, 2, Kaggle T4) completed without code changes:
+3.7 to 4.3 h of training per seed, peak GPU memory 2.1 GB. Results: `results/README.md` and `results/pilot_ft_u4*/`.
+Still open: scoring `test_renderer`, which needs `job1_test_renderer.pack` and a saved checkpoint. The text below is the
+original hand-off, written before those runs.
 
 Pilot data for this job: uploaded to the private Kaggle dataset https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2 (ask the owner for access).
 Step-by-step instructions: `kaggle/JOB2.md`.
