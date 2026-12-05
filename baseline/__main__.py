@@ -35,8 +35,18 @@ f.add_argument("--max-minutes", type=float, default=None, help="pause (exit code
 f.add_argument("--stop-file", default=None, help="pause (exit code 3) when this file exists")
 f.add_argument("--max-train-scenes", type=int, default=None)
 f.add_argument("--eval-only", action="store_true")
+s = sub.add_parser("score", help="score real or AI-generated video files with a trained run")
+s.add_argument("--run", required=True)
+s.add_argument("--videos", required=True, help="folder of video files, searched recursively")
+s.add_argument("--out", required=True)
+s.add_argument("--labels", default=None, help="CSV with clip_file and class (docs/real_test_protocol.md)")
+s.add_argument("--all-clean", action="store_true", help="treat every video as violation-free (false alarms)")
+s.add_argument("--no-amp", action="store_true", help="full precision, if a GPU returns NaN")
 a = p.parse_args()
-if a.cmd == "finetune":
+if a.cmd == "score":
+    from .score import main
+    main(a)
+elif a.cmd == "finetune":
     from .finetune import main
     main(a)
 elif a.cmd == "train":
