@@ -1,0 +1,33 @@
+[guard] PAUSED (CPU 83C)
+[guard] resumed
+53 scenes to generate (297 already committed) -> datasets/calib1
+[guard] PAUSED (CPU 83C)
+[guard] resumed
+[guard] PAUSED (CPU 82C)
+[guard] resumed
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+[guard] PAUSED (CPU 82C)
+[guard] resumed
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+[guard] PAUSED (CPU 83C)
+[guard] resumed
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+10/53 scenes, 35 clips, 0 failed, 1052 pairs/h
+[guard] PAUSED (CPU 83C)
+[guard] resumed
+20/53 scenes, 65 clips, 0 failed, 1298 pairs/h
+30/53 scenes, 100 clips, 0 failed, 1498 pairs/h
+40/53 scenes, 133 clips, 0 failed, 1687 pairs/h
+50/53 scenes, 168 clips, 0 failed, 1837 pairs/h
+53/53 scenes, 178 clips, 0 failed, 1875 pairs/h
+done: 53 scenes, 178 clips, 0 failed in 241s
+[guard] finished in 4.3 min, peak CPU 85C GPU 70C, paused 11x

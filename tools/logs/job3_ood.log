@@ -1,0 +1,39 @@
+40 scenes to generate (0 already committed) -> datasets/ood_check
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/40 scenes, 30 clips, 0 failed, 2715 pairs/h
+20/40 scenes, 64 clips, 0 failed, 3751 pairs/h
+30/40 scenes, 97 clips, 0 failed, 4236 pairs/h
+40/40 scenes, 128 clips, 0 failed, 4684 pairs/h
+done: 40 scenes, 128 clips, 0 failed in 69s
+40 scenes to generate (0 already committed) -> datasets/ood_check
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/40 scenes, 31 clips, 0 failed, 3352 pairs/h
+20/40 scenes, 69 clips, 0 failed, 4227 pairs/h
+30/40 scenes, 102 clips, 0 failed, 4220 pairs/h
+40/40 scenes, 137 clips, 0 failed, 4326 pairs/h
+done: 40 scenes, 137 clips, 0 failed in 82s
+40 scenes to generate (0 already committed) -> datasets/ood_check
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/40 scenes, 30 clips, 0 failed, 2971 pairs/h
+20/40 scenes, 60 clips, 0 failed, 2842 pairs/h
+30/40 scenes, 88 clips, 0 failed, 2672 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+40/40 scenes, 117 clips, 0 failed, 2566 pairs/h
+done: 40 scenes, 117 clips, 0 failed in 109s
+40 scenes to generate (0 already committed) -> datasets/ood_check
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/40 scenes, 28 clips, 0 failed, 2391 pairs/h
+20/40 scenes, 58 clips, 0 failed, 2899 pairs/h
+30/40 scenes, 88 clips, 0 failed, 3125 pairs/h
+40/40 scenes, 115 clips, 0 failed, 3254 pairs/h
+done: 40 scenes, 115 clips, 0 failed in 84s
+[guard] finished in 5.9 min, peak CPU 72C GPU 66C, paused 0x

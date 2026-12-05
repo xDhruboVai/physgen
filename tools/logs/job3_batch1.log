@@ -1,0 +1,68 @@
+350 scenes to generate (0 already committed) -> datasets/calib1
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/350 scenes, 37 clips, 0 failed, 2497 pairs/h
+20/350 scenes, 73 clips, 0 failed, 2988 pairs/h
+30/350 scenes, 105 clips, 0 failed, 2892 pairs/h
+40/350 scenes, 141 clips, 0 failed, 2989 pairs/h
+50/350 scenes, 175 clips, 0 failed, 3004 pairs/h
+60/350 scenes, 211 clips, 0 failed, 3054 pairs/h
+70/350 scenes, 249 clips, 0 failed, 3094 pairs/h
+80/350 scenes, 284 clips, 0 failed, 3044 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+90/350 scenes, 321 clips, 0 failed, 2451 pairs/h
+100/350 scenes, 356 clips, 0 failed, 2451 pairs/h
+110/350 scenes, 389 clips, 0 failed, 2472 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+120/350 scenes, 421 clips, 0 failed, 2241 pairs/h
+130/350 scenes, 456 clips, 0 failed, 2267 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+140/350 scenes, 492 clips, 0 failed, 1829 pairs/h
+150/350 scenes, 529 clips, 0 failed, 1870 pairs/h
+160/350 scenes, 563 clips, 0 failed, 1895 pairs/h
+170/350 scenes, 596 clips, 0 failed, 1912 pairs/h
+180/350 scenes, 629 clips, 0 failed, 1931 pairs/h
+190/350 scenes, 665 clips, 0 failed, 1941 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+200/350 scenes, 698 clips, 0 failed, 1884 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+210/350 scenes, 731 clips, 0 failed, 1405 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+220/350 scenes, 767 clips, 0 failed, 1410 pairs/h
+230/350 scenes, 801 clips, 0 failed, 1430 pairs/h
+240/350 scenes, 832 clips, 0 failed, 1446 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+250/350 scenes, 867 clips, 0 failed, 1439 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+260/350 scenes, 900 clips, 0 failed, 1460 pairs/h
+270/350 scenes, 935 clips, 0 failed, 1488 pairs/h
+280/350 scenes, 972 clips, 0 failed, 1506 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+290/350 scenes, 1006 clips, 0 failed, 1526 pairs/h
+300/350 scenes, 1037 clips, 0 failed, 1540 pairs/h
+310/350 scenes, 1070 clips, 0 failed, 1553 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+320/350 scenes, 1103 clips, 0 failed, 1436 pairs/h
+[guard] PAUSED (CPU 81C)
+[guard] resumed
+[guard] PAUSED (CPU 83C)
+[guard] resumed
+[guard] PAUSED (CPU 80C)
+[guard] resumed
+330/350 scenes, 1137 clips, 0 failed, 1422 pairs/h
+[guard] PAUSED (CPU 76C)
+[guard] resumed
+340/350 scenes, 1171 clips, 0 failed, 1420 pairs/h
+[guard] PAUSED (CPU 76C)

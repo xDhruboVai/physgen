@@ -1,0 +1,6 @@
+2 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+2/2 scenes, 8 clips, 0 failed, 40 pairs/h
+done: 2 scenes, 8 clips, 0 failed in 547s
+[guard] finished in 9.2 min, peak CPU 72C GPU 70C, paused 0x

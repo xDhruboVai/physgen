@@ -1,0 +1,52 @@
+129 scenes to generate (221 already committed) -> datasets/calib1
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/129 scenes, 33 clips, 0 failed, 1988 pairs/h
+20/129 scenes, 65 clips, 0 failed, 2263 pairs/h
+30/129 scenes, 100 clips, 0 failed, 2460 pairs/h
+40/129 scenes, 132 clips, 0 failed, 2395 pairs/h
+50/129 scenes, 167 clips, 0 failed, 2350 pairs/h
+[guard] PAUSED (CPU 86C)
+[guard] resumed
+[guard] PAUSED (CPU 86C)
+[guard] resumed
+60/129 scenes, 204 clips, 0 failed, 2417 pairs/h
+[guard] PAUSED (CPU 88C)
+[guard] resumed
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+[guard] PAUSED (CPU 85C)
+[guard] resumed
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+[guard] PAUSED (CPU 88C)
+[guard] resumed
+[guard] PAUSED (CPU 85C)
+[guard] resumed
+[guard] PAUSED (CPU 85C)
+[guard] resumed
+70/129 scenes, 238 clips, 0 failed, 2450 pairs/h
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+80/129 scenes, 270 clips, 0 failed, 2606 pairs/h
+[guard] PAUSED (CPU 85C)
+[guard] resumed
+[guard] PAUSED (CPU 86C)
+[guard] resumed
+90/129 scenes, 302 clips, 0 failed, 2684 pairs/h
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+100/129 scenes, 336 clips, 0 failed, 2786 pairs/h
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+[guard] PAUSED (CPU 84C)
+[guard] resumed
+110/129 scenes, 369 clips, 0 failed, 2799 pairs/h
+120/129 scenes, 404 clips, 0 failed, 2953 pairs/h
+129/129 scenes, 434 clips, 0 failed, 3079 pairs/h
+done: 129 scenes, 434 clips, 0 failed in 357s
+[guard] finished in 6.0 min, peak CPU 88C GPU 68C, paused 15x

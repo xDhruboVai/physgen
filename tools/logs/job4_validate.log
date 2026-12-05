@@ -1,0 +1,33 @@
+clips per split and class:
+class                 0     1     2     3
+split                                    
+test_id             500   499   422   278
+test_ood_env        300   298   255   163
+test_ood_objects    300   300   229   143
+test_ood_scenario   300   299   278     0
+test_ood_subtype    300   225   230    62
+train              6500  6468  5564  3218
+val                 500   499   431   262
+pairs per subtype:
+class  subtype
+1      S1.1       1517
+       S1.2       1747
+       S1.3       1707
+       S1.4       1956
+       S1.5        225
+       S1.6       1436
+2      S2.1       1241
+       S2.2       1139
+       S2.3       1116
+       S2.4        650
+       S2.5       1007
+       S2.6       1085
+       S2.7        230
+       S2.8        941
+3      S3.1       1291
+       S3.2       1349
+       S3.3         62
+       S3.4       1424
+warning: orphan shard (not in any manifest): shards/train/shard-20261203-195357-00004.tar.part
+validate: 28823 clips, 20123 pairs, 0 errors, 1 warnings
+[guard] finished in 4.3 min, peak CPU 70C GPU 66C, paused 0x

@@ -1,0 +1,972 @@
+== split train
+6500 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/6500 scenes, 36 clips, 0 failed, 3351 pairs/h
+20/6500 scenes, 70 clips, 0 failed, 4147 pairs/h
+30/6500 scenes, 104 clips, 0 failed, 4089 pairs/h
+40/6500 scenes, 138 clips, 0 failed, 4106 pairs/h
+50/6500 scenes, 172 clips, 0 failed, 4161 pairs/h
+60/6500 scenes, 207 clips, 0 failed, 4212 pairs/h
+70/6500 scenes, 242 clips, 0 failed, 4224 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+80/6500 scenes, 275 clips, 0 failed, 4160 pairs/h
+90/6500 scenes, 310 clips, 0 failed, 4238 pairs/h
+100/6500 scenes, 343 clips, 0 failed, 4322 pairs/h
+110/6500 scenes, 375 clips, 0 failed, 4375 pairs/h
+120/6500 scenes, 406 clips, 0 failed, 4260 pairs/h
+130/6500 scenes, 439 clips, 0 failed, 4352 pairs/h
+140/6500 scenes, 474 clips, 0 failed, 4418 pairs/h
+150/6500 scenes, 510 clips, 0 failed, 4482 pairs/h
+160/6500 scenes, 545 clips, 0 failed, 4526 pairs/h
+170/6500 scenes, 575 clips, 0 failed, 4567 pairs/h
+180/6500 scenes, 606 clips, 0 failed, 4548 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+190/6500 scenes, 636 clips, 0 failed, 4501 pairs/h
+200/6500 scenes, 670 clips, 0 failed, 4502 pairs/h
+210/6500 scenes, 702 clips, 0 failed, 4501 pairs/h
+220/6500 scenes, 738 clips, 0 failed, 4538 pairs/h
+230/6500 scenes, 771 clips, 0 failed, 4539 pairs/h
+240/6500 scenes, 801 clips, 0 failed, 4510 pairs/h
+250/6500 scenes, 835 clips, 0 failed, 4521 pairs/h
+260/6500 scenes, 865 clips, 0 failed, 4513 pairs/h
+270/6500 scenes, 899 clips, 0 failed, 4505 pairs/h
+280/6500 scenes, 935 clips, 0 failed, 4497 pairs/h
+290/6500 scenes, 968 clips, 0 failed, 4507 pairs/h
+300/6500 scenes, 999 clips, 0 failed, 4467 pairs/h
+310/6500 scenes, 1031 clips, 0 failed, 4435 pairs/h
+== split train
+6191 scenes to generate (309 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/6191 scenes, 31 clips, 0 failed, 3287 pairs/h
+20/6191 scenes, 64 clips, 0 failed, 4104 pairs/h
+30/6191 scenes, 98 clips, 0 failed, 4798 pairs/h
+40/6191 scenes, 131 clips, 0 failed, 5241 pairs/h
+50/6191 scenes, 166 clips, 0 failed, 5579 pairs/h
+60/6191 scenes, 201 clips, 0 failed, 5755 pairs/h
+70/6191 scenes, 236 clips, 0 failed, 5853 pairs/h
+80/6191 scenes, 267 clips, 0 failed, 5963 pairs/h
+90/6191 scenes, 300 clips, 0 failed, 6187 pairs/h
+100/6191 scenes, 333 clips, 0 failed, 6194 pairs/h
+110/6191 scenes, 365 clips, 0 failed, 6278 pairs/h
+120/6191 scenes, 399 clips, 0 failed, 6255 pairs/h
+130/6191 scenes, 430 clips, 0 failed, 6324 pairs/h
+140/6191 scenes, 465 clips, 0 failed, 6446 pairs/h
+150/6191 scenes, 497 clips, 0 failed, 6389 pairs/h
+160/6191 scenes, 527 clips, 0 failed, 6422 pairs/h
+170/6191 scenes, 561 clips, 0 failed, 6477 pairs/h
+180/6191 scenes, 594 clips, 0 failed, 6517 pairs/h
+190/6191 scenes, 628 clips, 0 failed, 6595 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+200/6191 scenes, 661 clips, 0 failed, 6641 pairs/h
+210/6191 scenes, 693 clips, 0 failed, 6702 pairs/h
+220/6191 scenes, 726 clips, 0 failed, 6648 pairs/h
+230/6191 scenes, 761 clips, 0 failed, 6764 pairs/h
+240/6191 scenes, 794 clips, 0 failed, 6686 pairs/h
+250/6191 scenes, 831 clips, 0 failed, 6788 pairs/h
+260/6191 scenes, 862 clips, 0 failed, 6747 pairs/h
+270/6191 scenes, 899 clips, 0 failed, 6749 pairs/h
+280/6191 scenes, 934 clips, 0 failed, 6842 pairs/h
+290/6191 scenes, 968 clips, 0 failed, 6870 pairs/h
+300/6191 scenes, 997 clips, 0 failed, 6850 pairs/h
+310/6191 scenes, 1034 clips, 0 failed, 6928 pairs/h
+320/6191 scenes, 1063 clips, 0 failed, 6856 pairs/h
+330/6191 scenes, 1094 clips, 0 failed, 6870 pairs/h
+340/6191 scenes, 1127 clips, 0 failed, 6895 pairs/h
+350/6191 scenes, 1161 clips, 0 failed, 6896 pairs/h
+360/6191 scenes, 1194 clips, 0 failed, 6916 pairs/h
+370/6191 scenes, 1228 clips, 0 failed, 6942 pairs/h
+380/6191 scenes, 1263 clips, 0 failed, 6950 pairs/h
+390/6191 scenes, 1294 clips, 0 failed, 6950 pairs/h
+400/6191 scenes, 1329 clips, 0 failed, 6968 pairs/h
+410/6191 scenes, 1363 clips, 0 failed, 6964 pairs/h
+420/6191 scenes, 1396 clips, 0 failed, 6945 pairs/h
+430/6191 scenes, 1431 clips, 0 failed, 6945 pairs/h
+440/6191 scenes, 1464 clips, 0 failed, 6956 pairs/h
+450/6191 scenes, 1499 clips, 0 failed, 6991 pairs/h
+460/6191 scenes, 1532 clips, 0 failed, 6985 pairs/h
+470/6191 scenes, 1564 clips, 0 failed, 6977 pairs/h
+480/6191 scenes, 1600 clips, 0 failed, 6951 pairs/h
+490/6191 scenes, 1636 clips, 0 failed, 6963 pairs/h
+500/6191 scenes, 1671 clips, 0 failed, 6962 pairs/h
+510/6191 scenes, 1707 clips, 0 failed, 6978 pairs/h
+520/6191 scenes, 1741 clips, 0 failed, 6974 pairs/h
+530/6191 scenes, 1773 clips, 0 failed, 6965 pairs/h
+540/6191 scenes, 1805 clips, 0 failed, 6936 pairs/h
+550/6191 scenes, 1834 clips, 0 failed, 6938 pairs/h
+560/6191 scenes, 1867 clips, 0 failed, 6963 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+570/6191 scenes, 1899 clips, 0 failed, 6966 pairs/h
+580/6191 scenes, 1929 clips, 0 failed, 6933 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+590/6191 scenes, 1962 clips, 0 failed, 6952 pairs/h
+600/6191 scenes, 1996 clips, 0 failed, 6976 pairs/h
+610/6191 scenes, 2030 clips, 0 failed, 6958 pairs/h
+620/6191 scenes, 2063 clips, 0 failed, 6953 pairs/h
+630/6191 scenes, 2099 clips, 0 failed, 6947 pairs/h
+640/6191 scenes, 2134 clips, 0 failed, 6946 pairs/h
+650/6191 scenes, 2166 clips, 0 failed, 6966 pairs/h
+660/6191 scenes, 2198 clips, 0 failed, 6947 pairs/h
+670/6191 scenes, 2232 clips, 0 failed, 6921 pairs/h
+680/6191 scenes, 2266 clips, 0 failed, 6934 pairs/h
+690/6191 scenes, 2297 clips, 0 failed, 6930 pairs/h
+700/6191 scenes, 2329 clips, 0 failed, 6928 pairs/h
+710/6191 scenes, 2363 clips, 0 failed, 6927 pairs/h
+720/6191 scenes, 2400 clips, 0 failed, 6934 pairs/h
+730/6191 scenes, 2433 clips, 0 failed, 6930 pairs/h
+740/6191 scenes, 2468 clips, 0 failed, 6887 pairs/h
+750/6191 scenes, 2498 clips, 0 failed, 6885 pairs/h
+760/6191 scenes, 2533 clips, 0 failed, 6890 pairs/h
+770/6191 scenes, 2570 clips, 0 failed, 6906 pairs/h
+780/6191 scenes, 2605 clips, 0 failed, 6901 pairs/h
+790/6191 scenes, 2638 clips, 0 failed, 6918 pairs/h
+800/6191 scenes, 2670 clips, 0 failed, 6909 pairs/h
+810/6191 scenes, 2705 clips, 0 failed, 6941 pairs/h
+820/6191 scenes, 2740 clips, 0 failed, 6953 pairs/h
+830/6191 scenes, 2772 clips, 0 failed, 6932 pairs/h
+840/6191 scenes, 2809 clips, 0 failed, 6945 pairs/h
+850/6191 scenes, 2845 clips, 0 failed, 6976 pairs/h
+860/6191 scenes, 2879 clips, 0 failed, 6979 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+870/6191 scenes, 2913 clips, 0 failed, 6980 pairs/h
+880/6191 scenes, 2946 clips, 0 failed, 6992 pairs/h
+890/6191 scenes, 2981 clips, 0 failed, 7018 pairs/h
+900/6191 scenes, 3012 clips, 0 failed, 7001 pairs/h
+910/6191 scenes, 3046 clips, 0 failed, 7001 pairs/h
+920/6191 scenes, 3079 clips, 0 failed, 7008 pairs/h
+930/6191 scenes, 3113 clips, 0 failed, 7000 pairs/h
+940/6191 scenes, 3146 clips, 0 failed, 7016 pairs/h
+950/6191 scenes, 3177 clips, 0 failed, 7024 pairs/h
+960/6191 scenes, 3212 clips, 0 failed, 7035 pairs/h
+970/6191 scenes, 3245 clips, 0 failed, 7024 pairs/h
+980/6191 scenes, 3280 clips, 0 failed, 7011 pairs/h
+990/6191 scenes, 3313 clips, 0 failed, 7021 pairs/h
+1000/6191 scenes, 3348 clips, 0 failed, 7014 pairs/h
+1010/6191 scenes, 3380 clips, 0 failed, 7030 pairs/h
+1020/6191 scenes, 3415 clips, 0 failed, 7011 pairs/h
+1030/6191 scenes, 3449 clips, 0 failed, 7009 pairs/h
+1040/6191 scenes, 3480 clips, 0 failed, 7016 pairs/h
+1050/6191 scenes, 3514 clips, 0 failed, 7015 pairs/h
+1060/6191 scenes, 3547 clips, 0 failed, 7016 pairs/h
+1070/6191 scenes, 3579 clips, 0 failed, 7008 pairs/h
+1080/6191 scenes, 3612 clips, 0 failed, 6989 pairs/h
+1090/6191 scenes, 3644 clips, 0 failed, 6990 pairs/h
+1100/6191 scenes, 3676 clips, 0 failed, 7000 pairs/h
+1110/6191 scenes, 3711 clips, 0 failed, 6999 pairs/h
+1120/6191 scenes, 3748 clips, 0 failed, 7027 pairs/h
+1130/6191 scenes, 3784 clips, 0 failed, 7025 pairs/h
+1140/6191 scenes, 3816 clips, 0 failed, 7017 pairs/h
+1150/6191 scenes, 3849 clips, 0 failed, 7018 pairs/h
+1160/6191 scenes, 3883 clips, 0 failed, 7021 pairs/h
+1170/6191 scenes, 3914 clips, 0 failed, 7020 pairs/h
+1180/6191 scenes, 3945 clips, 0 failed, 7018 pairs/h
+1190/6191 scenes, 3976 clips, 0 failed, 7025 pairs/h
+1200/6191 scenes, 4010 clips, 0 failed, 7027 pairs/h
+1210/6191 scenes, 4038 clips, 0 failed, 7011 pairs/h
+1220/6191 scenes, 4069 clips, 0 failed, 6984 pairs/h
+1230/6191 scenes, 4105 clips, 0 failed, 6997 pairs/h
+1240/6191 scenes, 4142 clips, 0 failed, 7012 pairs/h
+1250/6191 scenes, 4176 clips, 0 failed, 7013 pairs/h
+1260/6191 scenes, 4207 clips, 0 failed, 7007 pairs/h
+1270/6191 scenes, 4236 clips, 0 failed, 7002 pairs/h
+1280/6191 scenes, 4270 clips, 0 failed, 6993 pairs/h
+1290/6191 scenes, 4304 clips, 0 failed, 6985 pairs/h
+1300/6191 scenes, 4340 clips, 0 failed, 6985 pairs/h
+1310/6191 scenes, 4371 clips, 0 failed, 6990 pairs/h
+1320/6191 scenes, 4407 clips, 0 failed, 6994 pairs/h
+1330/6191 scenes, 4439 clips, 0 failed, 6985 pairs/h
+1340/6191 scenes, 4474 clips, 0 failed, 6980 pairs/h
+1350/6191 scenes, 4510 clips, 0 failed, 6999 pairs/h
+1360/6191 scenes, 4544 clips, 0 failed, 6997 pairs/h
+1370/6191 scenes, 4579 clips, 0 failed, 6997 pairs/h
+1380/6191 scenes, 4610 clips, 0 failed, 6982 pairs/h
+1390/6191 scenes, 4646 clips, 0 failed, 7001 pairs/h
+1400/6191 scenes, 4683 clips, 0 failed, 7001 pairs/h
+1410/6191 scenes, 4715 clips, 0 failed, 7001 pairs/h
+1420/6191 scenes, 4745 clips, 0 failed, 6997 pairs/h
+1430/6191 scenes, 4781 clips, 0 failed, 7007 pairs/h
+1440/6191 scenes, 4814 clips, 0 failed, 7012 pairs/h
+1450/6191 scenes, 4847 clips, 0 failed, 6999 pairs/h
+1460/6191 scenes, 4882 clips, 0 failed, 7008 pairs/h
+1470/6191 scenes, 4915 clips, 0 failed, 6997 pairs/h
+1480/6191 scenes, 4950 clips, 0 failed, 6993 pairs/h
+1490/6191 scenes, 4983 clips, 0 failed, 7000 pairs/h
+1500/6191 scenes, 5017 clips, 0 failed, 7008 pairs/h
+1510/6191 scenes, 5050 clips, 0 failed, 7009 pairs/h
+1520/6191 scenes, 5085 clips, 0 failed, 7007 pairs/h
+1530/6191 scenes, 5118 clips, 0 failed, 7013 pairs/h
+1540/6191 scenes, 5152 clips, 0 failed, 7006 pairs/h
+1550/6191 scenes, 5184 clips, 0 failed, 6995 pairs/h
+1560/6191 scenes, 5216 clips, 0 failed, 6997 pairs/h
+1570/6191 scenes, 5244 clips, 0 failed, 6978 pairs/h
+1580/6191 scenes, 5277 clips, 0 failed, 6985 pairs/h
+1590/6191 scenes, 5308 clips, 0 failed, 6974 pairs/h
+1600/6191 scenes, 5340 clips, 0 failed, 6972 pairs/h
+1610/6191 scenes, 5375 clips, 0 failed, 6974 pairs/h
+1620/6191 scenes, 5409 clips, 0 failed, 6973 pairs/h
+1630/6191 scenes, 5443 clips, 0 failed, 6972 pairs/h
+1640/6191 scenes, 5476 clips, 0 failed, 6976 pairs/h
+1650/6191 scenes, 5509 clips, 0 failed, 6980 pairs/h
+1660/6191 scenes, 5543 clips, 0 failed, 6976 pairs/h
+1670/6191 scenes, 5573 clips, 0 failed, 6968 pairs/h
+1680/6191 scenes, 5607 clips, 0 failed, 6969 pairs/h
+1690/6191 scenes, 5641 clips, 0 failed, 6974 pairs/h
+1700/6191 scenes, 5676 clips, 0 failed, 6980 pairs/h
+1710/6191 scenes, 5710 clips, 0 failed, 6977 pairs/h
+1720/6191 scenes, 5745 clips, 0 failed, 6978 pairs/h
+1730/6191 scenes, 5773 clips, 0 failed, 6966 pairs/h
+1740/6191 scenes, 5803 clips, 0 failed, 6955 pairs/h
+1750/6191 scenes, 5837 clips, 0 failed, 6956 pairs/h
+1760/6191 scenes, 5875 clips, 0 failed, 6964 pairs/h
+1770/6191 scenes, 5907 clips, 0 failed, 6961 pairs/h
+1780/6191 scenes, 5940 clips, 0 failed, 6958 pairs/h
+1790/6191 scenes, 5973 clips, 0 failed, 6965 pairs/h
+1800/6191 scenes, 6007 clips, 0 failed, 6962 pairs/h
+1810/6191 scenes, 6040 clips, 0 failed, 6961 pairs/h
+1820/6191 scenes, 6076 clips, 0 failed, 6964 pairs/h
+1830/6191 scenes, 6110 clips, 0 failed, 6963 pairs/h
+1840/6191 scenes, 6141 clips, 0 failed, 6962 pairs/h
+1850/6191 scenes, 6176 clips, 0 failed, 6947 pairs/h
+1860/6191 scenes, 6210 clips, 0 failed, 6952 pairs/h
+1870/6191 scenes, 6244 clips, 0 failed, 6954 pairs/h
+1880/6191 scenes, 6276 clips, 0 failed, 6952 pairs/h
+1890/6191 scenes, 6306 clips, 0 failed, 6949 pairs/h
+1900/6191 scenes, 6343 clips, 0 failed, 6967 pairs/h
+1910/6191 scenes, 6376 clips, 0 failed, 6965 pairs/h
+1920/6191 scenes, 6407 clips, 0 failed, 6969 pairs/h
+1930/6191 scenes, 6443 clips, 0 failed, 6959 pairs/h
+1940/6191 scenes, 6481 clips, 0 failed, 6975 pairs/h
+1950/6191 scenes, 6512 clips, 0 failed, 6980 pairs/h
+1960/6191 scenes, 6542 clips, 0 failed, 6973 pairs/h
+1970/6191 scenes, 6579 clips, 0 failed, 6977 pairs/h
+1980/6191 scenes, 6617 clips, 0 failed, 6982 pairs/h
+1990/6191 scenes, 6648 clips, 0 failed, 6973 pairs/h
+2000/6191 scenes, 6684 clips, 0 failed, 6984 pairs/h
+2010/6191 scenes, 6718 clips, 0 failed, 6986 pairs/h
+2020/6191 scenes, 6755 clips, 0 failed, 6992 pairs/h
+2030/6191 scenes, 6789 clips, 0 failed, 6994 pairs/h
+2040/6191 scenes, 6822 clips, 0 failed, 6990 pairs/h
+2050/6191 scenes, 6855 clips, 0 failed, 6992 pairs/h
+2060/6191 scenes, 6888 clips, 0 failed, 6995 pairs/h
+2070/6191 scenes, 6921 clips, 0 failed, 6996 pairs/h
+2080/6191 scenes, 6955 clips, 0 failed, 7002 pairs/h
+2090/6191 scenes, 6989 clips, 0 failed, 7000 pairs/h
+2100/6191 scenes, 7022 clips, 0 failed, 6999 pairs/h
+2110/6191 scenes, 7054 clips, 0 failed, 6992 pairs/h
+2120/6191 scenes, 7085 clips, 0 failed, 6986 pairs/h
+2130/6191 scenes, 7118 clips, 0 failed, 6974 pairs/h
+2140/6191 scenes, 7151 clips, 0 failed, 6978 pairs/h
+2150/6191 scenes, 7187 clips, 0 failed, 6980 pairs/h
+2160/6191 scenes, 7219 clips, 0 failed, 6970 pairs/h
+2170/6191 scenes, 7249 clips, 0 failed, 6965 pairs/h
+2180/6191 scenes, 7282 clips, 0 failed, 6966 pairs/h
+2190/6191 scenes, 7317 clips, 0 failed, 6972 pairs/h
+2200/6191 scenes, 7350 clips, 0 failed, 6971 pairs/h
+2210/6191 scenes, 7380 clips, 0 failed, 6959 pairs/h
+2220/6191 scenes, 7414 clips, 0 failed, 6950 pairs/h
+2230/6191 scenes, 7448 clips, 0 failed, 6940 pairs/h
+2240/6191 scenes, 7480 clips, 0 failed, 6929 pairs/h
+2250/6191 scenes, 7517 clips, 0 failed, 6930 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+2260/6191 scenes, 7553 clips, 0 failed, 6926 pairs/h
+2270/6191 scenes, 7588 clips, 0 failed, 6923 pairs/h
+2280/6191 scenes, 7620 clips, 0 failed, 6922 pairs/h
+2290/6191 scenes, 7653 clips, 0 failed, 6919 pairs/h
+2300/6191 scenes, 7687 clips, 0 failed, 6925 pairs/h
+2310/6191 scenes, 7722 clips, 0 failed, 6927 pairs/h
+2320/6191 scenes, 7756 clips, 0 failed, 6927 pairs/h
+2330/6191 scenes, 7789 clips, 0 failed, 6924 pairs/h
+2340/6191 scenes, 7823 clips, 0 failed, 6927 pairs/h
+2350/6191 scenes, 7859 clips, 0 failed, 6933 pairs/h
+2360/6191 scenes, 7894 clips, 0 failed, 6936 pairs/h
+2370/6191 scenes, 7928 clips, 0 failed, 6934 pairs/h
+2380/6191 scenes, 7960 clips, 0 failed, 6935 pairs/h
+2390/6191 scenes, 7994 clips, 0 failed, 6940 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+2400/6191 scenes, 8028 clips, 0 failed, 6942 pairs/h
+2410/6191 scenes, 8066 clips, 0 failed, 6951 pairs/h
+2420/6191 scenes, 8101 clips, 0 failed, 6949 pairs/h
+2430/6191 scenes, 8133 clips, 0 failed, 6949 pairs/h
+2440/6191 scenes, 8168 clips, 0 failed, 6955 pairs/h
+2450/6191 scenes, 8199 clips, 0 failed, 6949 pairs/h
+2460/6191 scenes, 8232 clips, 0 failed, 6943 pairs/h
+2470/6191 scenes, 8262 clips, 0 failed, 6941 pairs/h
+2480/6191 scenes, 8297 clips, 0 failed, 6941 pairs/h
+2490/6191 scenes, 8331 clips, 0 failed, 6941 pairs/h
+2500/6191 scenes, 8362 clips, 0 failed, 6938 pairs/h
+2510/6191 scenes, 8397 clips, 0 failed, 6936 pairs/h
+2520/6191 scenes, 8429 clips, 0 failed, 6935 pairs/h
+2530/6191 scenes, 8465 clips, 0 failed, 6936 pairs/h
+2540/6191 scenes, 8498 clips, 0 failed, 6933 pairs/h
+2550/6191 scenes, 8531 clips, 0 failed, 6925 pairs/h
+2560/6191 scenes, 8567 clips, 0 failed, 6930 pairs/h
+2570/6191 scenes, 8600 clips, 0 failed, 6922 pairs/h
+2580/6191 scenes, 8634 clips, 0 failed, 6927 pairs/h
+2590/6191 scenes, 8668 clips, 0 failed, 6927 pairs/h
+2600/6191 scenes, 8702 clips, 0 failed, 6927 pairs/h
+2610/6191 scenes, 8733 clips, 0 failed, 6921 pairs/h
+2620/6191 scenes, 8770 clips, 0 failed, 6927 pairs/h
+2630/6191 scenes, 8805 clips, 0 failed, 6928 pairs/h
+2640/6191 scenes, 8835 clips, 0 failed, 6927 pairs/h
+2650/6191 scenes, 8868 clips, 0 failed, 6923 pairs/h
+2660/6191 scenes, 8899 clips, 0 failed, 6919 pairs/h
+2670/6191 scenes, 8934 clips, 0 failed, 6919 pairs/h
+2680/6191 scenes, 8967 clips, 0 failed, 6918 pairs/h
+2690/6191 scenes, 9000 clips, 0 failed, 6921 pairs/h
+2700/6191 scenes, 9033 clips, 0 failed, 6923 pairs/h
+2710/6191 scenes, 9067 clips, 0 failed, 6927 pairs/h
+2720/6191 scenes, 9101 clips, 0 failed, 6927 pairs/h
+2730/6191 scenes, 9130 clips, 0 failed, 6923 pairs/h
+2740/6191 scenes, 9161 clips, 0 failed, 6916 pairs/h
+2750/6191 scenes, 9195 clips, 0 failed, 6917 pairs/h
+2760/6191 scenes, 9231 clips, 0 failed, 6923 pairs/h
+2770/6191 scenes, 9263 clips, 0 failed, 6914 pairs/h
+2780/6191 scenes, 9293 clips, 0 failed, 6911 pairs/h
+2790/6191 scenes, 9324 clips, 0 failed, 6901 pairs/h
+2800/6191 scenes, 9356 clips, 0 failed, 6902 pairs/h
+2810/6191 scenes, 9390 clips, 0 failed, 6905 pairs/h
+2820/6191 scenes, 9420 clips, 0 failed, 6906 pairs/h
+2830/6191 scenes, 9451 clips, 0 failed, 6899 pairs/h
+2840/6191 scenes, 9487 clips, 0 failed, 6902 pairs/h
+2850/6191 scenes, 9522 clips, 0 failed, 6903 pairs/h
+2860/6191 scenes, 9549 clips, 0 failed, 6893 pairs/h
+2870/6191 scenes, 9581 clips, 0 failed, 6891 pairs/h
+2880/6191 scenes, 9615 clips, 0 failed, 6894 pairs/h
+2890/6191 scenes, 9648 clips, 0 failed, 6890 pairs/h
+2900/6191 scenes, 9680 clips, 0 failed, 6888 pairs/h
+2910/6191 scenes, 9716 clips, 0 failed, 6891 pairs/h
+2920/6191 scenes, 9749 clips, 0 failed, 6890 pairs/h
+2930/6191 scenes, 9783 clips, 0 failed, 6887 pairs/h
+2940/6191 scenes, 9815 clips, 0 failed, 6884 pairs/h
+2950/6191 scenes, 9843 clips, 0 failed, 6882 pairs/h
+2960/6191 scenes, 9876 clips, 0 failed, 6875 pairs/h
+2970/6191 scenes, 9907 clips, 0 failed, 6877 pairs/h
+2980/6191 scenes, 9943 clips, 0 failed, 6882 pairs/h
+2990/6191 scenes, 9981 clips, 0 failed, 6891 pairs/h
+3000/6191 scenes, 10016 clips, 0 failed, 6889 pairs/h
+3010/6191 scenes, 10051 clips, 0 failed, 6888 pairs/h
+3020/6191 scenes, 10086 clips, 0 failed, 6892 pairs/h
+3030/6191 scenes, 10124 clips, 0 failed, 6894 pairs/h
+3040/6191 scenes, 10159 clips, 0 failed, 6896 pairs/h
+3050/6191 scenes, 10194 clips, 0 failed, 6892 pairs/h
+3060/6191 scenes, 10230 clips, 0 failed, 6886 pairs/h
+3070/6191 scenes, 10262 clips, 0 failed, 6887 pairs/h
+3080/6191 scenes, 10297 clips, 0 failed, 6888 pairs/h
+3090/6191 scenes, 10329 clips, 0 failed, 6890 pairs/h
+3100/6191 scenes, 10362 clips, 0 failed, 6889 pairs/h
+3110/6191 scenes, 10393 clips, 0 failed, 6885 pairs/h
+3120/6191 scenes, 10426 clips, 0 failed, 6885 pairs/h
+3130/6191 scenes, 10457 clips, 0 failed, 6886 pairs/h
+3140/6191 scenes, 10491 clips, 0 failed, 6885 pairs/h
+3150/6191 scenes, 10529 clips, 0 failed, 6888 pairs/h
+3160/6191 scenes, 10565 clips, 0 failed, 6891 pairs/h
+3170/6191 scenes, 10598 clips, 0 failed, 6896 pairs/h
+3180/6191 scenes, 10633 clips, 0 failed, 6895 pairs/h
+3190/6191 scenes, 10666 clips, 0 failed, 6896 pairs/h
+3200/6191 scenes, 10701 clips, 0 failed, 6895 pairs/h
+3210/6191 scenes, 10734 clips, 0 failed, 6890 pairs/h
+3220/6191 scenes, 10769 clips, 0 failed, 6889 pairs/h
+3230/6191 scenes, 10802 clips, 0 failed, 6890 pairs/h
+3240/6191 scenes, 10835 clips, 0 failed, 6894 pairs/h
+3250/6191 scenes, 10870 clips, 0 failed, 6892 pairs/h
+3260/6191 scenes, 10907 clips, 0 failed, 6897 pairs/h
+3270/6191 scenes, 10941 clips, 0 failed, 6895 pairs/h
+3280/6191 scenes, 10977 clips, 0 failed, 6895 pairs/h
+3290/6191 scenes, 11007 clips, 0 failed, 6892 pairs/h
+3300/6191 scenes, 11042 clips, 0 failed, 6891 pairs/h
+3310/6191 scenes, 11079 clips, 0 failed, 6896 pairs/h
+3320/6191 scenes, 11113 clips, 0 failed, 6894 pairs/h
+3330/6191 scenes, 11147 clips, 0 failed, 6895 pairs/h
+3340/6191 scenes, 11181 clips, 0 failed, 6893 pairs/h
+3350/6191 scenes, 11215 clips, 0 failed, 6894 pairs/h
+3360/6191 scenes, 11247 clips, 0 failed, 6891 pairs/h
+3370/6191 scenes, 11280 clips, 0 failed, 6887 pairs/h
+3380/6191 scenes, 11310 clips, 0 failed, 6884 pairs/h
+3390/6191 scenes, 11346 clips, 0 failed, 6886 pairs/h
+3400/6191 scenes, 11381 clips, 0 failed, 6884 pairs/h
+3410/6191 scenes, 11413 clips, 0 failed, 6879 pairs/h
+3420/6191 scenes, 11447 clips, 0 failed, 6882 pairs/h
+3430/6191 scenes, 11478 clips, 0 failed, 6878 pairs/h
+3440/6191 scenes, 11511 clips, 0 failed, 6885 pairs/h
+3450/6191 scenes, 11543 clips, 0 failed, 6882 pairs/h
+3460/6191 scenes, 11581 clips, 0 failed, 6880 pairs/h
+3470/6191 scenes, 11616 clips, 0 failed, 6879 pairs/h
+3480/6191 scenes, 11651 clips, 0 failed, 6885 pairs/h
+3490/6191 scenes, 11685 clips, 0 failed, 6889 pairs/h
+3500/6191 scenes, 11717 clips, 0 failed, 6882 pairs/h
+3510/6191 scenes, 11752 clips, 0 failed, 6885 pairs/h
+3520/6191 scenes, 11780 clips, 0 failed, 6880 pairs/h
+3530/6191 scenes, 11813 clips, 0 failed, 6879 pairs/h
+3540/6191 scenes, 11847 clips, 0 failed, 6879 pairs/h
+3550/6191 scenes, 11880 clips, 0 failed, 6884 pairs/h
+3560/6191 scenes, 11915 clips, 0 failed, 6881 pairs/h
+3570/6191 scenes, 11947 clips, 0 failed, 6880 pairs/h
+3580/6191 scenes, 11983 clips, 0 failed, 6885 pairs/h
+3590/6191 scenes, 12012 clips, 0 failed, 6880 pairs/h
+3600/6191 scenes, 12043 clips, 0 failed, 6877 pairs/h
+3610/6191 scenes, 12079 clips, 0 failed, 6876 pairs/h
+3620/6191 scenes, 12112 clips, 0 failed, 6879 pairs/h
+3630/6191 scenes, 12144 clips, 0 failed, 6874 pairs/h
+3640/6191 scenes, 12178 clips, 0 failed, 6880 pairs/h
+3650/6191 scenes, 12212 clips, 0 failed, 6878 pairs/h
+3660/6191 scenes, 12243 clips, 0 failed, 6877 pairs/h
+3670/6191 scenes, 12274 clips, 0 failed, 6875 pairs/h
+3680/6191 scenes, 12308 clips, 0 failed, 6879 pairs/h
+3690/6191 scenes, 12342 clips, 0 failed, 6877 pairs/h
+3700/6191 scenes, 12376 clips, 0 failed, 6882 pairs/h
+3710/6191 scenes, 12408 clips, 0 failed, 6877 pairs/h
+3720/6191 scenes, 12441 clips, 0 failed, 6874 pairs/h
+3730/6191 scenes, 12477 clips, 0 failed, 6882 pairs/h
+3740/6191 scenes, 12507 clips, 0 failed, 6881 pairs/h
+3750/6191 scenes, 12542 clips, 0 failed, 6884 pairs/h
+3760/6191 scenes, 12576 clips, 0 failed, 6884 pairs/h
+3770/6191 scenes, 12612 clips, 0 failed, 6891 pairs/h
+3780/6191 scenes, 12647 clips, 0 failed, 6892 pairs/h
+3790/6191 scenes, 12681 clips, 0 failed, 6896 pairs/h
+3800/6191 scenes, 12716 clips, 0 failed, 6893 pairs/h
+3810/6191 scenes, 12750 clips, 0 failed, 6895 pairs/h
+3820/6191 scenes, 12784 clips, 0 failed, 6886 pairs/h
+3830/6191 scenes, 12818 clips, 0 failed, 6886 pairs/h
+3840/6191 scenes, 12849 clips, 0 failed, 6890 pairs/h
+3850/6191 scenes, 12880 clips, 0 failed, 6886 pairs/h
+3860/6191 scenes, 12915 clips, 0 failed, 6889 pairs/h
+3870/6191 scenes, 12948 clips, 0 failed, 6889 pairs/h
+3880/6191 scenes, 12981 clips, 0 failed, 6887 pairs/h
+3890/6191 scenes, 13016 clips, 0 failed, 6890 pairs/h
+3900/6191 scenes, 13049 clips, 0 failed, 6892 pairs/h
+3910/6191 scenes, 13084 clips, 0 failed, 6893 pairs/h
+3920/6191 scenes, 13118 clips, 0 failed, 6893 pairs/h
+3930/6191 scenes, 13149 clips, 0 failed, 6893 pairs/h
+3940/6191 scenes, 13183 clips, 0 failed, 6892 pairs/h
+3950/6191 scenes, 13214 clips, 0 failed, 6887 pairs/h
+3960/6191 scenes, 13251 clips, 0 failed, 6890 pairs/h
+3970/6191 scenes, 13284 clips, 0 failed, 6892 pairs/h
+3980/6191 scenes, 13317 clips, 0 failed, 6892 pairs/h
+3990/6191 scenes, 13350 clips, 0 failed, 6895 pairs/h
+4000/6191 scenes, 13384 clips, 0 failed, 6900 pairs/h
+4010/6191 scenes, 13419 clips, 0 failed, 6901 pairs/h
+4020/6191 scenes, 13451 clips, 0 failed, 6904 pairs/h
+4030/6191 scenes, 13485 clips, 0 failed, 6900 pairs/h
+4040/6191 scenes, 13517 clips, 0 failed, 6897 pairs/h
+4050/6191 scenes, 13550 clips, 0 failed, 6896 pairs/h
+4060/6191 scenes, 13585 clips, 0 failed, 6900 pairs/h
+4070/6191 scenes, 13619 clips, 0 failed, 6894 pairs/h
+4080/6191 scenes, 13655 clips, 0 failed, 6892 pairs/h
+4090/6191 scenes, 13689 clips, 0 failed, 6896 pairs/h
+4100/6191 scenes, 13718 clips, 0 failed, 6892 pairs/h
+4110/6191 scenes, 13751 clips, 0 failed, 6892 pairs/h
+4120/6191 scenes, 13783 clips, 0 failed, 6889 pairs/h
+4130/6191 scenes, 13818 clips, 0 failed, 6892 pairs/h
+4140/6191 scenes, 13851 clips, 0 failed, 6892 pairs/h
+4150/6191 scenes, 13885 clips, 0 failed, 6892 pairs/h
+4160/6191 scenes, 13916 clips, 0 failed, 6889 pairs/h
+4170/6191 scenes, 13951 clips, 0 failed, 6887 pairs/h
+4180/6191 scenes, 13986 clips, 0 failed, 6884 pairs/h
+4190/6191 scenes, 14021 clips, 0 failed, 6890 pairs/h
+4200/6191 scenes, 14058 clips, 0 failed, 6889 pairs/h
+4210/6191 scenes, 14089 clips, 0 failed, 6891 pairs/h
+4220/6191 scenes, 14123 clips, 0 failed, 6888 pairs/h
+4230/6191 scenes, 14156 clips, 0 failed, 6885 pairs/h
+4240/6191 scenes, 14189 clips, 0 failed, 6890 pairs/h
+4250/6191 scenes, 14221 clips, 0 failed, 6890 pairs/h
+4260/6191 scenes, 14255 clips, 0 failed, 6885 pairs/h
+4270/6191 scenes, 14287 clips, 0 failed, 6886 pairs/h
+4280/6191 scenes, 14321 clips, 0 failed, 6889 pairs/h
+4290/6191 scenes, 14356 clips, 0 failed, 6893 pairs/h
+4300/6191 scenes, 14391 clips, 0 failed, 6895 pairs/h
+4310/6191 scenes, 14424 clips, 0 failed, 6895 pairs/h
+4320/6191 scenes, 14456 clips, 0 failed, 6896 pairs/h
+4330/6191 scenes, 14489 clips, 0 failed, 6900 pairs/h
+4340/6191 scenes, 14524 clips, 0 failed, 6901 pairs/h
+4350/6191 scenes, 14554 clips, 0 failed, 6902 pairs/h
+4360/6191 scenes, 14583 clips, 0 failed, 6901 pairs/h
+4370/6191 scenes, 14619 clips, 0 failed, 6903 pairs/h
+4380/6191 scenes, 14654 clips, 0 failed, 6907 pairs/h
+4390/6191 scenes, 14685 clips, 0 failed, 6909 pairs/h
+4400/6191 scenes, 14717 clips, 0 failed, 6909 pairs/h
+4410/6191 scenes, 14749 clips, 0 failed, 6910 pairs/h
+4420/6191 scenes, 14782 clips, 0 failed, 6908 pairs/h
+4430/6191 scenes, 14816 clips, 0 failed, 6905 pairs/h
+4440/6191 scenes, 14854 clips, 0 failed, 6912 pairs/h
+4450/6191 scenes, 14888 clips, 0 failed, 6913 pairs/h
+4460/6191 scenes, 14919 clips, 0 failed, 6906 pairs/h
+4470/6191 scenes, 14953 clips, 0 failed, 6906 pairs/h
+4480/6191 scenes, 14988 clips, 0 failed, 6908 pairs/h
+4490/6191 scenes, 15023 clips, 0 failed, 6908 pairs/h
+4500/6191 scenes, 15058 clips, 0 failed, 6907 pairs/h
+4510/6191 scenes, 15091 clips, 0 failed, 6910 pairs/h
+4520/6191 scenes, 15127 clips, 0 failed, 6910 pairs/h
+4530/6191 scenes, 15166 clips, 0 failed, 6918 pairs/h
+4540/6191 scenes, 15202 clips, 0 failed, 6918 pairs/h
+4550/6191 scenes, 15236 clips, 0 failed, 6921 pairs/h
+4560/6191 scenes, 15269 clips, 0 failed, 6919 pairs/h
+4570/6191 scenes, 15304 clips, 0 failed, 6924 pairs/h
+4580/6191 scenes, 15341 clips, 0 failed, 6925 pairs/h
+4590/6191 scenes, 15374 clips, 0 failed, 6925 pairs/h
+4600/6191 scenes, 15409 clips, 0 failed, 6926 pairs/h
+4610/6191 scenes, 15443 clips, 0 failed, 6924 pairs/h
+4620/6191 scenes, 15480 clips, 0 failed, 6930 pairs/h
+4630/6191 scenes, 15510 clips, 0 failed, 6926 pairs/h
+4640/6191 scenes, 15542 clips, 0 failed, 6924 pairs/h
+4650/6191 scenes, 15575 clips, 0 failed, 6926 pairs/h
+4660/6191 scenes, 15605 clips, 0 failed, 6922 pairs/h
+4670/6191 scenes, 15641 clips, 0 failed, 6928 pairs/h
+4680/6191 scenes, 15675 clips, 0 failed, 6926 pairs/h
+4690/6191 scenes, 15707 clips, 0 failed, 6925 pairs/h
+4700/6191 scenes, 15740 clips, 0 failed, 6927 pairs/h
+4710/6191 scenes, 15769 clips, 0 failed, 6926 pairs/h
+4720/6191 scenes, 15806 clips, 0 failed, 6923 pairs/h
+4730/6191 scenes, 15841 clips, 0 failed, 6927 pairs/h
+4740/6191 scenes, 15875 clips, 0 failed, 6925 pairs/h
+4750/6191 scenes, 15907 clips, 0 failed, 6921 pairs/h
+4760/6191 scenes, 15942 clips, 0 failed, 6919 pairs/h
+4770/6191 scenes, 15975 clips, 0 failed, 6919 pairs/h
+4780/6191 scenes, 16008 clips, 0 failed, 6918 pairs/h
+4790/6191 scenes, 16042 clips, 0 failed, 6919 pairs/h
+4800/6191 scenes, 16077 clips, 0 failed, 6918 pairs/h
+4810/6191 scenes, 16106 clips, 0 failed, 6914 pairs/h
+4820/6191 scenes, 16138 clips, 0 failed, 6914 pairs/h
+4830/6191 scenes, 16171 clips, 0 failed, 6913 pairs/h
+4840/6191 scenes, 16205 clips, 0 failed, 6909 pairs/h
+4850/6191 scenes, 16240 clips, 0 failed, 6907 pairs/h
+4860/6191 scenes, 16271 clips, 0 failed, 6906 pairs/h
+4870/6191 scenes, 16304 clips, 0 failed, 6901 pairs/h
+4880/6191 scenes, 16338 clips, 0 failed, 6902 pairs/h
+4890/6191 scenes, 16371 clips, 0 failed, 6901 pairs/h
+4900/6191 scenes, 16404 clips, 0 failed, 6901 pairs/h
+4910/6191 scenes, 16439 clips, 0 failed, 6900 pairs/h
+4920/6191 scenes, 16468 clips, 0 failed, 6900 pairs/h
+4930/6191 scenes, 16502 clips, 0 failed, 6903 pairs/h
+4940/6191 scenes, 16531 clips, 0 failed, 6902 pairs/h
+4950/6191 scenes, 16569 clips, 0 failed, 6905 pairs/h
+4960/6191 scenes, 16600 clips, 0 failed, 6903 pairs/h
+4970/6191 scenes, 16631 clips, 0 failed, 6903 pairs/h
+4980/6191 scenes, 16664 clips, 0 failed, 6901 pairs/h
+4990/6191 scenes, 16696 clips, 0 failed, 6902 pairs/h
+5000/6191 scenes, 16731 clips, 0 failed, 6902 pairs/h
+5010/6191 scenes, 16769 clips, 0 failed, 6910 pairs/h
+5020/6191 scenes, 16804 clips, 0 failed, 6910 pairs/h
+5030/6191 scenes, 16835 clips, 0 failed, 6908 pairs/h
+5040/6191 scenes, 16865 clips, 0 failed, 6905 pairs/h
+5050/6191 scenes, 16897 clips, 0 failed, 6907 pairs/h
+5060/6191 scenes, 16930 clips, 0 failed, 6908 pairs/h
+5070/6191 scenes, 16967 clips, 0 failed, 6912 pairs/h
+5080/6191 scenes, 17003 clips, 0 failed, 6913 pairs/h
+5090/6191 scenes, 17034 clips, 0 failed, 6914 pairs/h
+5100/6191 scenes, 17069 clips, 0 failed, 6915 pairs/h
+5110/6191 scenes, 17104 clips, 0 failed, 6918 pairs/h
+5120/6191 scenes, 17140 clips, 0 failed, 6919 pairs/h
+5130/6191 scenes, 17174 clips, 0 failed, 6920 pairs/h
+5140/6191 scenes, 17210 clips, 0 failed, 6923 pairs/h
+5150/6191 scenes, 17243 clips, 0 failed, 6922 pairs/h
+5160/6191 scenes, 17276 clips, 0 failed, 6925 pairs/h
+5170/6191 scenes, 17308 clips, 0 failed, 6925 pairs/h
+5180/6191 scenes, 17341 clips, 0 failed, 6922 pairs/h
+5190/6191 scenes, 17375 clips, 0 failed, 6919 pairs/h
+5200/6191 scenes, 17409 clips, 0 failed, 6920 pairs/h
+5210/6191 scenes, 17440 clips, 0 failed, 6914 pairs/h
+5220/6191 scenes, 17477 clips, 0 failed, 6921 pairs/h
+5230/6191 scenes, 17512 clips, 0 failed, 6921 pairs/h
+5240/6191 scenes, 17546 clips, 0 failed, 6917 pairs/h
+5250/6191 scenes, 17578 clips, 0 failed, 6917 pairs/h
+5260/6191 scenes, 17611 clips, 0 failed, 6913 pairs/h
+5270/6191 scenes, 17643 clips, 0 failed, 6914 pairs/h
+5280/6191 scenes, 17676 clips, 0 failed, 6913 pairs/h
+5290/6191 scenes, 17710 clips, 0 failed, 6915 pairs/h
+5300/6191 scenes, 17746 clips, 0 failed, 6917 pairs/h
+5310/6191 scenes, 17782 clips, 0 failed, 6920 pairs/h
+5320/6191 scenes, 17817 clips, 0 failed, 6922 pairs/h
+5330/6191 scenes, 17850 clips, 0 failed, 6917 pairs/h
+5340/6191 scenes, 17885 clips, 0 failed, 6919 pairs/h
+5350/6191 scenes, 17921 clips, 0 failed, 6922 pairs/h
+5360/6191 scenes, 17952 clips, 0 failed, 6922 pairs/h
+5370/6191 scenes, 17987 clips, 0 failed, 6922 pairs/h
+5380/6191 scenes, 18023 clips, 0 failed, 6922 pairs/h
+5390/6191 scenes, 18058 clips, 0 failed, 6923 pairs/h
+5400/6191 scenes, 18090 clips, 0 failed, 6925 pairs/h
+5410/6191 scenes, 18120 clips, 0 failed, 6924 pairs/h
+5420/6191 scenes, 18153 clips, 0 failed, 6925 pairs/h
+5430/6191 scenes, 18187 clips, 0 failed, 6928 pairs/h
+5440/6191 scenes, 18219 clips, 0 failed, 6927 pairs/h
+5450/6191 scenes, 18254 clips, 0 failed, 6928 pairs/h
+5460/6191 scenes, 18285 clips, 0 failed, 6931 pairs/h
+5470/6191 scenes, 18315 clips, 0 failed, 6930 pairs/h
+5480/6191 scenes, 18347 clips, 0 failed, 6932 pairs/h
+5490/6191 scenes, 18379 clips, 0 failed, 6932 pairs/h
+5500/6191 scenes, 18411 clips, 0 failed, 6933 pairs/h
+5510/6191 scenes, 18447 clips, 0 failed, 6934 pairs/h
+5520/6191 scenes, 18481 clips, 0 failed, 6936 pairs/h
+5530/6191 scenes, 18515 clips, 0 failed, 6936 pairs/h
+5540/6191 scenes, 18544 clips, 0 failed, 6936 pairs/h
+5550/6191 scenes, 18577 clips, 0 failed, 6937 pairs/h
+5560/6191 scenes, 18609 clips, 0 failed, 6936 pairs/h
+5570/6191 scenes, 18641 clips, 0 failed, 6939 pairs/h
+5580/6191 scenes, 18674 clips, 0 failed, 6937 pairs/h
+5590/6191 scenes, 18706 clips, 0 failed, 6935 pairs/h
+5600/6191 scenes, 18738 clips, 0 failed, 6935 pairs/h
+5610/6191 scenes, 18770 clips, 0 failed, 6935 pairs/h
+5620/6191 scenes, 18802 clips, 0 failed, 6933 pairs/h
+5630/6191 scenes, 18831 clips, 0 failed, 6929 pairs/h
+5640/6191 scenes, 18865 clips, 0 failed, 6927 pairs/h
+5650/6191 scenes, 18899 clips, 0 failed, 6927 pairs/h
+5660/6191 scenes, 18935 clips, 0 failed, 6929 pairs/h
+5670/6191 scenes, 18966 clips, 0 failed, 6929 pairs/h
+5680/6191 scenes, 19000 clips, 0 failed, 6927 pairs/h
+5690/6191 scenes, 19029 clips, 0 failed, 6926 pairs/h
+5700/6191 scenes, 19066 clips, 0 failed, 6927 pairs/h
+5710/6191 scenes, 19097 clips, 0 failed, 6928 pairs/h
+5720/6191 scenes, 19130 clips, 0 failed, 6929 pairs/h
+5730/6191 scenes, 19168 clips, 0 failed, 6926 pairs/h
+5740/6191 scenes, 19201 clips, 0 failed, 6922 pairs/h
+5750/6191 scenes, 19236 clips, 0 failed, 6923 pairs/h
+5760/6191 scenes, 19272 clips, 0 failed, 6924 pairs/h
+5770/6191 scenes, 19310 clips, 0 failed, 6927 pairs/h
+5780/6191 scenes, 19346 clips, 0 failed, 6929 pairs/h
+5790/6191 scenes, 19378 clips, 0 failed, 6928 pairs/h
+5800/6191 scenes, 19414 clips, 0 failed, 6931 pairs/h
+5810/6191 scenes, 19446 clips, 0 failed, 6930 pairs/h
+5820/6191 scenes, 19482 clips, 0 failed, 6930 pairs/h
+5830/6191 scenes, 19515 clips, 0 failed, 6929 pairs/h
+5840/6191 scenes, 19548 clips, 0 failed, 6926 pairs/h
+5850/6191 scenes, 19582 clips, 0 failed, 6927 pairs/h
+5860/6191 scenes, 19613 clips, 0 failed, 6926 pairs/h
+5870/6191 scenes, 19645 clips, 0 failed, 6926 pairs/h
+5880/6191 scenes, 19680 clips, 0 failed, 6931 pairs/h
+5890/6191 scenes, 19714 clips, 0 failed, 6930 pairs/h
+5900/6191 scenes, 19744 clips, 0 failed, 6929 pairs/h
+5910/6191 scenes, 19780 clips, 0 failed, 6930 pairs/h
+5920/6191 scenes, 19812 clips, 0 failed, 6932 pairs/h
+5930/6191 scenes, 19847 clips, 0 failed, 6931 pairs/h
+5940/6191 scenes, 19885 clips, 0 failed, 6931 pairs/h
+5950/6191 scenes, 19920 clips, 0 failed, 6931 pairs/h
+5960/6191 scenes, 19953 clips, 0 failed, 6931 pairs/h
+5970/6191 scenes, 19984 clips, 0 failed, 6931 pairs/h
+5980/6191 scenes, 20017 clips, 0 failed, 6933 pairs/h
+5990/6191 scenes, 20050 clips, 0 failed, 6935 pairs/h
+6000/6191 scenes, 20085 clips, 0 failed, 6935 pairs/h
+6010/6191 scenes, 20118 clips, 0 failed, 6936 pairs/h
+6020/6191 scenes, 20153 clips, 0 failed, 6934 pairs/h
+6030/6191 scenes, 20188 clips, 0 failed, 6937 pairs/h
+6040/6191 scenes, 20224 clips, 0 failed, 6938 pairs/h
+6050/6191 scenes, 20259 clips, 0 failed, 6940 pairs/h
+6060/6191 scenes, 20290 clips, 0 failed, 6939 pairs/h
+6070/6191 scenes, 20327 clips, 0 failed, 6941 pairs/h
+6080/6191 scenes, 20359 clips, 0 failed, 6942 pairs/h
+6090/6191 scenes, 20390 clips, 0 failed, 6940 pairs/h
+6100/6191 scenes, 20425 clips, 0 failed, 6944 pairs/h
+6110/6191 scenes, 20455 clips, 0 failed, 6944 pairs/h
+6120/6191 scenes, 20488 clips, 0 failed, 6943 pairs/h
+6130/6191 scenes, 20521 clips, 0 failed, 6946 pairs/h
+6140/6191 scenes, 20557 clips, 0 failed, 6947 pairs/h
+6150/6191 scenes, 20588 clips, 0 failed, 6948 pairs/h
+6160/6191 scenes, 20623 clips, 0 failed, 6947 pairs/h
+6170/6191 scenes, 20654 clips, 0 failed, 6945 pairs/h
+6180/6191 scenes, 20687 clips, 0 failed, 6943 pairs/h
+6190/6191 scenes, 20717 clips, 0 failed, 6942 pairs/h
+6191/6191 scenes, 20721 clips, 0 failed, 6941 pairs/h
+done: 6191 scenes, 20721 clips, 0 failed in 7538s
+== split val
+500 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/500 scenes, 34 clips, 0 failed, 3684 pairs/h
+20/500 scenes, 70 clips, 0 failed, 5091 pairs/h
+30/500 scenes, 107 clips, 0 failed, 5620 pairs/h
+40/500 scenes, 141 clips, 0 failed, 5997 pairs/h
+50/500 scenes, 174 clips, 0 failed, 5873 pairs/h
+60/500 scenes, 205 clips, 0 failed, 5921 pairs/h
+70/500 scenes, 240 clips, 0 failed, 5989 pairs/h
+80/500 scenes, 273 clips, 0 failed, 6107 pairs/h
+90/500 scenes, 304 clips, 0 failed, 5943 pairs/h
+100/500 scenes, 339 clips, 0 failed, 6088 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+110/500 scenes, 375 clips, 0 failed, 6172 pairs/h
+120/500 scenes, 408 clips, 0 failed, 6261 pairs/h
+130/500 scenes, 440 clips, 0 failed, 6262 pairs/h
+140/500 scenes, 473 clips, 0 failed, 6258 pairs/h
+150/500 scenes, 507 clips, 0 failed, 6260 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+160/500 scenes, 541 clips, 0 failed, 6342 pairs/h
+170/500 scenes, 577 clips, 0 failed, 6414 pairs/h
+180/500 scenes, 610 clips, 0 failed, 6402 pairs/h
+190/500 scenes, 641 clips, 0 failed, 6296 pairs/h
+200/500 scenes, 674 clips, 0 failed, 6288 pairs/h
+210/500 scenes, 709 clips, 0 failed, 6365 pairs/h
+220/500 scenes, 743 clips, 0 failed, 6348 pairs/h
+230/500 scenes, 775 clips, 0 failed, 6374 pairs/h
+240/500 scenes, 809 clips, 0 failed, 6372 pairs/h
+250/500 scenes, 847 clips, 0 failed, 6395 pairs/h
+260/500 scenes, 880 clips, 0 failed, 6402 pairs/h
+270/500 scenes, 916 clips, 0 failed, 6461 pairs/h
+280/500 scenes, 951 clips, 0 failed, 6478 pairs/h
+290/500 scenes, 984 clips, 0 failed, 6470 pairs/h
+300/500 scenes, 1021 clips, 0 failed, 6517 pairs/h
+310/500 scenes, 1056 clips, 0 failed, 6519 pairs/h
+320/500 scenes, 1094 clips, 0 failed, 6495 pairs/h
+330/500 scenes, 1130 clips, 0 failed, 6522 pairs/h
+340/500 scenes, 1162 clips, 0 failed, 6504 pairs/h
+350/500 scenes, 1195 clips, 0 failed, 6477 pairs/h
+360/500 scenes, 1227 clips, 0 failed, 6507 pairs/h
+370/500 scenes, 1258 clips, 0 failed, 6493 pairs/h
+380/500 scenes, 1290 clips, 0 failed, 6491 pairs/h
+390/500 scenes, 1322 clips, 0 failed, 6502 pairs/h
+400/500 scenes, 1356 clips, 0 failed, 6515 pairs/h
+410/500 scenes, 1389 clips, 0 failed, 6504 pairs/h
+420/500 scenes, 1427 clips, 0 failed, 6485 pairs/h
+430/500 scenes, 1458 clips, 0 failed, 6494 pairs/h
+440/500 scenes, 1492 clips, 0 failed, 6525 pairs/h
+450/500 scenes, 1524 clips, 0 failed, 6539 pairs/h
+460/500 scenes, 1555 clips, 0 failed, 6502 pairs/h
+470/500 scenes, 1589 clips, 0 failed, 6488 pairs/h
+480/500 scenes, 1621 clips, 0 failed, 6507 pairs/h
+490/500 scenes, 1656 clips, 0 failed, 6523 pairs/h
+500/500 scenes, 1692 clips, 0 failed, 6519 pairs/h
+done: 500 scenes, 1692 clips, 0 failed in 660s
+== split test_id
+500 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/500 scenes, 34 clips, 0 failed, 4285 pairs/h
+20/500 scenes, 67 clips, 0 failed, 5163 pairs/h
+30/500 scenes, 101 clips, 0 failed, 5670 pairs/h
+40/500 scenes, 136 clips, 0 failed, 6236 pairs/h
+50/500 scenes, 170 clips, 0 failed, 6183 pairs/h
+60/500 scenes, 204 clips, 0 failed, 6218 pairs/h
+70/500 scenes, 236 clips, 0 failed, 6278 pairs/h
+80/500 scenes, 269 clips, 0 failed, 6302 pairs/h
+90/500 scenes, 302 clips, 0 failed, 6270 pairs/h
+100/500 scenes, 337 clips, 0 failed, 6251 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+110/500 scenes, 369 clips, 0 failed, 6185 pairs/h
+120/500 scenes, 403 clips, 0 failed, 6336 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+130/500 scenes, 437 clips, 0 failed, 6436 pairs/h
+140/500 scenes, 471 clips, 0 failed, 6355 pairs/h
+150/500 scenes, 504 clips, 0 failed, 6302 pairs/h
+160/500 scenes, 536 clips, 0 failed, 6368 pairs/h
+170/500 scenes, 570 clips, 0 failed, 6336 pairs/h
+180/500 scenes, 604 clips, 0 failed, 6246 pairs/h
+190/500 scenes, 635 clips, 0 failed, 6258 pairs/h
+200/500 scenes, 669 clips, 0 failed, 6327 pairs/h
+210/500 scenes, 702 clips, 0 failed, 6359 pairs/h
+220/500 scenes, 739 clips, 0 failed, 6378 pairs/h
+230/500 scenes, 774 clips, 0 failed, 6409 pairs/h
+240/500 scenes, 813 clips, 0 failed, 6469 pairs/h
+250/500 scenes, 848 clips, 0 failed, 6535 pairs/h
+260/500 scenes, 884 clips, 0 failed, 6627 pairs/h
+270/500 scenes, 918 clips, 0 failed, 6639 pairs/h
+280/500 scenes, 950 clips, 0 failed, 6640 pairs/h
+290/500 scenes, 981 clips, 0 failed, 6640 pairs/h
+300/500 scenes, 1015 clips, 0 failed, 6530 pairs/h
+310/500 scenes, 1051 clips, 0 failed, 6538 pairs/h
+320/500 scenes, 1086 clips, 0 failed, 6580 pairs/h
+330/500 scenes, 1122 clips, 0 failed, 6608 pairs/h
+340/500 scenes, 1157 clips, 0 failed, 6599 pairs/h
+350/500 scenes, 1193 clips, 0 failed, 6629 pairs/h
+360/500 scenes, 1228 clips, 0 failed, 6578 pairs/h
+370/500 scenes, 1259 clips, 0 failed, 6560 pairs/h
+380/500 scenes, 1291 clips, 0 failed, 6546 pairs/h
+390/500 scenes, 1325 clips, 0 failed, 6546 pairs/h
+400/500 scenes, 1355 clips, 0 failed, 6555 pairs/h
+410/500 scenes, 1388 clips, 0 failed, 6569 pairs/h
+420/500 scenes, 1422 clips, 0 failed, 6574 pairs/h
+430/500 scenes, 1455 clips, 0 failed, 6576 pairs/h
+440/500 scenes, 1490 clips, 0 failed, 6556 pairs/h
+450/500 scenes, 1526 clips, 0 failed, 6566 pairs/h
+460/500 scenes, 1561 clips, 0 failed, 6570 pairs/h
+470/500 scenes, 1594 clips, 0 failed, 6578 pairs/h
+480/500 scenes, 1630 clips, 0 failed, 6581 pairs/h
+490/500 scenes, 1664 clips, 0 failed, 6596 pairs/h
+500/500 scenes, 1699 clips, 0 failed, 6591 pairs/h
+done: 500 scenes, 1699 clips, 0 failed in 657s
+== split test_ood_objects
+300 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/300 scenes, 32 clips, 0 failed, 2815 pairs/h
+20/300 scenes, 64 clips, 0 failed, 3841 pairs/h
+30/300 scenes, 97 clips, 0 failed, 4367 pairs/h
+40/300 scenes, 128 clips, 0 failed, 5035 pairs/h
+50/300 scenes, 163 clips, 0 failed, 5650 pairs/h
+60/300 scenes, 196 clips, 0 failed, 5965 pairs/h
+70/300 scenes, 228 clips, 0 failed, 6321 pairs/h
+80/300 scenes, 259 clips, 0 failed, 6319 pairs/h
+90/300 scenes, 292 clips, 0 failed, 6394 pairs/h
+100/300 scenes, 325 clips, 0 failed, 6541 pairs/h
+110/300 scenes, 357 clips, 0 failed, 6694 pairs/h
+120/300 scenes, 389 clips, 0 failed, 6754 pairs/h
+130/300 scenes, 419 clips, 0 failed, 6830 pairs/h
+140/300 scenes, 453 clips, 0 failed, 6944 pairs/h
+150/300 scenes, 487 clips, 0 failed, 6984 pairs/h
+160/300 scenes, 518 clips, 0 failed, 7051 pairs/h
+170/300 scenes, 545 clips, 0 failed, 7066 pairs/h
+180/300 scenes, 576 clips, 0 failed, 7132 pairs/h
+190/300 scenes, 605 clips, 0 failed, 7131 pairs/h
+200/300 scenes, 638 clips, 0 failed, 7213 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+210/300 scenes, 672 clips, 0 failed, 7247 pairs/h
+220/300 scenes, 702 clips, 0 failed, 7308 pairs/h
+230/300 scenes, 739 clips, 0 failed, 7406 pairs/h
+240/300 scenes, 775 clips, 0 failed, 7444 pairs/h
+250/300 scenes, 807 clips, 0 failed, 7381 pairs/h
+260/300 scenes, 840 clips, 0 failed, 7391 pairs/h
+270/300 scenes, 875 clips, 0 failed, 7411 pairs/h
+280/300 scenes, 907 clips, 0 failed, 7440 pairs/h
+290/300 scenes, 943 clips, 0 failed, 7485 pairs/h
+300/300 scenes, 972 clips, 0 failed, 7418 pairs/h
+done: 300 scenes, 972 clips, 0 failed in 328s
+== split test_ood_env
+300 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/300 scenes, 31 clips, 0 failed, 3077 pairs/h
+20/300 scenes, 67 clips, 0 failed, 4656 pairs/h
+30/300 scenes, 102 clips, 0 failed, 5379 pairs/h
+40/300 scenes, 136 clips, 0 failed, 5681 pairs/h
+50/300 scenes, 171 clips, 0 failed, 6138 pairs/h
+60/300 scenes, 205 clips, 0 failed, 6210 pairs/h
+70/300 scenes, 240 clips, 0 failed, 6526 pairs/h
+80/300 scenes, 273 clips, 0 failed, 6600 pairs/h
+90/300 scenes, 307 clips, 0 failed, 6633 pairs/h
+100/300 scenes, 339 clips, 0 failed, 6753 pairs/h
+110/300 scenes, 372 clips, 0 failed, 6798 pairs/h
+120/300 scenes, 409 clips, 0 failed, 7056 pairs/h
+130/300 scenes, 443 clips, 0 failed, 7169 pairs/h
+140/300 scenes, 474 clips, 0 failed, 7240 pairs/h
+150/300 scenes, 507 clips, 0 failed, 7281 pairs/h
+160/300 scenes, 540 clips, 0 failed, 7273 pairs/h
+170/300 scenes, 574 clips, 0 failed, 7399 pairs/h
+180/300 scenes, 609 clips, 0 failed, 7522 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+190/300 scenes, 643 clips, 0 failed, 7508 pairs/h
+200/300 scenes, 678 clips, 0 failed, 7704 pairs/h
+210/300 scenes, 716 clips, 0 failed, 7887 pairs/h
+220/300 scenes, 746 clips, 0 failed, 7800 pairs/h
+230/300 scenes, 781 clips, 0 failed, 7899 pairs/h
+240/300 scenes, 813 clips, 0 failed, 7962 pairs/h
+250/300 scenes, 845 clips, 0 failed, 8054 pairs/h
+260/300 scenes, 879 clips, 0 failed, 8113 pairs/h
+270/300 scenes, 911 clips, 0 failed, 8113 pairs/h
+280/300 scenes, 948 clips, 0 failed, 8257 pairs/h
+290/300 scenes, 979 clips, 0 failed, 8201 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+300/300 scenes, 1016 clips, 0 failed, 8294 pairs/h
+done: 300 scenes, 1016 clips, 0 failed in 313s
+== split test_ood_scenario
+300 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+10/300 scenes, 30 clips, 0 failed, 3470 pairs/h
+20/300 scenes, 60 clips, 0 failed, 3621 pairs/h
+30/300 scenes, 88 clips, 0 failed, 3338 pairs/h
+40/300 scenes, 117 clips, 0 failed, 3410 pairs/h
+50/300 scenes, 145 clips, 0 failed, 3591 pairs/h
+60/300 scenes, 174 clips, 0 failed, 3535 pairs/h
+70/300 scenes, 203 clips, 0 failed, 3518 pairs/h
+80/300 scenes, 232 clips, 0 failed, 3564 pairs/h
+90/300 scenes, 261 clips, 0 failed, 3560 pairs/h
+100/300 scenes, 289 clips, 0 failed, 3688 pairs/h
+110/300 scenes, 318 clips, 0 failed, 3741 pairs/h
+120/300 scenes, 347 clips, 0 failed, 3692 pairs/h
+130/300 scenes, 377 clips, 0 failed, 3776 pairs/h
+140/300 scenes, 406 clips, 0 failed, 3786 pairs/h
+150/300 scenes, 436 clips, 0 failed, 3786 pairs/h
+160/300 scenes, 466 clips, 0 failed, 3778 pairs/h
+170/300 scenes, 496 clips, 0 failed, 3809 pairs/h
+180/300 scenes, 526 clips, 0 failed, 3812 pairs/h
+190/300 scenes, 555 clips, 0 failed, 3784 pairs/h
+200/300 scenes, 582 clips, 0 failed, 3785 pairs/h
+210/300 scenes, 611 clips, 0 failed, 3799 pairs/h
+220/300 scenes, 640 clips, 0 failed, 3793 pairs/h
+230/300 scenes, 670 clips, 0 failed, 3857 pairs/h
+240/300 scenes, 700 clips, 0 failed, 3844 pairs/h
+250/300 scenes, 729 clips, 0 failed, 3810 pairs/h
+260/300 scenes, 759 clips, 0 failed, 3835 pairs/h
+270/300 scenes, 789 clips, 0 failed, 3868 pairs/h
+280/300 scenes, 819 clips, 0 failed, 3891 pairs/h
+290/300 scenes, 848 clips, 0 failed, 3865 pairs/h
+300/300 scenes, 877 clips, 0 failed, 3797 pairs/h
+done: 300 scenes, 877 clips, 0 failed in 549s
+== split test_ood_subtype
+300 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/300 scenes, 30 clips, 0 failed, 3026 pairs/h
+20/300 scenes, 59 clips, 0 failed, 4030 pairs/h
+30/300 scenes, 88 clips, 0 failed, 4639 pairs/h
+40/300 scenes, 116 clips, 0 failed, 4967 pairs/h
+50/300 scenes, 137 clips, 0 failed, 4690 pairs/h
+60/300 scenes, 166 clips, 0 failed, 4861 pairs/h
+70/300 scenes, 192 clips, 0 failed, 4954 pairs/h
+80/300 scenes, 215 clips, 0 failed, 4861 pairs/h
+90/300 scenes, 244 clips, 0 failed, 5068 pairs/h
+100/300 scenes, 271 clips, 0 failed, 5149 pairs/h
+110/300 scenes, 300 clips, 0 failed, 5208 pairs/h
+120/300 scenes, 325 clips, 0 failed, 5045 pairs/h
+130/300 scenes, 349 clips, 0 failed, 5011 pairs/h
+140/300 scenes, 376 clips, 0 failed, 4952 pairs/h
+150/300 scenes, 401 clips, 0 failed, 4943 pairs/h
+160/300 scenes, 428 clips, 0 failed, 4993 pairs/h
+170/300 scenes, 456 clips, 0 failed, 4989 pairs/h
+180/300 scenes, 485 clips, 0 failed, 5042 pairs/h
+190/300 scenes, 513 clips, 0 failed, 5088 pairs/h
+200/300 scenes, 540 clips, 0 failed, 5075 pairs/h
+210/300 scenes, 566 clips, 0 failed, 5070 pairs/h
+220/300 scenes, 591 clips, 0 failed, 5054 pairs/h
+230/300 scenes, 615 clips, 0 failed, 5011 pairs/h
+240/300 scenes, 642 clips, 0 failed, 5028 pairs/h
+250/300 scenes, 672 clips, 0 failed, 5085 pairs/h
+260/300 scenes, 701 clips, 0 failed, 5112 pairs/h
+270/300 scenes, 731 clips, 0 failed, 5118 pairs/h
+280/300 scenes, 759 clips, 0 failed, 5112 pairs/h
+290/300 scenes, 788 clips, 0 failed, 5149 pairs/h
+300/300 scenes, 817 clips, 0 failed, 5152 pairs/h
+done: 300 scenes, 817 clips, 0 failed in 363s
+[guard] finished in 173.8 min, peak CPU 80C GPU 75C, paused 0x

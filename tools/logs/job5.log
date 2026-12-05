@@ -1,0 +1,492 @@
+2 scenes to generate (8 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 28)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+AssertionError: V5 frames differ before onset (first at 0, onset 28)
+== batch to 90, workers 3: 0 scenes, 0.0 scenes/h, exit 1
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 28 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 390s
+== batch to 89, workers 1: 1 scenes, 9.2 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 28)
+== batch to 90, workers 1: 0 scenes, 0.0 scenes/h, exit 1
+== scene index 89 FAILED
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+[guard] PAUSED (sensor data stale)
+[guard] resumed
+[guard] PAUSED (on battery)
+[guard] resumed
+10/10 scenes, 34 clips, 0 failed, 2 pairs/h
+done: 10 scenes, 34 clips, 0 failed in 36334s
+== batch to 100, workers 3: 10 scenes, 1.0 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 19)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+AssertionError: V5 frames differ before onset (first at 0, onset 19)
+== batch to 110, workers 3: 6 scenes, 20.9 scenes/h, exit 1
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 19)
+== batch to 105, workers 1: 0 scenes, 0.0 scenes/h, exit 1
+== scene index 104 FAILED
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 24 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 307s
+== batch to 108, workers 1: 1 scenes, 11.6 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 22 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 333s
+== batch to 109, workers 1: 1 scenes, 10.7 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 33 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 329s
+== batch to 110, workers 1: 1 scenes, 10.8 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 35 clips, 0 failed, 61 pairs/h
+done: 10 scenes, 35 clips, 0 failed in 1471s
+== batch to 120, workers 3: 10 scenes, 24.4 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 18)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+AssertionError: V5 frames differ before onset (first at 0, onset 18)
+== batch to 130, workers 3: 3 scenes, 16.6 scenes/h, exit 1
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 18)
+== batch to 124, workers 1: 0 scenes, 0.0 scenes/h, exit 1
+== scene index 123 FAILED
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 32 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 227s
+== batch to 125, workers 1: 1 scenes, 15.7 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 36 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 300s
+== batch to 126, workers 1: 1 scenes, 11.9 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 28 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 256s
+== batch to 127, workers 1: 1 scenes, 13.9 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 32 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 227s
+== batch to 128, workers 1: 1 scenes, 15.7 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 22 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 325s
+== batch to 129, workers 1: 1 scenes, 11.0 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 35 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 309s
+== batch to 130, workers 1: 1 scenes, 11.5 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 34 clips, 0 failed, 52 pairs/h
+done: 10 scenes, 34 clips, 0 failed in 1651s
+== batch to 140, workers 3: 10 scenes, 21.8 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 33 clips, 0 failed, 59 pairs/h
+done: 10 scenes, 33 clips, 0 failed in 1413s
+== batch to 150, workers 3: 10 scenes, 25.4 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 31 clips, 0 failed, 55 pairs/h
+done: 10 scenes, 31 clips, 0 failed in 1387s
+== batch to 160, workers 3: 10 scenes, 25.9 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 32)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+AssertionError: V5 frames differ before onset (first at 0, onset 32)
+== batch to 170, workers 3: 5 scenes, 19.1 scenes/h, exit 1
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 32)
+== batch to 166, workers 1: 0 scenes, 0.0 scenes/h, exit 1
+== scene index 165 FAILED
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 25 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 437s
+== batch to 167, workers 1: 1 scenes, 8.2 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 26 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 412s
+== batch to 168, workers 1: 1 scenes, 8.7 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 31 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 346s
+== batch to 169, workers 1: 1 scenes, 10.3 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 33 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 221s
+== batch to 170, workers 1: 1 scenes, 16.1 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 30)
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\pool.py", line 873, in next
+    raise value
+AssertionError: V5 frames differ before onset (first at 0, onset 30)
+== batch to 180, workers 3: 5 scenes, 16.7 scenes/h, exit 1
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\__main__.py", line 4, in <module>
+    main()
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 265, in main
+    a.fn(a)
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 86, in cmd_generate
+    for r in results:
+             ^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\cli.py", line 42, in _run_scene
+    scene, clips, log = pipeline.generate_scene(split, index, cfg, _W["lib"], _W["renderer"], check, replay)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\pipeline.py", line 196, in generate_scene
+    validators.v5_identical(frames0, full, meta["onset_frame"])
+  File "C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\validators.py", line 77, in v5_identical
+    raise AssertionError(f"V5 frames differ before onset (first at {bad}, onset {onset})")
+AssertionError: V5 frames differ before onset (first at 0, onset 30)
+== batch to 176, workers 1: 0 scenes, 0.0 scenes/h, exit 1
+== scene index 175 FAILED
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 20 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 357s
+== batch to 177, workers 1: 1 scenes, 10.0 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 25 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 295s
+== batch to 178, workers 1: 1 scenes, 12.1 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 4 clips, 0 failed, 28 pairs/h
+done: 1 scenes, 4 clips, 0 failed in 383s
+== batch to 179, workers 1: 1 scenes, 9.3 scenes/h, exit 0
+1 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+1/1 scenes, 3 clips, 0 failed, 27 pairs/h
+done: 1 scenes, 3 clips, 0 failed in 267s
+== batch to 180, workers 1: 1 scenes, 13.3 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 32 clips, 0 failed, 49 pairs/h
+done: 10 scenes, 32 clips, 0 failed in 1631s
+== batch to 190, workers 3: 10 scenes, 22.0 scenes/h, exit 0
+10 scenes to generate (0 already committed) -> datasets/m2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+physgen blender device: OPTIX ['NVIDIA GeForce RTX 5070 Laptop GPU']
+10/10 scenes, 35 clips, 0 failed, 55 pairs/h
+done: 10 scenes, 35 clips, 0 failed in 1640s
+== batch to 200, workers 3: 10 scenes, 21.9 scenes/h, exit 0
+== finished: 195/200 scenes, failed indices [89, 104, 123, 165, 175]
+[guard] finished in 952.1 min, peak CPU 81C GPU 77C, paused 2x
