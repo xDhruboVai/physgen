@@ -1,0 +1,45 @@
+350 scenes to generate (0 already committed) -> datasets/calib2
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+pybullet build time: Nov 21 2026 21:45:50
+10/350 scenes, 34 clips, 0 failed, 2373 pairs/h
+20/350 scenes, 69 clips, 0 failed, 3159 pairs/h
+30/350 scenes, 102 clips, 0 failed, 3439 pairs/h
+40/350 scenes, 137 clips, 0 failed, 3679 pairs/h
+50/350 scenes, 172 clips, 0 failed, 3826 pairs/h
+60/350 scenes, 208 clips, 0 failed, 3958 pairs/h
+70/350 scenes, 244 clips, 0 failed, 4013 pairs/h
+80/350 scenes, 280 clips, 0 failed, 4026 pairs/h
+90/350 scenes, 317 clips, 0 failed, 4128 pairs/h
+100/350 scenes, 352 clips, 0 failed, 4239 pairs/h
+110/350 scenes, 384 clips, 0 failed, 4299 pairs/h
+120/350 scenes, 415 clips, 0 failed, 4241 pairs/h
+130/350 scenes, 449 clips, 0 failed, 4263 pairs/h
+140/350 scenes, 483 clips, 0 failed, 4278 pairs/h
+150/350 scenes, 519 clips, 0 failed, 4316 pairs/h
+160/350 scenes, 554 clips, 0 failed, 4381 pairs/h
+170/350 scenes, 586 clips, 0 failed, 4413 pairs/h
+180/350 scenes, 619 clips, 0 failed, 4416 pairs/h
+190/350 scenes, 650 clips, 0 failed, 4358 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+200/350 scenes, 684 clips, 0 failed, 4364 pairs/h
+210/350 scenes, 718 clips, 0 failed, 4356 pairs/h
+220/350 scenes, 753 clips, 0 failed, 4372 pairs/h
+230/350 scenes, 787 clips, 0 failed, 4384 pairs/h
+240/350 scenes, 820 clips, 0 failed, 4379 pairs/h
+250/350 scenes, 856 clips, 0 failed, 4389 pairs/h
+260/350 scenes, 887 clips, 0 failed, 4388 pairs/h
+270/350 scenes, 921 clips, 0 failed, 4380 pairs/h
+280/350 scenes, 958 clips, 0 failed, 4376 pairs/h
+C:\Users\araf4\Desktop\Dhrubo\physgen\physgen\render\common.py:59: RuntimeWarning: invalid value encountered in cast
+  return np.round(np.clip(s, 0, 1) * 255).astype(np.uint8)
+290/350 scenes, 991 clips, 0 failed, 4377 pairs/h
+300/350 scenes, 1021 clips, 0 failed, 4348 pairs/h
+310/350 scenes, 1054 clips, 0 failed, 4326 pairs/h
+320/350 scenes, 1087 clips, 0 failed, 4330 pairs/h
+330/350 scenes, 1120 clips, 0 failed, 4320 pairs/h
+340/350 scenes, 1154 clips, 0 failed, 4334 pairs/h
+350/350 scenes, 1187 clips, 0 failed, 4335 pairs/h
+done: 350 scenes, 1187 clips, 0 failed in 696s
+[guard] finished in 11.7 min, peak CPU 77C GPU 70C, paused 0x

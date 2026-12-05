@@ -1,6 +1,5 @@
 [
-  {"id": "job2", "title": "Encoder fine-tuning ablation (epochs)", "estimate": "2-4 h", "unit": "epochs", "total": 6, "manual": true},
   {"id": "job4", "title": "M2 raster generation (all splits except Blender)", "estimate": "5-10 h", "unit": "scenes", "total": 8700, "globs": ["datasets/m2/configs/train/s*.json", "datasets/m2/configs/val/s*.json", "datasets/m2/configs/test_id/s*.json", "datasets/m2/configs/test_ood_objects/s*.json", "datasets/m2/configs/test_ood_env/s*.json", "datasets/m2/configs/test_ood_scenario/s*.json", "datasets/m2/configs/test_ood_subtype/s*.json"]},
-  {"id": "job5", "title": "M2 Blender test_renderer split (200 scenes)", "estimate": "13 h+", "unit": "scenes", "total": 200, "globs": ["datasets/m2/configs/test_renderer/s*.json"]},
+  {"id": "job5", "title": "M2 Blender test_renderer split (200 scenes)", "estimate": "6-7 h", "unit": "scenes", "total": 200, "globs": ["datasets/m2/configs/test_renderer/s*.json"]},
   {"id": "job6", "title": "M2 features and baselines (steps)", "estimate": "3-6 h", "unit": "steps", "total": 8, "manual": true}
 ]

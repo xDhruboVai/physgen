@@ -1,0 +1,37 @@
+﻿clips per split and class:
+class                 0     1     2     3
+split                                    
+test_id             500   499   422   278
+test_ood_env        300   298   255   163
+test_ood_objects    300   300   229   143
+test_ood_scenario   300   299   278     0
+test_ood_subtype    300   225   230    62
+test_renderer        88    88    70    49
+train              6500  6468  5564  3218
+val                 500   499   431   262
+pairs per subtype:
+class  subtype
+1      S1.1       1532
+       S1.2       1758
+       S1.3       1721
+       S1.4       1980
+       S1.5        225
+       S1.6       1460
+2      S2.1       1251
+       S2.2       1151
+       S2.3       1123
+       S2.4        655
+       S2.5       1016
+       S2.6       1100
+       S2.7        230
+       S2.8        953
+3      S3.1       1306
+       S3.2       1366
+       S3.3         62
+       S3.4       1441
+warning: orphan shard (not in any manifest): shards/test_renderer/shard-20261203-232137-00000.tar.part
+warning: orphan shard (not in any manifest): shards/test_renderer/shard-20261203-233544-00000.tar.part
+warning: orphan shard (not in any manifest): shards/test_renderer/shard-20261203-234710-00000.tar.part
+warning: orphan shard (not in any manifest): shards/train/shard-20261203-195357-00004.tar.part
+validate: 29118 clips, 20330 pairs, 0 errors, 4 warnings
+[guard] finished in 4.6 min, peak CPU 78C GPU 71C, paused 0x

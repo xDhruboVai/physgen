@@ -33,6 +33,7 @@ h1{font-size:20px;margin:0 0 4px}
 .pb i.ind{width:100%!important;background:repeating-linear-gradient(45deg,var(--ok) 0 12px,transparent 12px 24px);background-size:34px 34px;animation:slide 1s linear infinite;opacity:.55}
 @keyframes slide{to{background-position:34px 0}}.pb i.paused{background:var(--warn)}
 canvas{width:100%;height:150px;display:block}
+.ctl{margin-top:8px;font:600 14px system-ui;padding:7px 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px}
 .legend{color:var(--mute);font-size:12px;margin-top:6px}
@@ -109,7 +110,8 @@ async function tick(){
     $('jobs').innerHTML=(d.jobs||[]).map((j,i)=>{const p=Math.min(100,j.done/j.total*100);
       return `<div class="job"><div class="jh"><span><span class="jt">${i+1}. ${j.title}</span><span class="badge ${j.status}">${j.status}</span></span>
       <span class="jm">${j.done.toLocaleString()} / ${j.total.toLocaleString()} ${j.unit} · ${p.toFixed(0)}% · est. ${j.estimate}${j.eta?' · '+fmt(j.eta):''}${(j.status==='running'||j.status==='paused')?' · running '+el+' min':''}${j.note?' · '+j.note:''}</span></div>
-      <div class="pb"><i class="${j.status}${(j.status==='running'&&j.done===0)?' ind':''}" style="width:${p}%"></i></div></div>`}).join('');
+      <div class="pb"><i class="${j.status}${(j.status==='running'&&j.done===0)?' ind':''}" style="width:${p}%"></i></div>${j.control?`<button class="ctl" data-act="${j.control}">${j.control==='pause'?'Pause':'Resume'}</button>`:''}</div>`}).join('');
+    if((d.jobs||[]).some(j=>j.control==='resume')){dot.style.background='var(--warn)';$('jobtxt').textContent=`Job “${gd.name}” PAUSED by you: press Resume to continue`}
     const t1=n.t,t0=t1-1800,sel=k=>h.map(p=>[p.t,p[k]]);
     draw($('c1'),[{pts:sel('cpu_temp'),color:'--cpu',t0,t1},{pts:sel('gpu_temp'),color:'--gpu',t0,t1}],100,LIM);
     draw($('c2'),[{pts:sel('cpu_util'),color:'--cpu',t0,t1},{pts:sel('gpu_util'),color:'--gpu',t0,t1}],100,null);
@@ -117,6 +119,9 @@ async function tick(){
       .filter(Boolean).map(x=>`<span class="chip">${x}</span>`).join('');
   }catch(e){$('jobtxt').textContent='Dashboard server not reachable'}
 }
+// mousedown, not click: the job list is redrawn every 2 s
+$('jobs').addEventListener('mousedown',async e=>{const a=e.target.dataset.act;if(!a)return;
+  await fetch('/api/'+a,{method:'POST',headers:{'X-Dashboard':'1'}});tick()});
 tick();setInterval(tick,2000);
 </script>
 </body>
