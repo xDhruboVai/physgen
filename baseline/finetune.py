@@ -10,6 +10,11 @@ windows that are identical between a violating clip and its c0 partner (everythi
 
     python -m baseline finetune --root datasets/pilot --out results/ft_pilot --unfreeze 4
     python -m baseline finetune --root datasets/pilot --out results/ft_pilot --eval-only
+    python -m baseline finetune --root datasets/pilot --out results/ft_lora --lora 8
+
+`--lora R` is the lightweight alternative to `--unfreeze`: all encoder weights stay frozen and a rank-R correction
+(LoRA) is trained on every linear layer of the last `--lora-blocks` blocks (default: all), plus the final norm.
+The correction starts at zero, so training starts from the pretrained encoder.
 
 Training resumes from out/ckpt.pt. `--max-minutes` and `--stop-file` stop cleanly (exit code 3) so that a shared
 GPU can be handed over; rerun the same command to continue.
@@ -28,6 +33,7 @@ import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
+from torch.nn.utils import parametrize
 from torch.utils.checkpoint import checkpoint
 
 from . import metrics
@@ -49,21 +55,42 @@ def amp_dtype():
     return torch.float16 if old else torch.bfloat16
 
 
-class Encoder(nn.Module):
-    """VideoMAE split into a frozen prefix (no gradients, half precision) and `unfreeze` trainable last blocks."""
+class LoRA(nn.Module):
+    """weight -> weight + B @ A, with B zero at the start. Applied to the weight itself (not the layer's forward)
+    because VideoMAE attention reads query/key/value weights directly."""
 
-    def __init__(self, model, post, proc, tubelet, unfreeze, amp=True, ckpt=True):
+    def __init__(self, weight, rank):
+        super().__init__()
+        out_features, in_features = weight.shape
+        self.A = nn.Parameter(torch.empty(rank, in_features))
+        self.B = nn.Parameter(torch.zeros(out_features, rank))
+        nn.init.kaiming_uniform_(self.A, a=5 ** 0.5)
+
+    def forward(self, weight):
+        return weight + (self.B @ self.A).to(weight.dtype)
+
+
+class Encoder(nn.Module):
+    """VideoMAE split into a frozen prefix (no gradients, half precision) and trainable last blocks: either the
+    last `unfreeze` blocks in full, or (lora > 0) rank-`lora` adapters on the last `lora_blocks` blocks."""
+
+    def __init__(self, model, post, proc, tubelet, unfreeze, amp=True, ckpt=True, lora=0, lora_blocks=None):
         super().__init__()
         self.model, self.post, self.tubelet, self.amp, self.ckpt = model, post, tubelet, amp, ckpt
         self.dtype = amp_dtype()
         layers = model.encoder.layer
-        self.k = len(layers) - max(0, min(unfreeze, len(layers)))
+        n = (len(layers) if lora_blocks is None else lora_blocks) if lora > 0 else unfreeze
+        self.k = len(layers) - max(0, min(n, len(layers)))
         for p in self.parameters():
             p.requires_grad = False
         for layer in layers[self.k:]:
-            for p in layer.parameters():
-                p.requires_grad = True
-        if unfreeze > 0 and post is not None:
+            if lora > 0:
+                for lin in [m for m in layer.modules() if isinstance(m, nn.Linear)]:
+                    parametrize.register_parametrization(lin, "weight", LoRA(lin.weight, lora))
+            else:
+                for p in layer.parameters():
+                    p.requires_grad = True
+        if n > 0 and post is not None:
             for p in post.parameters():
                 p.requires_grad = True
         self.size = proc.size
@@ -243,13 +270,13 @@ def _save(obj, path):
 
 def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=6, lr_head=3e-4, lr_backbone=3e-5,
              scenes_per_step=2, accum=2, pairwise=False, margin=1.0, seed=0, max_minutes=None, stop_file=None,
-             max_train_scenes=None, eval_only=False, amp=True, device=None):
+             max_train_scenes=None, eval_only=False, amp=True, device=None, lora=0, lora_blocks=None, lr_lora=1e-4):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     clips, _ = _load(root)
     model, post, proc, tubelet = features.load_backbone(model_id)
-    enc = Encoder(model, post, proc, tubelet, unfreeze, amp=amp).to_device(device)
+    enc = Encoder(model, post, proc, tubelet, unfreeze, amp=amp, lora=lora, lora_blocks=lora_blocks).to_device(device)
     T = int(clips["num_frames"].iloc[0])
     fps_slot = tubelet
     head = TemporalHead(model.config.hidden_size, T // fps_slot).to(device)
@@ -263,7 +290,7 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
     weight = torch.tensor((freq.sum() / (4 * freq)) ** 0.5, dtype=torch.float32, device=device)
     groups = [dict(params=head.parameters(), lr=lr_head, weight_decay=0.05)]
     if enc.trainable():
-        groups.append(dict(params=enc.trainable(), lr=lr_backbone, weight_decay=0.01))
+        groups.append(dict(params=enc.trainable(), lr=lr_lora if lora > 0 else lr_backbone, weight_decay=0.01))
     opt = torch.optim.AdamW(groups)
     # fp16 gradients underflow without loss scaling; a no-op for bf16 and on CPU
     scaler = torch.amp.GradScaler("cuda", enabled=amp and str(device).startswith("cuda") and enc.dtype == torch.float16)
@@ -358,8 +385,11 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
     thr_clip, thr_frame = tune_thresholds(Mv, sv, vv, cv, fps_slot)
     M = pd.concat([p[0] for p in per.values()], ignore_index=True)
     S, V, C = (np.concatenate([p[i] for p in per.values()]) for i in (1, 2, 3))
-    run = dict(features=f"end-to-end {model_id} w{window}-s{stride}, last {unfreeze} blocks trainable",
-               pairwise=pairwise, unfreeze=unfreeze, window=window, stride=stride, epochs=epochs,
+    n_blocks = len(model.encoder.layer) - enc.k
+    what = f"LoRA rank {lora} on last {n_blocks} blocks" if lora > 0 else f"last {unfreeze} blocks trainable"
+    run = dict(features=f"end-to-end {model_id} w{window}-s{stride}, {what}",
+               pairwise=pairwise, unfreeze=0 if lora > 0 else unfreeze, lora=lora,
+               lora_blocks=n_blocks if lora > 0 else 0, lr_lora=lr_lora if lora > 0 else None, window=window, stride=stride, epochs=epochs,
                lr_head=lr_head, lr_backbone=lr_backbone, scenes_per_step=scenes_per_step, accum=accum, seed=seed,
                amp=amp, amp_dtype=str(enc.dtype), best_epoch=state["best_epoch"], train_minutes=state["seconds"] / 60, thr_clip=thr_clip,
                thr_frame=thr_frame, history=state["history"], trainable_params=int(sum(p.numel() for p in enc.trainable())))
@@ -372,5 +402,6 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
 def main(a):
     code = finetune(a.root, a.out, a.model, a.unfreeze, a.window, a.stride, a.epochs, a.lr_head, a.lr_backbone,
                     a.scenes_per_step, a.accum, a.pairwise, seed=a.seed, max_minutes=a.max_minutes,
-                    stop_file=a.stop_file, max_train_scenes=a.max_train_scenes, eval_only=a.eval_only)
+                    stop_file=a.stop_file, max_train_scenes=a.max_train_scenes, eval_only=a.eval_only,
+                    lora=a.lora, lora_blocks=a.lora_blocks, lr_lora=a.lr_lora)
     sys.exit(code)

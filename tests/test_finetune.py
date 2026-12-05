@@ -94,6 +94,40 @@ def test_pre_onset_windows_are_shared_and_slots_assembled():
     assert not torch.allclose(xs[0][-2:], xs[1][-2:], atol=1e-3)
 
 
+def test_lora_starts_identical_and_trains_only_adapters():
+    x = torch.from_numpy(np.random.default_rng(5).integers(0, 255, (2, WIN, SIZE, SIZE, 3), dtype=np.uint8))
+    model, post, proc = tiny(layers=3)
+    with torch.no_grad():
+        plain = finetune.Encoder(model, post, proc, 2, unfreeze=0, amp=False).eval()(x)
+    enc = finetune.Encoder(model, post, proc, 2, unfreeze=4, amp=False, lora=2, lora_blocks=2)
+    assert enc.k == 1  # lora_blocks decides which blocks, unfreeze is ignored
+    with torch.no_grad():
+        assert torch.allclose(enc.eval()(x), plain, atol=1e-6)  # zero correction at the start
+    enc.train()
+    enc(x).square().mean().backward()
+    names = {n for n, p in enc.named_parameters() if p.requires_grad}
+    assert all(n.startswith("post.") or n.endswith((".0.A", ".0.B")) for n in names), names
+    assert not any(n.startswith("model.encoder.layer.0.") for n in names)
+    b = {n: p for n, p in enc.named_parameters() if n.endswith(".0.B")}
+    linears = sum(isinstance(m, torch.nn.Linear) for m in tiny(layers=3)[0].encoder.layer[0].modules())
+    assert len(b) == 2 * linears, (len(b), linears)
+    # every adapter is really used by the forward pass (attention included)
+    assert all(p.grad is not None and p.grad.abs().sum() > 0 for p in b.values()), b.keys()
+    assert all(p.grad is None for n, p in enc.named_parameters() if n not in names)
+    # a saved adapter state restores the same outputs in a fresh encoder
+    with torch.no_grad():
+        for p in b.values():
+            p.add_(0.05)
+        changed = enc.eval()(x)
+    assert not torch.allclose(changed, plain, atol=1e-4)
+    torch.manual_seed(1)
+    fresh = finetune.Encoder(*tiny(layers=3), 2, unfreeze=0, amp=False, lora=2, lora_blocks=2).eval()
+    fresh.load_state_dict(enc.trainable_state(), strict=False)
+    assert set(enc.trainable_state()) <= set(fresh.state_dict())
+    with torch.no_grad():
+        assert torch.allclose(fresh(x), changed, atol=1e-6)
+
+
 def test_training_step_reduces_loss():
     model, post, proc = tiny()
     enc = finetune.Encoder(model, post, proc, 2, unfreeze=2, amp=False).train()
