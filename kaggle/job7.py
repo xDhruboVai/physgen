@@ -14,7 +14,7 @@ from pathlib import Path
 
 W = Path("/kaggle/working/physgen")
 ROOT = Path("/tmp/m2")
-cfg = (W / "kaggle" / "job7_mode.txt").read_text().split()  # "smoke" or "full <setup> <seed>"
+cfg = (os.environ.get("JOB7_MODE") or (W / "kaggle" / "job7_mode.txt").read_text()).split()  # "smoke" or "full <setup> <seed>"
 mode = cfg[0]
 SEED = int(cfg[2]) if mode == "full" else 0
 SETUPS = {"lora8_all": "--lora 8", "lora8_last4": "--lora 8 --lora-blocks 4", "unfreeze4": "--unfreeze 4"}

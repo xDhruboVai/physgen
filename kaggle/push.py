@@ -71,7 +71,7 @@ def cmd_push(a, env):
             "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
             "machine_shape": a.accelerator, "dataset_sources": a.dataset, "competition_sources": [], "kernel_sources": []}
     print(json.dumps(meta, indent=2))
-    job = (HERE / "CURRENT").read_text().strip()
+    job = a.job or (HERE / "CURRENT").read_text().strip()
     print(f"job file named by kaggle/CURRENT: {job}")
     print("note: run.ipynb uses this job as it is on GitHub, local unpushed changes are not used")
     if git("status", "--porcelain", "kaggle/") or git("rev-list", "@{u}..HEAD"):
@@ -79,7 +79,10 @@ def cmd_push(a, env):
     if a.dry_run:
         return 0
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(HERE / "run.ipynb", tmp)
+        nb = (HERE / "run.ipynb").read_text()
+        if a.job:
+            nb = nb.replace("$(cat /kaggle/working/physgen/kaggle/CURRENT)", a.job)
+        Path(tmp, "run.ipynb").write_text(nb)
         Path(tmp, "kernel-metadata.json").write_text(json.dumps(meta, indent=2))
         args = ["kernels", "push", "-p", tmp, "--accelerator", a.accelerator]
         if a.timeout:
@@ -99,6 +102,7 @@ def main():
     s.add_argument("--accelerator", default="NvidiaTeslaT4")
     s.add_argument("--timeout", type=int, help="seconds, passed to kaggle kernels push -t")
     s.add_argument("--dataset", action="append", default=[], help="owner/slug to attach as input (repeatable)")
+    s.add_argument("--job", help="kaggle/ script to run instead of the one named in kaggle/CURRENT")
     s.add_argument("--dry-run", action="store_true", help="print the metadata only")
     sub.add_parser("status")
     s = sub.add_parser("logs")
