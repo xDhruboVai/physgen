@@ -25,3 +25,17 @@ Expect `test_renderer` to need 39 shards because its clips are spread over many 
    train a frozen head on the same 2,000 scenes.
 
 Estimates (from the pilot's 4.3 hours per run on a T4): about 50 GPU-hours for the four-setup comparison on the subset.
+
+## Smoke run result (Kaggle T4, 6 December 2026, account gourobg, private dataset `gourobg/physgen-m2-subset`)
+
+One epoch on 20 train scenes each (`results/kaggle_job7_smoke/`, log `physgen-job7.log`). AUROC about 0.5 is meaningless at this size.
+
+| setup | train time (1 epoch, 20 scenes) | peak GPU memory | trainable parameters |
+|---|---|---|---|
+| LoRA rank 8, all 12 blocks | 0.7 min | 2.5 GB | 1.33 M |
+| LoRA rank 8, last 4 blocks | 0.4 min | 1.6 GB | 0.44 M |
+| 4-block fine-tuning | 0.4 min | 2.0 GB | 28.3 M |
+
+All-block LoRA is the slowest and heaviest, so the fallback `--lora-blocks 4` is the sensible LoRA setup. Scaled to 2,000 scenes
+(x100) this is roughly 40-70 min of training per epoch, plus scoring. Each full run is one setup and seed per kernel
+(`kaggle/job7_mode.txt` = `full <setup> <seed>`).

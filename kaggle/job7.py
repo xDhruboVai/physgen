@@ -3,7 +3,7 @@
 Needs the private dataset with m2_subset.pack (kaggle/m2_pack.py pack --train-scenes 2000) attached as input.
 smoke: one shard each of train, val, test_id; LoRA on all blocks vs LoRA on the last 4 blocks vs 4-block fine-tuning,
        1 epoch on 20 scenes each, to measure time per step and peak memory (plan: LoRA may not be faster).
-full:  the three setups on 2000 scenes, seed 0 (rerun with other seeds by changing SEED; exit code 3 = paused, rerun).
+full <setup> <seed>: one setup (lora8_all, lora8_last4, unfreeze4) on 2000 scenes; exit code 3 = paused, rerun.
 """
 import os
 import shutil
@@ -14,8 +14,9 @@ from pathlib import Path
 
 W = Path("/kaggle/working/physgen")
 ROOT = Path("/tmp/m2")
-SEED = int(os.environ.get("SEED", "0"))
-mode = (W / "kaggle" / "job7_mode.txt").read_text().strip()
+cfg = (W / "kaggle" / "job7_mode.txt").read_text().split()  # "smoke" or "full <setup> <seed>"
+mode = cfg[0]
+SEED = int(cfg[2]) if mode == "full" else 0
 SETUPS = {"lora8_all": "--lora 8", "lora8_last4": "--lora 8 --lora-blocks 4", "unfreeze4": "--unfreeze 4"}
 
 
@@ -49,13 +50,11 @@ if mode == "smoke":
         sh(f"python -u -m baseline finetune --root {small} --out /kaggle/working/smoke_{name} {flags} "
            "--epochs 1 --max-train-scenes 20")
         sh(f"cat /kaggle/working/smoke_{name}/run.json")
-else:
-    for name, flags in SETUPS.items():
-        rc = sh(f"python -u -m baseline finetune --root {ROOT} --out /kaggle/working/m2_{name}_s{SEED} {flags} "
-                f"--epochs 6 --max-train-scenes 2000 --seed {SEED} --max-minutes 540", ok=(0, 3))
-        if rc == 3:
-            print(f"JOB7 PAUSED in {name}, rerun to resume")
-            break
+else:  # one setup and seed per kernel run: three setups in one run would pass Kaggle's 12 h session limit
+    name = cfg[1]
+    rc = sh(f"python -u -m baseline finetune --root {ROOT} --out /kaggle/working/m2_{name}_s{SEED} {SETUPS[name]} "
+            f"--epochs 6 --max-train-scenes 2000 --seed {SEED} --max-minutes 540", ok=(0, 3))
+    print("JOB7 PAUSED, rerun to resume" if rc == 3 else f"JOB7 {name} s{SEED} TRAINING AND SCORING COMPLETE")
 sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader")
 os.chdir("/kaggle/working")
 shutil.rmtree(W)

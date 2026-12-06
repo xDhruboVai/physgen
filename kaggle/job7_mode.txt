@@ -1,1 +1,1 @@
-smoke
+full lora8_last4 0

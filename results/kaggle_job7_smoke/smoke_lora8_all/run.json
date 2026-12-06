@@ -1,0 +1,32 @@
+{
+ "features": "end-to-end OpenGVLab/VideoMAEv2-Base w16-s8, LoRA rank 8 on last 12 blocks",
+ "pairwise": false,
+ "unfreeze": 0,
+ "lora": 8,
+ "lora_blocks": 12,
+ "lr_lora": 0.0001,
+ "window": 16,
+ "stride": 8,
+ "epochs": 1,
+ "lr_head": 0.0003,
+ "lr_backbone": 3e-05,
+ "scenes_per_step": 2,
+ "accum": 2,
+ "seed": 0,
+ "amp": true,
+ "amp_dtype": "torch.float16",
+ "best_epoch": 0,
+ "train_minutes": 1.3530001401901246,
+ "thr_clip": 1.1157919764518738,
+ "thr_frame": 0.25,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 1.4726990580558776,
+   "auroc": 0.5001841620626151,
+   "segment_f1@0.5": 0.027842227378190254,
+   "mean_tiou": 0.2791408398528745
+  }
+ ],
+ "trainable_params": 1328640
+}
