@@ -12,7 +12,10 @@ window 16, stride 8, temporal head, 60 epochs, best epoch and thresholds chosen 
 - `test_renderer` is Blender, 195 scenes (indices 89, 104, 123, 165, 175 failed V5 and are excluded; not rerun by decision).
 - Shortcut probes (`datasets/m2/stats/probes.csv`): all binary probes at chance (0.500). Four-class probes are slightly above
   chance: motion energy 0.314 (chance 0.25), onset position 0.371 (chance 0.333). Motion differing between violation types is
-  expected and not by itself a shortcut; no probe separates compliant from violating clips. Not analysed further.
+  expected and not by itself a shortcut; no probe separates compliant from violating clips. Checked against the manifest: violating-clip onset (fraction of the 64 frames) averages 0.46 / 0.49 / 0.45 for classes 1 / 2 / 3, and
+  duration averages 0.42 / 0.25 / 0.16. Class 3 is always a short "event" by construction, and class 2 mixes event, persistent and
+  transient timing, so the weak onset and duration signals come from how each class is defined, not from a rendering artefact.
+  They only help to tell violation classes apart, never compliant from violating clips (binary probes at 0.500).
 - The six run folders first held only `model.pt` and `run.json`; `baseline evaluate` was run on 6 December to create the metrics.
 
 ## Headline numbers (AUROC / 4-class F1, three seeds)
