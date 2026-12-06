@@ -14,7 +14,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | 4. Encoder fine-tuning ablation | **Done** (3 seeds, `test_renderer` not scored) | `results/pilot_ft_u4*`, `results/pilot_ft_summary.md`. On a Kaggle T4: about 40 min per epoch, peak GPU memory 2.1 GB. |
 | 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
 | 6. Milestone M2 data | **Generated locally** (audit + card done; data not committed) | `datasets/m2`, see `docs/job6_plan.md` |
-| 7. M2 baselines and write-up | **Baselines done** (3 seeds, stride 8, all splits); write-up open | `results/m2_s8_*`, `results/m2_s8_summary.md` |
+| 7. M2 baselines and write-up | **Baselines done and written up** (3 seeds, stride 8, all splits): `docs/m2_baselines.md` | `results/m2_s8_*`, `results/m2_s8_summary.md` |
 | Real / AI-generated test set | **Not started** | Needs people: `docs/real_test_protocol.md`. |
 
 ## 1b. Work plan: rounds, owners, dependencies
