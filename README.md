@@ -12,9 +12,10 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 | Milestone | State |
 |---|---|
 | M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine, including the Blender `test_renderer` split (regenerated on Kaggle, see `NEXT_STEPS.md` 6A); the six stride-8 baselines are evaluated on it |
-| Baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
-| Encoder fine-tuning ablation | Done (3 seeds): test_id AUROC 0.85 against 0.74 frozen, see `results/README.md`; `test_renderer` not yet scored |
-| M2/M3 (all scenarios, YCB, moving cameras, ~20k pairs, subtype balancing) | Code ready, data not generated; subtype balancing done (calibrated weights in `configs/full.yaml`), OOD classes checked |
+| Pilot baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: pilot test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
+| Encoder fine-tuning ablation (pilot) | Done (3 seeds): test_id AUROC 0.85 against 0.74 frozen, see `results/README.md`; `test_renderer` not yet scored. LoRA / 4-block variants on the M2 subset: Kaggle smoke runs only (job 7), not yet a result |
+| M2 data (all scenarios, subtype balancing) | Generated and validated locally (29,476 clips, 20,581 pairs, 0 errors; 195 Blender `test_renderer` scenes), not committed to git. Calibrated weights in `configs/full.yaml`, OOD classes checked |
+| M2 frozen baselines (stride 8, 3 seeds, all splits) | Done, written up in `docs/m2_baselines.md`: test_id AUROC 0.744 (independent) / 0.757 (pairwise); hardest split is `test_ood_subtype` at 0.67 / 0.69 |
 | M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
 
 **What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
