@@ -45,3 +45,10 @@ GitHub (the notebook clones the repo), then `python kaggle/push.py --account <di
 
 Finish the job 7 comparison (4-block run, seeds 1-2, frozen head on the same 2,000 scenes), then the "before" figures on real and
 AI-generated video (needs real clips and supervisor answers), augmentation, optional real-clip mixing, final evaluation and writing.
+
+## 6. Local compressed backup (7 December 2026)
+
+`datasets/transfer/` on the old laptop holds `m2_full_xz.pack` (7.2 GB, all splits, xz) and `m2_extras.pack` (3.2 GB, features,
+stats, card, weights) plus `RESTORE.txt`. Both were verified byte for byte against the source (`tools/verify_pack.py`: 317 members,
+0 mismatches). Checksums: `docs/transfer_SHA256SUMS.txt` (`sha256sum -c` after copying). The Kaggle copies listed in section 2
+for `physgen-m2-full-backup` / `physgen-m2-extras` were NOT uploaded (stopped on request); only the `physgen-m2-subset` datasets exist.
