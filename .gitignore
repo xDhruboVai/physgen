@@ -25,3 +25,4 @@ deliverables/
 # local monitor state
 tools/.guard.json
 tools/__pycache__/
+tools/progress/
