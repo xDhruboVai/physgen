@@ -29,3 +29,5 @@ tools/progress/
 
 # local secrets, never commit
 .env*
+
+results/kaggle_*/**/predictions-*.parquet

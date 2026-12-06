@@ -39,3 +39,24 @@ One epoch on 20 train scenes each (`results/kaggle_job7_smoke/`, log `physgen-jo
 All-block LoRA is the slowest and heaviest, so the fallback `--lora-blocks 4` is the sensible LoRA setup. Scaled to 2,000 scenes
 (x100) this is roughly 40-70 min of training per epoch, plus scoring. Each full run is one setup and seed per kernel
 (`kaggle/job7_mode.txt` = `full <setup> <seed>`).
+
+## First full run: LoRA rank 8 on the last 4 blocks, seed 0 (Kaggle T4, finished 7 December 2026)
+
+2,000 train scenes, 6 epochs, one seed. Training took 37.5 min per epoch (3.75 h in total), peak GPU memory 1.7 GB. Validation AUROC rose
+from 0.628 (epoch 0) to 0.769 (epoch 5) and was still rising slowly. Output: `results/kaggle_job7_lora8_last4_s0/` (checkpoints and
+predictions are not committed). Comparison with the frozen independent head (all 6,500 scenes, mean of 3 seeds):
+`results/kaggle_job7_lora8_last4_s0/comparison.md`.
+
+| split | LoRA AUROC | frozen AUROC | LoRA 4-class F1 | frozen 4-class F1 |
+|---|---|---|---|---|
+| val | 0.769 | 0.739 | 0.593 | 0.569 |
+| test_id | 0.776 | 0.744 | 0.612 | 0.570 |
+| test_ood_objects | 0.791 | 0.769 | 0.608 | 0.558 |
+| test_ood_env | 0.781 | 0.746 | 0.626 | 0.572 |
+| test_ood_scenario | 0.770 | 0.737 | 0.480 | 0.435 |
+| test_ood_subtype | 0.678 | 0.672 | 0.386 | 0.342 |
+| test_renderer | 0.741 | 0.727 | 0.574 | 0.549 |
+
+Caveats: one seed against a 3-seed mean (frozen seed spread is about 0.003-0.02 AUROC, so the gap of 0.02-0.03 is larger than that
+but a single LoRA seed is not conclusive); segment F1@0.5 is about equal; the gain is smallest on unseen subtypes (0.678 vs 0.672),
+so fine-tuning does not fix that case. The frozen head on the same 2,000 scenes is still missing for a like-for-like comparison.
