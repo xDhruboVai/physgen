@@ -26,3 +26,6 @@ deliverables/
 tools/.guard.json
 tools/__pycache__/
 tools/progress/
+
+# local secrets, never commit
+.env*
