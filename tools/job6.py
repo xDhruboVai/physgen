@@ -133,8 +133,8 @@ def run_step(step, dry_run=False, use_guard=False):
         
         guard_cmd = ["python", os.path.join(TOOLS, "guarded.py"),
                      "--name", f"job6-step{step['id']}",
-                     "--cpu-pause", "84", "--gpu-pause", "82",  # More aggressive pause
-                     "--cpu-resume", "75", "--gpu-resume", "72",  # Tighter resume range
+                     "--cpu-pause", "75", "--gpu-pause", "83",  # repo limits (NEXT_STEPS.md): hard limit 88 C
+                     "--cpu-resume", "70", "--gpu-resume", "75",
                      "--ram-pause", "85"]  # Pause if RAM hits 85%
         
         if cores_to_use > 0:

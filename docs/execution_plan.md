@@ -11,7 +11,7 @@ The data of plan step 6 now exists, so job 6 comes next and the rest of the plan
 
 ## 1. Where things stand
 
-- **M2 is generated:** 29,118 clips and 20,330 pairs with 0 validation errors, including moving cameras and YCB objects.
+- **M2 is generated:** 29,476 clips and 20,581 pairs with 0 validation errors (revalidated 6 December, `tools/logs/job6_validate_m2.log`; the earlier 29,118 / 20,330 figures came from a 4 December run made before the last Blender scenes were added), including moving cameras and YCB objects.
 - **Blender test set:** 195 of 200 scenes. Scene indices 89, 104, 123, 165 and 175 failed the V5 check ("frames differ
   before onset") even when retried alone (`tools/logs/job5.log`). Report this; do not rerun.
 - **Missing code:** scoring ordinary video files, augmentation, training with real clips. The LoRA adapter option is
