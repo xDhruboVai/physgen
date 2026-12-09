@@ -22,6 +22,27 @@ after another on one account unless Kaggle lets you start a second GPU session.
 The runs do not depend on each other. Order inside each person's list does not matter; if quota is short, do G3 and M0 first
 (they complete the like-for-like seed-0 comparison), then seeds 1-2.
 
+## Dhrubo's computer: the source of everything
+
+Dhrubo keeps all data on his own computer (M2 in `datasets/m2/`, the subset pack `datasets/m2_subset.pack`, every result in
+`results/`). Gourob and Maidul only need what this tool prepares for them. After pulling, Dhrubo runs:
+
+```bash
+git pull
+python tools/prepare_handout.py                  # or --person gourob / --person maidul
+python tools/prepare_handout.py --build-pack     # also builds datasets/m2_subset.pack from datasets/m2 if it is missing
+```
+
+It reads the split from `kaggle/work_split.json`, marks a run done when its results folder is in `results/` (so pulled results
+count), checks that the job files are pushed to GitHub (Kaggle clones GitHub), and writes one folder per person under
+`deliverables/handout/<person>/` (git-ignored) with:
+
+- `README.md`: that person's pending runs with every command filled in for their account; send it or paste it in the chat.
+- Only if their private Kaggle dataset is missing (`"has_subset_dataset": false` in `kaggle/work_split.json`): `m2_subset.pack`
+  (3.5 GB, a hard link, not a copy) and the metadata to upload it as a **private** Kaggle dataset.
+
+To change who runs what, edit `kaggle/work_split.json` (and the table above), push, and rerun the tool.
+
 ## How to run (both people)
 
 One-time setup on your own computer: clone the repo, `pip install kaggle`, create a token at kaggle.com > Settings > API, and put it

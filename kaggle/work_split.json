@@ -1,0 +1,14 @@
+{
+  "people": {
+    "gourob": {"name": "Gourob", "kaggle_user": "gourobg", "subset_dataset": "gourobg/physgen-m2-subset", "has_subset_dataset": true, "token_dir": "~/.kaggle-gourob"},
+    "maidul": {"name": "Maidul", "kaggle_user": "maidul619", "subset_dataset": "maidul619/physgen-m2-subset", "has_subset_dataset": true, "token_dir": "~/.kaggle-maidul"}
+  },
+  "runs": [
+    {"id": "G1", "owner": "gourob", "job": "job7_lora4_s1.py", "slug": "physgen-job7-lora4-s1", "what": "LoRA rank 8, last 4 blocks, seed 1", "results": "results/kaggle_job7_lora8_last4_s1", "hours": "4-5"},
+    {"id": "G2", "owner": "gourob", "job": "job7_lora4_s2.py", "slug": "physgen-job7-lora4-s2", "what": "LoRA rank 8, last 4 blocks, seed 2", "results": "results/kaggle_job7_lora8_last4_s2", "hours": "4-5"},
+    {"id": "G3", "owner": "gourob", "job": "job8.py", "slug": "physgen-job8", "what": "frozen heads on the 2,000-scene subset (independent + pairwise, seeds 0-2)", "results": "results/kaggle_job8_m2sub", "hours": "2-4 (not measured)"},
+    {"id": "M0", "owner": "maidul", "job": "job7_u4_s0.py", "slug": "physgen-job7-u4", "what": "4-block fine-tuning, seed 0 (already pushed 7 Dec: fetch only)", "results": "results/kaggle_job7_unfreeze4_s0", "hours": "0 (fetch)", "fetch_only": true},
+    {"id": "M1", "owner": "maidul", "job": "job7_u4_s1.py", "slug": "physgen-job7-u4-s1", "what": "4-block fine-tuning, seed 1", "results": "results/kaggle_job7_unfreeze4_s1", "hours": "4-5"},
+    {"id": "M2", "owner": "maidul", "job": "job7_u4_s2.py", "slug": "physgen-job7-u4-s2", "what": "4-block fine-tuning, seed 2", "results": "results/kaggle_job7_unfreeze4_s2", "hours": "4-5"}
+  ]
+}
