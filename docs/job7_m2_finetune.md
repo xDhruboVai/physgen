@@ -1,4 +1,6 @@
-# Job 7: fine-tuning on M2 (plan step 1) — prepared, not run
+# Job 7: fine-tuning on M2 (plan step 1) — in progress
+
+Remaining runs and who does them: `docs/kaggle_work_split.md`.
 
 Why: `docs/execution_plan.md` says job 2 must be repeated on M2, otherwise later gains could come only from having more data.
 Compare on a subset: 2,000 train scenes (6,674 clips) instead of all 6,500, plus every val/test split.

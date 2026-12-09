@@ -15,7 +15,7 @@ piece. State of the repo when this was written: branch `main`, everything descri
 | 5. Generator improvements (subtype balance, OOD classes) | **Done (job 3)** | Calibrated weights are in `configs/full.yaml`; OOD classes checked. Results in section 6C. |
 | 6. Milestone M2 data | **Generated locally** (audit + card done; data not committed) | `datasets/m2`, see `docs/job6_plan.md` |
 | 7. M2 baselines and write-up | **Baselines done and written up** (3 seeds, stride 8, all splits): `docs/m2_baselines.md` | `results/m2_s8_*`, `results/m2_s8_summary.md` |
-| 7b. Fine-tuning on M2 (job 7) | **In progress** (Kaggle) | Smoke run done (`results/kaggle_job7_smoke/`). Full runs on a 2,000-scene subset: LoRA last 4 blocks seed 0 (`gourobg/physgen-job7`) and 4-block seed 0 (`maidul619/physgen-job7-u4`) queued/running as of 6 December. Seeds 1-2 and the frozen head on the same subset are still to do. See `docs/job7_m2_finetune.md`. The private datasets and tokens are never committed (`.env*` is ignored). |
+| 7b. Fine-tuning on M2 (job 7) | **In progress** (Kaggle) | Smoke run done (`results/kaggle_job7_smoke/`). Full runs on a 2,000-scene subset: LoRA last 4 blocks seed 0 (`gourobg/physgen-job7`) and 4-block seed 0 (`maidul619/physgen-job7-u4`) queued/running as of 6 December. LoRA seed 0 finished 7 December. Seeds 1-2 and the frozen head on the same subset (job 8) are assigned to Gourob and Maidul in `docs/kaggle_work_split.md`. See `docs/job7_m2_finetune.md`. The private datasets and tokens are never committed (`.env*` is ignored). |
 | Real / AI-generated test set | **Not started** | Needs people: `docs/real_test_protocol.md`. |
 
 ## 1b. Work plan: rounds, owners, dependencies

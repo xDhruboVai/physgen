@@ -43,6 +43,9 @@ GitHub (the notebook clones the repo), then `python kaggle/push.py --account <di
 
 ## 5. What is left (details in `docs/execution_plan.md`)
 
+**Kaggle runs are split between Gourob and Maidul in `docs/kaggle_work_split.md` (9 December 2026)**: each runs the remaining job 7
+seeds on their own account, Gourob also runs job 8 (frozen heads on the same 2,000 scenes).
+
 Finish the job 7 comparison (4-block run, seeds 1-2, frozen head on the same 2,000 scenes), then the "before" figures on real and
 AI-generated video (needs real clips and supervisor answers), augmentation, optional real-clip mixing, final evaluation and writing.
 
