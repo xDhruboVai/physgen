@@ -32,6 +32,8 @@ Checked against the files on 13 December, not copied from older notes.
 | M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
 | M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
 | LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
+| Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
+| Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | code and tests done, shortcut probes not yet run | `tests/test_augment.py` |
 | Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 

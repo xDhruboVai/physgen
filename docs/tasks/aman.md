@@ -28,9 +28,10 @@ python -m baseline train --root datasets/m2 --features OpenGVLab__VideoMAEv2-Bas
 python -m baseline train --root datasets/m2 --features OpenGVLab__VideoMAEv2-Base-w16-s8 --max-train-scenes 2000 --seed 0 --pairwise --out results/m2sub_s8_pairwise_s0
 ```
 
-Repeat for seeds 1 and 2, then:
+Repeat for seeds 1 and 2. `train` only saves the model: score each run (this writes `metrics.json`), then aggregate:
 
 ```bash
+python -m baseline evaluate --root datasets/m2 --run results/m2sub_s8_head_s0     # likewise for the other five runs
 python -m baseline.aggregate --out results/m2sub_s8_summary.md "independent=results/m2sub_s8_head_s?" "pairwise=results/m2sub_s8_pairwise_s?"
 ```
 

@@ -37,6 +37,8 @@ def main():
     ap.add_argument("--cores", type=int, default=6, help="limit the job to the first N logical CPUs (0 = all)")
     ap.add_argument("--name", default="job")
     ap.add_argument("--allow-battery", action="store_true", help="do not pause on battery (temperature limits stay)")
+    ap.add_argument("--gpu-only", action="store_true",
+                    help="machines without a readable CPU thermal sensor: guard on GPU temperature, RAM and power only")
     ap.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     cmd = a.cmd[1:] if a.cmd and a.cmd[0] == "--" else a.cmd
@@ -45,9 +47,10 @@ def main():
 
     s = Sensors()
     t0 = time.time()
-    while not s.read()["fresh"] and time.time() - t0 < 30:
+    ok = "gpu_fresh" if a.gpu_only else "fresh"
+    while not s.read()[ok] and time.time() - t0 < 30:
         time.sleep(0.5)
-    if not s.read()["fresh"]:
+    if not s.read()[ok]:
         sys.exit("sensors unavailable: refusing to start the job unguarded")
 
     job = subprocess.Popen(cmd, creationflags=subprocess.BELOW_NORMAL_PRIORITY_CLASS)
@@ -71,7 +74,7 @@ def main():
             r = s.read()
             peak = [max(x or 0, y or 0) for x, y in zip(peak, (r["cpu_temp"], r["gpu_temp"]))]
             reasons = []
-            if not r["fresh"]:
+            if not r[ok]:
                 reasons.append("sensor data stale")
             if r["cpu_temp"] is not None and r["cpu_temp"] >= (a.cpu_resume if paused else a.cpu_pause):
                 reasons.append(f"CPU {r['cpu_temp']:.0f}C")

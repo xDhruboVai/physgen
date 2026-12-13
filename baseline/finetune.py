@@ -37,6 +37,7 @@ from torch.nn.utils import parametrize
 from torch.utils.checkpoint import checkpoint
 
 from . import metrics
+from .augment import augment_scene, sample_params
 from .model import TemporalHead, clip_scores
 from .train import report, tune_thresholds, _val_metric
 
@@ -270,7 +271,8 @@ def _save(obj, path):
 
 def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=6, lr_head=3e-4, lr_backbone=3e-5,
              scenes_per_step=2, accum=2, pairwise=False, margin=1.0, seed=0, max_minutes=None, stop_file=None,
-             max_train_scenes=None, eval_only=False, amp=True, device=None, lora=0, lora_blocks=None, lr_lora=1e-4):
+             max_train_scenes=None, eval_only=False, amp=True, device=None, lora=0, lora_blocks=None, lr_lora=1e-4,
+             augment=False, aug_strength=1.0):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
@@ -330,6 +332,8 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
         stopped = False
         pool = ThreadPoolExecutor(4)
         for scenes in batches(stream_scenes(root, train_clips, rng, pool), scenes_per_step):
+            if augment:  # same parameters for every clip of a scene; training only (never validation or test)
+                scenes = [augment_scene(g, sample_params(seed, ep, g[0][0]["scene_seed"], aug_strength)) for g in scenes]
             lg, y, rows, pairs = forward_scenes(enc, head, scenes, window, stride, fps_slot)
             loss = F.cross_entropy(lg.reshape(-1, 4), y.reshape(-1), weight=weight)
             if pairwise and pairs:
@@ -403,5 +407,6 @@ def main(a):
     code = finetune(a.root, a.out, a.model, a.unfreeze, a.window, a.stride, a.epochs, a.lr_head, a.lr_backbone,
                     a.scenes_per_step, a.accum, a.pairwise, seed=a.seed, max_minutes=a.max_minutes,
                     stop_file=a.stop_file, max_train_scenes=a.max_train_scenes, eval_only=a.eval_only,
-                    lora=a.lora, lora_blocks=a.lora_blocks, lr_lora=a.lr_lora)
+                    lora=a.lora, lora_blocks=a.lora_blocks, lr_lora=a.lr_lora,
+                    augment=a.augment, aug_strength=a.aug_strength)
     sys.exit(code)
