@@ -35,9 +35,9 @@ assert list(ROOT.glob("shards/test_renderer/*.tar")), "the Blender split was not
 
 sh(f"python -u -m physgen export-features --root {ROOT} --stride 8 --batch 16")
 for seed in (0, 1, 2):
-    sh(f"python -u -m baseline train --root {ROOT} --seed {seed} --features {FEATURES} "
+    sh(f"python -u -m baseline train --root {ROOT} --seed {seed} --features {FEATURES} --max-train-scenes 2000 "
        f"--out /kaggle/working/m2sub_s8_head_s{seed}")
-    sh(f"python -u -m baseline train --root {ROOT} --seed {seed} --features {FEATURES} --pairwise "
+    sh(f"python -u -m baseline train --root {ROOT} --seed {seed} --features {FEATURES} --max-train-scenes 2000 --pairwise "
        f"--out /kaggle/working/m2sub_s8_pairwise_s{seed}")
 sh('python -m baseline.aggregate --out /kaggle/working/m2sub_s8_summary.md '
    '"M2 subset 2000 scenes, independent=/kaggle/working/m2sub_s8_head_s?" '

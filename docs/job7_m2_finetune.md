@@ -1,6 +1,6 @@
 # Job 7: fine-tuning on M2 (plan step 1) — in progress
 
-Remaining runs and who does them: `docs/kaggle_work_split.md`.
+Remaining runs and who does them: `docs/tasks/`.
 
 Why: `docs/execution_plan.md` says job 2 must be repeated on M2, otherwise later gains could come only from having more data.
 Compare on a subset: 2,000 train scenes (6,674 clips) instead of all 6,500, plus every val/test split.
@@ -15,7 +15,7 @@ Expect `test_renderer` to need 39 shards because its clips are spread over many 
 1. On this laptop, only when nobody needs it (shared machine, watch temperatures, `tools/guarded.py` limits CPU 75 C, GPU 83 C):
    `python kaggle/m2_pack.py pack --train-scenes 2000` writes `datasets/m2_subset.pack`.
 2. Upload it as a **private** Kaggle dataset from the CLI-token account only (never a public link).
-3. Kaggle notebook, GPU T4, as in `kaggle/JOB2.md`, then
+3. Kaggle notebook, GPU T4, as in `kaggle/archive/JOB2.md`, then
    `python kaggle/m2_pack.py unpack m2_subset.pack /tmp` and use `--root /tmp/m2`.
 4. Short LoRA trial first (measures time per epoch and memory; default puts adapters on all 12 blocks, `--lora-blocks 4` is the fallback):
    `python -m baseline finetune --root /tmp/m2 --out /kaggle/working/m2_lora_smoke --lora 8 --epochs 1 --max-train-scenes 20`

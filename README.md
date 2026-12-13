@@ -9,30 +9,14 @@ All tools, assets and Python packages live in the project folder (`.venv`, `thir
 
 ## Project status
 
-| Milestone | State |
-|---|---|
-| M1 pilot (static camera, primitives, 3 scenarios, ~5k pairs) | Done, regenerated and validated on a second machine, including the Blender `test_renderer` split (regenerated on Kaggle, see `NEXT_STEPS.md` 6A); the six stride-8 baselines are evaluated on it |
-| Pilot baselines at the doc's stride 8 (frozen VideoMAE V2, 3 seeds) | Done: pilot test_id AUROC 0.74 (independent) / 0.77 (pairwise) |
-| Encoder fine-tuning ablation (pilot) | Done (3 seeds): test_id AUROC 0.85 against 0.74 frozen, see `results/README.md`; `test_renderer` not yet scored. LoRA / 4-block variants on the M2 subset: Kaggle smoke runs only (job 7), not yet a result |
-| M2 data (all scenarios, subtype balancing) | Generated and validated locally (29,476 clips, 20,581 pairs, 0 errors; 195 Blender `test_renderer` scenes), not committed to git. Calibrated weights in `configs/full.yaml`, OOD classes checked |
-| M2 frozen baselines (stride 8, 3 seeds, all splits) | Done, written up in `docs/m2_baselines.md`: test_id AUROC 0.744 (independent) / 0.757 (pairwise); hardest split is `test_ood_subtype` at 0.67 / 0.69 |
-| M4 real / AI-generated test set | Annotation protocol drafted, no videos yet |
-
-**What is left, and exactly how to do it: `NEXT_STEPS.md`** (original plan: `step2.md`).
+**Start at [docs/HANDOFF.md](docs/HANDOFF.md)** (what is done, what is left, where the data is); tasks per person are in
+[docs/tasks/](docs/tasks/README.md). Older notes are in [docs/archive/](docs/archive/).
 
 ## Data downloads
 
-Large data is never in git (`datasets/` is ignored); every dataset can be regenerated from its configs and the generator commit.
-Shared copies:
-
-- Google Drive folder "thesis p3" (private: ask the owner for access; do not put share links in this public repository).
-  It holds `job2_pilot.zip` (1.15 GB): the pilot shards job 2 needs, packed with `kaggle/job2_pack.py`.
-- Private Kaggle dataset [`xdhrubo/physgen-pilot-job2`](https://www.kaggle.com/datasets/xdhrubo/physgen-pilot-job2) (access on
-  request): the same pilot data for job 2, to add as notebook input on Kaggle. Instructions: `kaggle/JOB2.md`.
-
-The packs are not ordinary zips: each shard is stored xz-compressed, and because clips of one scene share their frames before the
-onset, about 16 GB of shards pack into about 1.2 GB. Unpack with `python kaggle/job2_pack.py unpack <file> <dest>`, not with unzip.
-That Drive has only 4 GB in total (checked 2026-12-02); where the M2 data (about 45 GB unpacked) will be shared is not decided yet.
+Large data is never in git (`datasets/` is ignored). M2, its features and the model weights are in the public Kaggle dataset
+[`xdhrubo/purple-yak-teapot-x7q2`](https://www.kaggle.com/datasets/xdhrubo/purple-yak-teapot-x7q2); download and unpack
+commands are in [docs/HANDOFF.md](docs/HANDOFF.md), section 4.
 
 ## Setup on a new machine
 
@@ -68,7 +52,7 @@ python3.11 -m venv .venv            # Windows: py -3.11 -m venv .venv
 ```
 
 The commands use `.venv/Scripts/python`; a global Python 3.12 with the same packages also works (the RTX 5070 Laptop
-run used no venv, see `NEXT_STEPS.md`).
+run used no venv, see `docs/archive/NEXT_STEPS.md`).
 
 `generate` resumes: rerunning the same command skips scenes whose shard was committed.
 Disjoint `--start` ranges can run on several machines and be merged into one `dataset_root`.
@@ -78,7 +62,7 @@ Disjoint `--start` ranges can run on several machines and be merged into one `da
 `tools/guarded.py` runs any command under a thermal/power guard (suspends the process tree when the CPU or GPU is hot, on battery
 or when RAM is nearly full, resumes when safe; hard limit 88 C): `python tools/guarded.py --name job1-<label> -- <command>`.
 `tools/monitor.py` serves a live dashboard (GPU/CPU temperature and usage, per-job progress from `tools/jobs.json`) on
-http://127.0.0.1:8765. `tools/wait_cool.py` blocks until the machine is cool. `kaggle/` holds the earlier Kaggle launcher and jobs.
+http://127.0.0.1:8765. `tools/wait_cool.py` blocks until the machine is cool. `kaggle/` holds the Kaggle launcher (`push.py`) and jobs.
 
 ## Options (every decision in the doc is a config switch)
 

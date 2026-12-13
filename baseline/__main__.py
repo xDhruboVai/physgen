@@ -11,6 +11,7 @@ t.add_argument("--features", default=FEATURES)
 t.add_argument("--pairwise", action="store_true", help="add the c0-vs-violating ranking loss")
 t.add_argument("--epochs", type=int, default=60)
 t.add_argument("--seed", type=int, default=0)
+t.add_argument("--max-train-scenes", type=int, default=None)
 e = sub.add_parser("evaluate")
 e.add_argument("--root", required=True)
 e.add_argument("--run", required=True)
@@ -50,6 +51,6 @@ elif a.cmd == "finetune":
     from .finetune import main
     main(a)
 elif a.cmd == "train":
-    train(a.root, a.out, a.features, a.pairwise, a.epochs, seed=a.seed)
+    train(a.root, a.out, a.features, a.pairwise, a.epochs, seed=a.seed, max_train_scenes=a.max_train_scenes)
 else:
     evaluate(a.root, a.run)

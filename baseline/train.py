@@ -57,12 +57,15 @@ def _val_metric(m):
 
 
 def train(root, out, features=FEATURES, pairwise=False, epochs=60, lr=3e-4, scenes_per_batch=24, margin=1.0,
-          seed=0, device=None):
+          seed=0, device=None, max_train_scenes=None):
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     X, Y, M, fps_slot = data.load(root, features, ["train", "val"])
     tr, va = (M["split"] == "train").to_numpy(), (M["split"] == "val").to_numpy()
+    if max_train_scenes:  # same scenes as `finetune --max-train-scenes`, for a like-for-like comparison
+        keep = sorted(M.loc[tr, "scene_seed"].unique())[:max_train_scenes]
+        tr = tr & M["scene_seed"].isin(keep).to_numpy()
     Mt, Mv = M[tr].reset_index(drop=True), M[va].reset_index(drop=True)
     Xt, Yt, Xv = X[tr], Y[tr], X[va]
     model = TemporalHead(X.shape[-1], X.shape[1]).to(device)
@@ -104,7 +107,7 @@ def train(root, out, features=FEATURES, pairwise=False, epochs=60, lr=3e-4, scen
     thr_clip, thr_frame = tune_thresholds(Mv, sv, vv, cv, fps_slot)
     os.makedirs(out, exist_ok=True)
     torch.save(model.state_dict(), os.path.join(out, "model.pt"))
-    run = dict(features=features, pairwise=pairwise, epochs=epochs, lr=lr, seed=seed, best_epoch=best[1],
+    run = dict(features=features, pairwise=pairwise, epochs=epochs, lr=lr, seed=seed, best_epoch=best[1], max_train_scenes=max_train_scenes,
                d_in=int(X.shape[-1]), slots=int(X.shape[1]), fps_slot=int(fps_slot),
                thr_clip=thr_clip, thr_frame=thr_frame, history=history)
     with open(os.path.join(out, "run.json"), "w") as f:

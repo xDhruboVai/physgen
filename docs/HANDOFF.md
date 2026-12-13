@@ -1,57 +1,111 @@
-# Handoff: where everything is (7 December 2026)
+# Handoff: start here (13 December 2026)
 
-Written when the project left the RTX 5070 laptop. Everything needed to continue on another machine is either in git or in the
-private Kaggle datasets below. Nothing secret is in git.
+For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
+are all you need:
 
-## 1. Code, docs and small results: git
-
-`https://github.com/xDhruboVai/physgen`, branch `main`. Contains the generator, baselines, Kaggle job scripts, all docs and the
-text results (`results/*/metrics.*`, `results/*/run.json`, summaries). Read in this order: `NEXT_STEPS.md`,
-`docs/execution_plan.md`, `docs/m2_baselines.md`, `docs/job7_m2_finetune.md`.
-
-## 2. Data and weights: private Kaggle datasets (never make them public)
-
-| what | where | size | restore |
-|---|---|---|---|
-| Full M2 shards, manifests, configs, logs (all 8 splits) | `gourobg/physgen-m2-full-backup`, file `m2_full.pack` (a zip) | 29 GB | `unzip m2_full.pack -d datasets/` gives `datasets/m2/` |
-| M2 features (VideoMAE V2, stride 8), stats tables, dataset card, every model weight in `results/` (frozen heads, pilot fine-tuning, Kaggle smoke) | `gourobg/physgen-m2-extras`, file `m2_extras.pack` (a zip) | 3.2 GB | `unzip m2_extras.pack -d .` from the repo root |
-| Training subset (2,000 scenes + all eval splits) for Kaggle runs | `gourobg/physgen-m2-subset` and `maidul619/physgen-m2-subset`, file `m2_subset.pack` | 3.5 GB | `python kaggle/m2_pack.py unpack m2_subset.pack <dest>` |
-| Pilot data (older) | `xdhrubo/physgen-pilot-job2` per `kaggle/JOB2.md`; not re-checked | 1.1 GB | `python kaggle/job2_pack.py unpack ...` |
-
-Download: `kaggle datasets download -d gourobg/physgen-m2-full-backup` (needs a token of an account that can see it: gourobg).
-Verify after restoring: `python -m physgen validate --root datasets/m2` should print `29476 clips, 20581 pairs, 0 errors`.
-The 4 `.part` shards listed as orphans by validate are harmless leftovers.
-
-## 3. Kaggle runs (job 7), results stay on Kaggle until downloaded
-
-| run | account / notebook | state on 7 December |
+| Person | Compute | Task file |
 |---|---|---|
-| smoke (3 setups, 1 epoch) | `gourobg/physgen-job7` v1 | done, results in git |
-| LoRA rank 8, last 4 blocks, seed 0 | `gourobg/physgen-job7` | done, metrics in git (`results/kaggle_job7_lora8_last4_s0/`), checkpoints in the extras dataset only if copied (see below) |
-| 4-block fine-tuning, seed 0 | `maidul619/physgen-job7-u4` | queued; fetch with `python kaggle/push.py --account <token folder> --user maidul619 --slug physgen-job7-u4 output --out results/kaggle_job7_unfreeze4_s0` |
+| Aman | own RTX 5060 (main), Kaggle (spare) | [docs/tasks/aman.md](tasks/aman.md) |
+| Gourob | Kaggle | [docs/tasks/gourob.md](tasks/gourob.md) |
+| Maidul | Kaggle | [docs/tasks/maidul.md](tasks/maidul.md) |
 
-To start another run: edit `kaggle/job7_mode.txt` (`full <lora8_all|lora8_last4|unfreeze4> <seed>`) or use `push.py --job`, push to
-GitHub (the notebook clones the repo), then `python kaggle/push.py --account <dir> --user <name> --slug <slug> push --dataset <owner>/physgen-m2-subset --timeout 43200`.
+Order, dependencies and shared decisions: [docs/tasks/README.md](tasks/README.md).
 
-## 4. Not backed up on purpose
+**Prompt to give your Claude:** "Clone https://github.com/xDhruboVai/physgen, read `docs/HANDOFF.md` and `docs/tasks/<my name>.md`,
+then work through my tasks in order. Check the real state (git log, results folders, Kaggle run status) before trusting any
+status written in a document."
 
-- `assets/`, `third_party/`, `.venv/`: rebuilt by the README setup (`fetch-assets` restores the exact files in `assets/manifest.json`).
-- `datasets/pilot/`, `datasets/calib*/`, `datasets/ood_check/`, `previews/`: older or scratch data, regenerable; the pilot results are in git.
-- Kaggle API tokens and `.env.local`: secrets. Do not upload them. Copy `.env.local` yourself (USB or a password manager) or
-  create new tokens at kaggle.com > Settings > API for each account. Folders `~/.kaggle-gourob` and `~/.kaggle-maidul` hold an
-  `access_token` file each (the format `kaggle/push.py --account` expects).
+## 1. The project in three lines
 
-## 5. What is left (details in `docs/execution_plan.md`)
+Detect physics violations in video, name the type (shadow/lighting, mechanics, causality) and locate them in time. Training
+data is synthetic (our generator, `physgen/`). The model is a VideoMAE V2 Base encoder (frozen, LoRA or partly fine-tuned)
+with a small temporal head (`baseline/`). The goal is that it also works on real and AI-generated video.
 
-**Kaggle runs are split between Gourob and Maidul in `docs/kaggle_work_split.md` (9 December 2026)**: each runs the remaining job 7
-seeds on their own account, Gourob also runs job 8 (frozen heads on the same 2,000 scenes).
+## 2. What is done
 
-Finish the job 7 comparison (4-block run, seeds 1-2, frozen head on the same 2,000 scenes), then the "before" figures on real and
-AI-generated video (needs real clips and supervisor answers), augmentation, optional real-clip mixing, final evaluation and writing.
+Checked against the files on 13 December, not copied from older notes.
 
-## 6. Local compressed backup (7 December 2026)
+| Item | State | Evidence |
+|---|---|---|
+| Pilot data and baselines, pilot fine-tuning (3 seeds) | done | `results/pilot_*`; fine-tuned test_id AUROC 0.852, frozen 0.739 |
+| M2 dataset: 29,476 clips, 20,581 pairs, 8 splits | done | restored from backup and revalidated: 0 errors, 0 warnings |
+| M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
+| M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
+| LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
+| Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
+| Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
-`datasets/transfer/` on the old laptop holds `m2_full_xz.pack` (7.2 GB, all splits, xz) and `m2_extras.pack` (3.2 GB, features,
-stats, card, weights) plus `RESTORE.txt`. Both were verified byte for byte against the source (`tools/verify_pack.py`: 317 members,
-0 mismatches). Checksums: `docs/transfer_SHA256SUMS.txt` (`sha256sum -c` after copying). The Kaggle copies listed in section 2
-for `physgen-m2-full-backup` / `physgen-m2-extras` were NOT uploaded (stopped on request); only the `physgen-m2-subset` datasets exist.
+## 3. What is left
+
+| Item | Who |
+|---|---|
+| Fine-tuning comparison: LoRA seeds 1-2, 4-block seeds 0-2, frozen head on the same 2,000 scenes | Gourob, Maidul, Aman |
+| Real video preparation (WISA-80K), AI-generated video (Physion-Eval) | Aman |
+| "Before" figures: score real and AI video with the current models | Aman |
+| Augmentation (code not written), then augmented runs | Aman writes, all three run |
+| Mixing real clips into training (code not written; needs a supervisor answer) | Aman |
+| Our own real / AI test set: collect, annotate (two annotators + one adjudicator) | all three |
+| Final evaluation, thesis writing | all three |
+
+## 4. Where everything is
+
+**Code, docs, text results:** https://github.com/xDhruboVai/physgen, branch `main`.
+
+**Data and weights:** public Kaggle dataset
+[`xdhrubo/purple-yak-teapot-x7q2`](https://www.kaggle.com/datasets/xdhrubo/purple-yak-teapot-x7q2) (the odd name is on purpose).
+
+| File | Contents | Size |
+|---|---|---|
+| `m2_subset.pack` | first 2,000 train scenes' shards plus every val and test split (what the Kaggle jobs use) | 3.5 GB |
+| `m2_full_xz.pack` | all 8 splits, complete | 7.2 GB (about 46 GB unpacked) |
+| `m2_extras.pack` | VideoMAE V2 features (stride 8) for all of M2, stats, dataset card, model weights (frozen heads, LoRA seed 0) | 3.2 GB |
+| `SHA256SUMS` | checksums | |
+
+The `.pack` files are zip archives; inside the two data packs every shard is xz-compressed, so unpack with the script below.
+
+```bash
+pip install kaggle      # token: kaggle.com > Settings > API > Create New Token
+kaggle datasets download -d xdhrubo/purple-yak-teapot-x7q2 -p downloads          # everything, about 14 GB
+cd downloads && unzip -o "*.zip"; cd ..                                          # only if the CLI delivered a .zip
+(cd downloads && sha256sum -c SHA256SUMS)
+python kaggle/m2_pack.py unpack downloads/m2_full_xz.pack datasets               # -> datasets/m2/
+python -m zipfile -e downloads/m2_extras.pack .                                  # -> features, stats, weights
+python -m physgen validate --root datasets/m2   # 29476 clips, 20581 pairs, 0 errors
+```
+
+On Kaggle you do not download anything: attach the dataset with `--dataset xdhrubo/purple-yak-teapot-x7q2`.
+
+## 5. Running a job on Kaggle
+
+One-time: clone the repo, `pip install kaggle`, create your own token and save it as the only content of a file called
+`access_token` in its own folder, for example `~/.kaggle-me/access_token`. Never commit or send a token. The account must be
+phone-verified (needed for GPU and internet). Check the weekly GPU quota with `kaggle quota`.
+
+```bash
+git pull    # the Kaggle notebook clones GitHub, so job files must be pushed
+python kaggle/push.py --account ~/.kaggle-me --user <kaggle name> --slug <slug> push --job <job file> --dataset xdhrubo/purple-yak-teapot-x7q2 --timeout 43200
+python kaggle/push.py --account ~/.kaggle-me --user <kaggle name> --slug <slug> status
+python kaggle/push.py --account ~/.kaggle-me --user <kaggle name> --slug <slug> logs -f
+python kaggle/push.py --account ~/.kaggle-me --user <kaggle name> --slug <slug> output --out results/<folder>
+```
+
+A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it again.
+
+## 6. Rules
+
+- Commit only text results (`metrics.*`, `run.json`, `*.md`, logs). Weights and predictions are git-ignored; share weights
+  through your own private Kaggle dataset or a drive.
+- Commit with your own git identity, no "Co-Authored-By" lines.
+- Choose model settings on synthetic validation data only, never on the real or AI test sets.
+- Physion-Eval is test only, and the source videos it was generated from must not be used in training.
+- Three seeds (0, 1, 2) for anything reported as a comparison.
+- This repository is public: no tokens, no private links, no personal data.
+
+## 7. Not verified
+
+- Maidul's 4-block seed 0 run (`maidul619/physgen-job7-u4`, pushed 7 December): its state could not be checked.
+- `tests/test_pipeline.py`: 5 pass, 3 could not run on the machine used (no `pybullet` for Python 3.13 on Windows). The other
+  test files pass. Only data generation needs `pybullet`; training and evaluation do not.
+- Nothing has been run on an RTX 5060.
+
+Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).
