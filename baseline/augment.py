@@ -12,6 +12,8 @@ Rules that keep the labels valid (each one is tested in tests/test_augment.py):
     is never created, moved or hidden. Strength limits are mild so small displacements stay visible.
   * Parameters come from `default_rng([seed, epoch, scene_seed])`, so a resumed run reproduces the same augmentation.
 """
+from concurrent.futures import ThreadPoolExecutor
+
 import cv2
 import numpy as np
 
@@ -52,22 +54,26 @@ def _colour(f, p):
     return x * 255.0
 
 
+def _frame(f, t, p):
+    x = _colour(f, p)
+    if p["blur"] > 0:
+        x = cv2.GaussianBlur(x, (0, 0), p["blur"])
+    if p["noise"] > 0:
+        x = x + np.random.default_rng([p["noise_seed"], t]).normal(0.0, p["noise"], x.shape).astype(np.float32)
+    x = np.clip(np.rint(x), 0, 255).astype(np.uint8)
+    if p["jpeg"] > 0:
+        ok, buf = cv2.imencode(".jpg", x[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, p["jpeg"]])
+        if ok:
+            x = cv2.imdecode(buf, cv2.IMREAD_COLOR)[..., ::-1]
+    return x
+
+
+_POOL = ThreadPoolExecutor(6)  # numpy and OpenCV release the GIL; frames are independent, so the result is unchanged
+
+
 def augment_frames(frames, p):
     """frames: uint8 (T, H, W, 3) -> uint8 of the same shape. Frame t's output depends only on (p, t, frames[t])."""
-    out = np.empty_like(frames)
-    for t in range(len(frames)):
-        x = _colour(frames[t], p)
-        if p["blur"] > 0:
-            x = cv2.GaussianBlur(x, (0, 0), p["blur"])
-        if p["noise"] > 0:
-            x = x + np.random.default_rng([p["noise_seed"], t]).normal(0.0, p["noise"], x.shape).astype(np.float32)
-        x = np.clip(np.rint(x), 0, 255).astype(np.uint8)
-        if p["jpeg"] > 0:
-            ok, buf = cv2.imencode(".jpg", x[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, p["jpeg"]])
-            if ok:
-                x = cv2.imdecode(buf, cv2.IMREAD_COLOR)[..., ::-1]
-        out[t] = x
-    return out
+    return np.stack(list(_POOL.map(lambda t: _frame(frames[t], t, p), range(len(frames)))))
 
 
 def augment_scene(group, params):

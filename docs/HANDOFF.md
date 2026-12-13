@@ -1,4 +1,4 @@
-# Handoff: start here (13 December 2026)
+﻿# Handoff: start here (13 December 2026)
 
 For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -34,6 +34,7 @@ Checked against the files on 13 December, not copied from older notes.
 | LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
 | Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done (augmented runs pending) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
+| Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783 (unaugmented seed 0: 0.776); ood_subtype 0.694, renderer 0.761; 214 min on RTX 5060, peak GPU 70 C |
 | Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 

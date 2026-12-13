@@ -331,9 +331,11 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
         opt.zero_grad()
         stopped = False
         pool = ThreadPoolExecutor(4)
-        for scenes in batches(stream_scenes(root, train_clips, rng, pool), scenes_per_step):
-            if augment:  # same parameters for every clip of a scene; training only (never validation or test)
-                scenes = [augment_scene(g, sample_params(seed, ep, g[0][0]["scene_seed"], aug_strength)) for g in scenes]
+        stream = stream_scenes(root, train_clips, rng, pool)
+        if augment:  # same parameters for every clip of a scene; training only; prepared in the background like decoding
+            stream = features._prefetch((augment_scene(g, sample_params(seed, ep, g[0][0]["scene_seed"], aug_strength))
+                                         for g in stream), 3)
+        for scenes in batches(stream, scenes_per_step):
             lg, y, rows, pairs = forward_scenes(enc, head, scenes, window, stride, fps_slot)
             loss = F.cross_entropy(lg.reshape(-1, 4), y.reshape(-1), weight=weight)
             if pairwise and pairs:
