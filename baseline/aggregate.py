@@ -2,7 +2,8 @@
 
 python -m baseline.aggregate --out results/pilot_s8_summary.md \
     "independent=results/pilot_s8_head_s*" "pairwise=results/pilot_s8_pairwise_s*" [--ref "stride 16=results/pilot_head"]
-Each argument is label=glob of run folders (each holding metrics.json). --ref runs are shown without a std.
+Each argument is label=glob of run folders (each holding metrics.json); repeating a label adds the runs of every glob
+under it. --ref runs are shown without a std.
 """
 import argparse
 import glob
@@ -53,7 +54,7 @@ def main():
     groups = {}
     for spec in a.runs:
         label, pattern = spec.split("=", 1)
-        groups[label] = load(pattern)
+        groups.setdefault(label, []).extend(load(pattern))  # a repeated label adds its runs (seeds in different folder layouts)
     with open(a.out, "w", encoding="utf-8") as f:
         f.write(table(groups) + "\n")
     print(table(groups))
