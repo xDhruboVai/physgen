@@ -1,0 +1,67 @@
+{
+ "features": "end-to-end OpenGVLab/VideoMAEv2-Base w16-s8, last 4 blocks trainable",
+ "pairwise": false,
+ "unfreeze": 4,
+ "lora": 0,
+ "lora_blocks": 0,
+ "lr_lora": null,
+ "window": 16,
+ "stride": 8,
+ "epochs": 6,
+ "lr_head": 0.0003,
+ "lr_backbone": 3e-05,
+ "scenes_per_step": 2,
+ "accum": 2,
+ "seed": 0,
+ "amp": true,
+ "amp_dtype": "torch.float16",
+ "best_epoch": 3,
+ "train_minutes": 243.98532842795055,
+ "thr_clip": 1.7807739925384527,
+ "thr_frame": 0.2,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 0.9742494239807129,
+   "auroc": 0.6626929530201342,
+   "segment_f1@0.5": 0.2237665045170257,
+   "mean_tiou": 0.42495896190190774
+  },
+  {
+   "epoch": 1,
+   "loss": 0.6797457575500011,
+   "auroc": 0.765265100671141,
+   "segment_f1@0.5": 0.3515370705244123,
+   "mean_tiou": 0.43744764432556066
+  },
+  {
+   "epoch": 2,
+   "loss": 0.5134283505380154,
+   "auroc": 0.7787885906040268,
+   "segment_f1@0.5": 0.3945945945945946,
+   "mean_tiou": 0.43599652229545877
+  },
+  {
+   "epoch": 3,
+   "loss": 0.38223961771279574,
+   "auroc": 0.7854496644295301,
+   "segment_f1@0.5": 0.41418764302059496,
+   "mean_tiou": 0.4445529426110381
+  },
+  {
+   "epoch": 4,
+   "loss": 0.28794223197177055,
+   "auroc": 0.7829295302013424,
+   "segment_f1@0.5": 0.4073783359497645,
+   "mean_tiou": 0.42980619221416344
+  },
+  {
+   "epoch": 5,
+   "loss": 0.23710693407244982,
+   "auroc": 0.7808741610738255,
+   "segment_f1@0.5": 0.4035228182546037,
+   "mean_tiou": 0.4185137969295657
+  }
+ ],
+ "trainable_params": 28349952
+}

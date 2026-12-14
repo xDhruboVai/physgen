@@ -32,6 +32,7 @@ Checked against the files on 13 December, not copied from older notes.
 | M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
 | M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
 | LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
+| Last 4 blocks fine-tuned, 2,000 scenes, seeds 0-2 | done | `results/kaggle_job7_unfreeze4_s{0,1,2}/`; test_id AUROC 0.805 / 0.802 / 0.806 (mean 0.804 ± 0.002) |
 | Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -39,7 +40,7 @@ Checked against the files on 13 December, not copied from older notes.
 
 | Item | Who |
 |---|---|
-| Fine-tuning comparison: LoRA seeds 1-2, 4-block seeds 0-2, frozen head on the same 2,000 scenes | Gourob, Maidul, Aman |
+| Fine-tuning comparison: LoRA seeds 1-2, frozen head on the same 2,000 scenes | Gourob, Aman |
 | Real video preparation (WISA-80K), AI-generated video (Physion-Eval) | Aman |
 | "Before" figures: score real and AI video with the current models | Aman |
 | Augmentation (code not written), then augmented runs | Aman writes, all three run |
@@ -103,7 +104,6 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 
 ## 7. Not verified
 
-- Maidul's 4-block seed 0 run (`maidul619/physgen-job7-u4`, pushed 7 December): its state could not be checked.
 - `tests/test_pipeline.py`: 5 pass, 3 could not run on the machine used (no `pybullet` for Python 3.13 on Windows). The other
   test files pass. Only data generation needs `pybullet`; training and evaluation do not.
 - Nothing has been run on an RTX 5060.
