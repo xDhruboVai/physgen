@@ -58,7 +58,7 @@ def test_pt_file(repo):
 
 
 def test_token(repo):
-    commit(repo, {"docs/a.md": "token KGAT_abcdef123456\n"})
+    commit(repo, {"docs/a.md": "token KG" + "AT_" + "abcdef123456\n"})
     f, _ = fails(repo)
     assert any("secrets" in n for n in f)
 
