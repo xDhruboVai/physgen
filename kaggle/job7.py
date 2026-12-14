@@ -1,6 +1,6 @@
 """Job 7 on Kaggle: fine-tuning on the M2 subset. kaggle/job7_mode.txt says "smoke" (LoRA time/memory trial) or "full".
 
-Needs the private dataset with m2_subset.pack (kaggle/m2_pack.py pack --train-scenes 2000) attached as input.
+Needs the dataset with m2_subset.pack (public: xdhrubo/purple-yak-teapot-x7q2) (kaggle/m2_pack.py pack --train-scenes 2000) attached as input.
 smoke: one shard each of train, val, test_id; LoRA on all blocks vs LoRA on the last 4 blocks vs 4-block fine-tuning,
        1 epoch on 20 scenes each, to measure time per step and peak memory (plan: LoRA may not be faster).
 full <setup> <seed>: one setup (lora8_all, lora8_last4, unfreeze4) on 2000 scenes; exit code 3 = paused, rerun.

@@ -68,7 +68,7 @@ clips before the onset still holds. Add a test, run the shortcut probes, add `ka
 ## A6. Augmented LoRA run, seed 2 (locally) — DONE
 
 ```bash
-python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lora 8 --lora-blocks 4 --epochs 6 --max-train-scenes 2000 --seed 2 <augmentation option>
+python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lora 8 --lora-blocks 4 --epochs 6 --max-train-scenes 2000 --seed 2 --augment
 ```
 
 Stop and resume with `--max-minutes 80` (exit code 3 means paused: run the same line again). Peak GPU memory of LoRA on a T4
@@ -78,7 +78,8 @@ was 1.7 GB; speed on the 5060 is unmeasured.
 
 Same commands as A4 with `--run results/m2_lora_aug_s2`, `results/kaggle_job9_lora8_last4_aug_s0/m2_lora8_last4_aug_s0` and the
 seed 1 folder, then rerun `tools/a4_summary.py` with their tags. This is the "after" figure for augmentation: compare with the
-unaugmented LoRA seeds (score `results/kaggle_job7_lora8_last4_s{1,2}` too, so both sides have 3 seeds).
+unaugmented LoRA seeds (score `results/kaggle_job7_lora8_last4_s{1,2}` too, so both sides have 3 seeds; their weights are in
+the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)). Gourob and Maidul send you the job 9 `best.pt` files.
 
 ## A7. Adjudicate the test-set labels
 

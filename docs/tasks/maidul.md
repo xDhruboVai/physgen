@@ -8,14 +8,11 @@ commands: `~/.kaggle-maidul`.
 Still open from M0: send Aman `best.pt` and `run.json` of seed 0 (`results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`), the last
 missing row of his "before" figures (A4).
 
-It was pushed on 7 December. Nobody has checked it since.
+If the files are no longer on your computer, fetch them again (the Kaggle output is kept):
 
 ```bash
-python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job7-u4 status
 python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job7-u4 output --out results/kaggle_job7_unfreeze4_s0
 ```
-
-If it failed or does not exist, push it again with `push --job job7_u4_s0.py --dataset xdhrubo/purple-yak-teapot-x7q2 --timeout 43200`.
 
 ## M1, M2. 4-block fine-tuning, seeds 1 and 2 — DONE (test_id AUROC 0.804 ± 0.002 over seeds 0-2)
 
@@ -26,8 +23,7 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job7-u4-s1 output --out results/kaggle_job7_unfreeze4_s1
 ```
 
-For seed 2 replace `s1` with `s2`. Commit only the text results, push, and tell Gourob (who makes the comparison table).
-Send Aman the `best.pt` and `run.json` of seed 0 (needed for A4).
+For seed 2 replace `s1` with `s2`.
 
 ## M3. Collect test videos (with Gourob)
 
@@ -43,6 +39,8 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 ```
 
 The run folder inside is `m2_lora8_last4_aug_s1/`; its `run.json` must show `"augment": true`. Commit the text results only.
+Then send Aman the `best.pt` and `run.json` of that folder (a drive link, not git): he scores it on real and AI video (A6b).
+The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
 ## M5. Annotate the test videos as annotator 2
 

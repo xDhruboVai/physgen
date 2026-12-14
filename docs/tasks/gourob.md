@@ -49,6 +49,8 @@ python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-j
 ```
 
 The run folder inside is `m2_lora8_last4_aug_s0/`; its `run.json` must show `"augment": true`. Commit the text results only.
+Then send Aman the `best.pt` and `run.json` of that folder (a drive link, not git): he scores it on real and AI video (A6b).
+The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
 ## G6. Annotate the test videos as annotator 1
 
