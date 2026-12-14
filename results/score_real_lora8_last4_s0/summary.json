@@ -1,0 +1,21 @@
+{
+ "run": "results\\kaggle_job7_lora8_last4_s0\\m2_lora8_last4_s0",
+ "model": "OpenGVLab/VideoMAEv2-Base",
+ "window": 16,
+ "stride": 8,
+ "tubelet": 2,
+ "thr_clip": 1.4550935125350952,
+ "thr_frame": 0.25,
+ "videos": 295,
+ "failed": [],
+ "flagged": 0.39322033898305087,
+ "padded": 0,
+ "metrics": {
+  "all": {
+   "videos": 295,
+   "clean": 295,
+   "violating": 0,
+   "false_alarm_rate": 0.39322033898305087
+  }
+ }
+}
