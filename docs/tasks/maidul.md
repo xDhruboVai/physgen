@@ -7,10 +7,11 @@ Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTIN
 
 ## M0. Check the 4-block run for seed 0 — DONE (14 December)
 
-Still open from M0: publish `best.pt` and `run.json` of seed 0 (`results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`) as the
-GitHub release `weights-m2_unfreeze4_s0` (CONTRIBUTING section 4), the last missing row of Aman's "before" figures (A4).
-Do the same for seeds 1 and 2 (`weights-m2_unfreeze4_s1`, `_s2`) if the files are still on your computer, so A9 has them.
-Put the release links in your PR.
+Weights published (15 December): `best.pt` and `run.json` of seeds 0, 1 and 2 as GitHub releases
+[weights-m2_unfreeze4_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s0), [weights-m2_unfreeze4_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s1), [weights-m2_unfreeze4_s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s2).
+Each release holds the files of `results/kaggle_job7_unfreeze4_s{0,1,2}/m2_unfreeze4_s{0,1,2}/` (SHA-256 of every uploaded
+asset checked against the local file). Aman can now score seed 0 for A4:
+`gh release download weights-m2_unfreeze4_s0 -D results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`.
 
 If the files are no longer on your computer, fetch them again (the Kaggle output is kept):
 
