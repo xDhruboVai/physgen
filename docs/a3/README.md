@@ -1,4 +1,4 @@
-﻿# A3: real and AI-generated video
+# A3: real and AI-generated video
 
 ## Real clips (WISA-80K)
 - Source: `qihoo360/WISA-80K`, revision `dddbd5683581c2ebf0b463e2b1c3342b2094bfb3`. Card says Apache-2.0, but the README says the footage was crawled online, so the licence of the original footage is unclear. Research use only.

@@ -2,7 +2,7 @@
 
 Read [../HANDOFF.md](../HANDOFF.md) first. Run things on the 5060; use Kaggle only if the machine is busy or too slow.
 
-## A1. Set up and get the data
+## A1. Set up and get the data — DONE
 
 Python 3.11 or 3.12. RTX 50 cards need a CUDA 12.8 build of torch.
 
@@ -21,7 +21,7 @@ You do not need `pybullet` or Blender unless you generate new data.
 
 For long runs on a laptop use the thermal guard: `python tools/guarded.py --name <label> -- <command>`.
 
-## A2. Frozen heads on the same 2,000 scenes (short: the features are already in `m2_extras.pack`)
+## A2. Frozen heads on the same 2,000 scenes (short: the features are already in `m2_extras.pack`) — DONE
 
 ```bash
 python -m baseline train --root datasets/m2 --features OpenGVLab__VideoMAEv2-Base-w16-s8 --max-train-scenes 2000 --seed 0 --out results/m2sub_s8_head_s0
@@ -35,9 +35,9 @@ python -m baseline evaluate --root datasets/m2 --run results/m2sub_s8_head_s0   
 python -m baseline.aggregate --out results/m2sub_s8_summary.md "independent=results/m2sub_s8_head_s?" "pairwise=results/m2sub_s8_pairwise_s?"
 ```
 
-Run this on the restored full `datasets/m2` (not the subset root). Push the text results. This replaces the Kaggle `job8.py`.
+Run this on the restored full `datasets/m2` (not the subset root). Push the text results. This replaced the Kaggle `job8.py` (now in `kaggle/archive/`).
 
-## A3. Real and AI-generated video
+## A3. Real and AI-generated video — DONE
 
 - Real: WISA-80K. Keep rigid body, collision and elastic motion with a static camera; spot-check that clips are real camera
   footage; cut to about 2.7 s. In the first video zip 138 of 636 videos were in those categories, 114 with no camera motion,
@@ -47,7 +47,7 @@ Run this on the restored full `datasets/m2` (not the subset root). Push the text
 - Split the real clips into a training part and a held-out test part **before** anything trains on them. Write down which
   clips are used and excluded.
 
-## A4. "Before" figures (no changes to the models)
+## A4. "Before" figures (no changes to the models) — DONE except Maidul's 4-block seed 0 (waiting for his `best.pt`)
 
 ```bash
 python -m baseline score --run results/m2_s8_head_s0 --videos <real test folder> --out results/score_real_head_s0 --all-clean
@@ -58,14 +58,14 @@ Do it for the frozen heads (3 seeds) and the LoRA run (`results/kaggle_job7_lora
 `m2_extras.pack`), plus Maidul's 4-block seed 0. Record these before changing anything about training: without them no
 improvement can be shown.
 
-## A5. Augmentation (needs new code)
+## A5. Augmentation (needs new code) — DONE; still to do: commit the script that produced `results/m2_aug_probes.csv`, and confirm the `--aug-strength` used for A6
 
 Colour, blur, noise and compression augmentation in `baseline/finetune.py`, behind an option, **identical for the violating
 clip and its compliant partner** and never creating or hiding a violation. Check that the encoding shared between the two
 clips before the onset still holds. Add a test, run the shortcut probes, add `kaggle/job9*.py` files for seeds 0 and 1
 (copy `job7_lora4_s1.py` and `job7.py`), push, and tell Gourob and Maidul the file names.
 
-## A6. Augmented LoRA run, seed 2 (locally)
+## A6. Augmented LoRA run, seed 2 (locally) — DONE
 
 ```bash
 python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lora 8 --lora-blocks 4 --epochs 6 --max-train-scenes 2000 --seed 2 <augmentation option>
@@ -73,6 +73,12 @@ python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lo
 
 Stop and resume with `--max-minutes 80` (exit code 3 means paused: run the same line again). Peak GPU memory of LoRA on a T4
 was 1.7 GB; speed on the 5060 is unmeasured.
+
+## A6b. Score the augmented runs on real and AI video (after job 9 seeds 0-1)
+
+Same commands as A4 with `--run results/m2_lora_aug_s2`, `results/kaggle_job9_lora8_last4_aug_s0/m2_lora8_last4_aug_s0` and the
+seed 1 folder, then rerun `tools/a4_summary.py` with their tags. This is the "after" figure for augmentation: compare with the
+unaugmented LoRA seeds (score `results/kaggle_job7_lora8_last4_s{1,2}` too, so both sides have 3 seeds).
 
 ## A7. Adjudicate the test-set labels
 

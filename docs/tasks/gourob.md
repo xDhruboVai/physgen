@@ -3,7 +3,10 @@
 Read [../HANDOFF.md](../HANDOFF.md) first (sections 4 to 6). Kaggle account used so far: `gourobg`. Token folder in the
 commands: `~/.kaggle-gourob`.
 
-## G1, G2. LoRA rank 8 on the last 4 blocks, seeds 1 and 2
+## G1, G2. LoRA rank 8 on the last 4 blocks, seeds 1 and 2 — DONE
+
+Both finished on Kaggle; Dhrubo fetched the outputs on 14 December (`results/kaggle_job7_lora8_last4_s{1,2}/`, test_id AUROC
+0.779 / 0.781). Their weights (`best.pt`) are on Dhrubo's computer, not in git. Nothing left to do here. The commands below are kept for reference.
 
 About 4-5 GPU-hours each (seed 0 took 3.75 h of training on a T4, plus scoring).
 
@@ -16,7 +19,10 @@ python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-j
 For seed 2 replace `s1` with `s2` in the slug, job file and folder. Before pushing, check that nobody already started these
 (`status` on the slug, and look in `results/`).
 
-## G3. The fine-tuning comparison table (after G1, G2, Maidul's M0-M2 and Aman's A2)
+## G3. The fine-tuning comparison table — DONE (by Dhrubo, 14 December)
+
+Table: `results/m2_sub_comparison.md`; reading: end of `docs/job7_m2_finetune.md`. Please check the numbers against the
+`metrics.json` files when you write the chapter.
 
 ```bash
 python -m baseline.aggregate --out results/m2_sub_comparison.md "frozen=results/m2sub_s8_head_s?" "LoRA last 4=results/kaggle_job7_lora8_last4_s?/m2_lora8_last4_s?" "4-block=results/kaggle_job7_unfreeze4_s?/m2_unfreeze4_s?"
@@ -31,9 +37,18 @@ Follow `docs/real_test_protocol.md`, section 1: 2-6 s clips, rigid objects only,
 violation, all three classes. Between you aim for 50-100 clips (a proposal). Record model, version, prompt and date for AI
 clips. Do not use sources that Aman uses for training. Keep the videos out of git.
 
-## G5. Augmented LoRA run, seed 0 (after Aman's A5 is pushed)
+## G5. Augmented LoRA run, seed 0 (job 9) — do this now
 
-Aman will give the job file name. Same commands as G1.
+Same setup as G1 with `--augment` (colour, blur, noise, JPEG; `baseline/augment.py`). About 4-5 GPU-hours.
+
+```bash
+git pull
+python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-job9-lora4-aug-s0 push --job job9_lora4_aug_s0.py --dataset xdhrubo/purple-yak-teapot-x7q2 --timeout 43200
+python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-job9-lora4-aug-s0 status
+python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-job9-lora4-aug-s0 output --out results/kaggle_job9_lora8_last4_aug_s0
+```
+
+The run folder inside is `m2_lora8_last4_aug_s0/`; its `run.json` must show `"augment": true`. Commit the text results only.
 
 ## G6. Annotate the test videos as annotator 1
 

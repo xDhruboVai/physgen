@@ -1,4 +1,4 @@
-# Handoff: start here (13 December 2026)
+# Handoff: start here (updated 14 December 2026)
 
 For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -23,7 +23,7 @@ with a small temporal head (`baseline/`). The goal is that it also works on real
 
 ## 2. What is done
 
-Checked against the files on 13 December, not copied from older notes.
+Checked against the files on 14 December (after merging PR #1 and fetching Gourob's LoRA seeds 1-2), not copied from older notes.
 
 | Item | State | Evidence |
 |---|---|---|
@@ -31,27 +31,28 @@ Checked against the files on 13 December, not copied from older notes.
 | M2 dataset: 29,476 clips, 20,581 pairs, 8 splits | done | restored from backup and revalidated: 0 errors, 0 warnings |
 | M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
 | M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
-| LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
-| Last 4 blocks fine-tuned, 2,000 scenes, seeds 0-2 | done | `results/kaggle_job7_unfreeze4_s{0,1,2}/`; test_id AUROC 0.805 / 0.802 / 0.806 (mean 0.804 ± 0.002) |
+| LoRA rank 8 on the last 4 blocks, 2,000 scenes, seeds 0-2 (G1, G2) | done | `results/kaggle_job7_lora8_last4_s{0,1,2}/`; test_id AUROC 0.779 ± 0.002 |
+| 4-block fine-tuning (last 4 encoder blocks unfrozen), 2,000 scenes, seeds 0-2 (M0-M2) | done | `results/kaggle_job7_unfreeze4_s{0,1,2}/`; test_id AUROC 0.804 ± 0.002 |
 | Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
+| Fine-tuning comparison (G3): frozen vs LoRA vs 4-block, 3 seeds, same 2,000 scenes | done | `results/m2_sub_comparison.md`, reading in `docs/job7_m2_finetune.md` (end): 4-block > LoRA > frozen on every split except unseen subtypes (LoRA = 4-block) |
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done (augmented runs pending) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
-| Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783 (unaugmented seed 0: 0.776); ood_subtype 0.694, renderer 0.761; 214 min on RTX 5060, peak GPU 70 C |
+| Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783, renderer 0.761, ood_subtype 0.694 (same seed without augmentation: 0.781, 0.741, 0.688; one seed, not yet evidence); 214 min on RTX 5060, peak GPU 70 C |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done except Maidul's 4-block seed 0 | real clean-clip false alarms 0.27-0.39; AI AUROC 0.56-0.58 (frozen heads 0.565 +- 0.012, LoRA 0.570); frames.json not in git |
-| Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
+| Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
 ## 3. What is left
 
-| Item | Who |
-|---|---|
-| Fine-tuning comparison: LoRA seeds 1-2, frozen head on the same 2,000 scenes | Gourob, Aman |
-| Real video preparation (WISA-80K), AI-generated video (Physion-Eval) | Aman |
-| "Before" figures: score real and AI video with the current models | Aman |
-| Augmentation (code not written), then augmented runs | Aman writes, all three run |
-| Mixing real clips into training (code not written; needs a supervisor answer) | Aman |
-| Our own real / AI test set: collect, annotate (two annotators + one adjudicator) | all three |
-| Final evaluation, thesis writing | all three |
+| Item | Who | Blocked by |
+|---|---|---|
+| Augmented LoRA runs, seeds 0 and 1 (job 9) | Gourob (G5, seed 0), Maidul (M4, seed 1) | nothing: job files are on `main` |
+| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | Maidul sends `best.pt` + `run.json` of seed 0 |
+| Commit the script that made `results/m2_aug_probes.csv` (probes with augmentation are not reproducible from the repo yet) | Aman | nothing |
+| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | job 9 seeds 0-1 |
+| Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
+| Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
+| Final evaluation (A9), thesis writing | all three | the rows above |
 
 ## 4. Where everything is
 
@@ -111,6 +112,11 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 
 - `tests/test_pipeline.py`: 5 pass, 3 could not run on the machine used (no `pybullet` for Python 3.13 on Windows). The other
   test files pass. Only data generation needs `pybullet`; training and evaluation do not.
-- Nothing has been run on an RTX 5060.
+- RTX 5060 (Aman): A2 and A6 ran there (A6: 214 min, peak GPU 70 C); A3/A4 tools ran there too.
+- `results/m2_lora_aug_s2/run.json` predates the fix that records `augment` / `aug_strength` in `run.json`; PR #1 says it used
+  `--augment`; the strength (default 1.0) is not recorded, Aman to confirm. Runs from 14 December on record both.
+- The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
+  the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
+- `results/m2_aug_probes.csv` (probes with augmentation) has no script in the repo yet.
 
 Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).

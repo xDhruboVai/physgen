@@ -1,10 +1,12 @@
 # Who does what, and in which order
 
+Status on 14 December 2026: stage 1 is done, stage 2 is done except collecting test videos, stage 3 is running.
+
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|
-| 1. Now | A1 setup and data, A2 frozen heads on 2,000 scenes, A3 real and AI video | G1 LoRA seed 1, G2 LoRA seed 2 | M0 check 4-block seed 0, M1 seed 1, M2 seed 2 | nothing |
-| 2 | A4 "before" figures, A5 augmentation code | G3 comparison table, G4 collect test videos | M3 collect test videos | A3; all job 7 runs for G3 |
-| 3 | A6 augmented run seed 2 | G5 augmented run seed 0 | M4 augmented run seed 1 | A5 merged and pushed |
+| 1. Done | ~~A1 setup and data~~, ~~A2 frozen heads on 2,000 scenes~~, ~~A3 real and AI video~~ | ~~G1 LoRA seed 1~~, ~~G2 LoRA seed 2~~ | ~~M0 4-block seed 0~~, ~~M1 seed 1~~, ~~M2 seed 2~~ | |
+| 2 | ~~A4 "before" figures~~ (missing: Maidul's 4-block seed 0), ~~A5 augmentation code~~ (missing: probe script) | ~~G3 comparison table~~ (done by Dhrubo), G4 collect test videos | M3 collect test videos; send 4-block seed 0 `best.pt` + `run.json` to Aman | |
+| 3. Now | ~~A6 augmented run seed 2~~; score augmented runs on real/AI video | G5 augmented run seed 0 | M4 augmented run seed 1 | job 9 files are on `main` |
 | 4 | A7 adjudicate labels, A8 real mixing, A9 final evaluation | G6 annotate (annotator 1) | M5 annotate (annotator 2) | videos collected; supervisor answers |
 | 5 | writing | writing | writing | results |
 

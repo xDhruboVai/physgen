@@ -3,7 +3,10 @@
 Read [../HANDOFF.md](../HANDOFF.md) first (sections 4 to 6). Kaggle account used so far: `maidul619`. Token folder in the
 commands: `~/.kaggle-maidul`.
 
-## M0. Check the 4-block run for seed 0 (do this first, it may already be finished)
+## M0. Check the 4-block run for seed 0 — DONE (14 December)
+
+Still open from M0: send Aman `best.pt` and `run.json` of seed 0 (`results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`), the last
+missing row of his "before" figures (A4).
 
 It was pushed on 7 December. Nobody has checked it since.
 
@@ -14,7 +17,7 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 
 If it failed or does not exist, push it again with `push --job job7_u4_s0.py --dataset xdhrubo/purple-yak-teapot-x7q2 --timeout 43200`.
 
-## M1, M2. 4-block fine-tuning, seeds 1 and 2
+## M1, M2. 4-block fine-tuning, seeds 1 and 2 — DONE (test_id AUROC 0.804 ± 0.002 over seeds 0-2)
 
 About 4-5 GPU-hours each (estimate).
 
@@ -30,9 +33,16 @@ Send Aman the `best.pt` and `run.json` of seed 0 (needed for A4).
 
 See G4 in [gourob.md](gourob.md): agree who collects which violation classes, and do not use sources used for training.
 
-## M4. Augmented LoRA run, seed 1 (after Aman's A5 is pushed)
+## M4. Augmented LoRA run, seed 1 (job 9) — do this now
 
-Aman will give the job file name. Same commands as M1.
+```bash
+git pull
+python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job9-lora4-aug-s1 push --job job9_lora4_aug_s1.py --dataset xdhrubo/purple-yak-teapot-x7q2 --timeout 43200
+python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job9-lora4-aug-s1 status
+python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job9-lora4-aug-s1 output --out results/kaggle_job9_lora8_last4_aug_s1
+```
+
+The run folder inside is `m2_lora8_last4_aug_s1/`; its `run.json` must show `"augment": true`. Commit the text results only.
 
 ## M5. Annotate the test videos as annotator 2
 

@@ -397,7 +397,7 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
                pairwise=pairwise, unfreeze=0 if lora > 0 else unfreeze, lora=lora,
                lora_blocks=n_blocks if lora > 0 else 0, lr_lora=lr_lora if lora > 0 else None, window=window, stride=stride, epochs=epochs,
                lr_head=lr_head, lr_backbone=lr_backbone, scenes_per_step=scenes_per_step, accum=accum, seed=seed,
-               amp=amp, amp_dtype=str(enc.dtype), best_epoch=state["best_epoch"], train_minutes=state["seconds"] / 60, thr_clip=thr_clip,
+               augment=augment, aug_strength=aug_strength, amp=amp, amp_dtype=str(enc.dtype), best_epoch=state["best_epoch"], train_minutes=state["seconds"] / 60, thr_clip=thr_clip,
                thr_frame=thr_frame, history=state["history"], trainable_params=int(sum(p.numel() for p in enc.trainable())))
     with open(os.path.join(out, "run.json"), "w") as f:
         json.dump(run, f, indent=1)

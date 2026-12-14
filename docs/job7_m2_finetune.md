@@ -1,6 +1,7 @@
-# Job 7: fine-tuning on M2 (plan step 1) — in progress
+# Job 7: fine-tuning on M2 (plan step 1) — done (14 December 2026)
 
-Remaining runs and who does them: `docs/tasks/`.
+All runs are in. The 3-seed comparison and its reading are at the end of this file
+([Final comparison](#final-comparison-3-seeds-2000-train-scenes-14-december-2026)); the full table is `results/m2_sub_comparison.md`.
 
 Why: `docs/execution_plan.md` says job 2 must be repeated on M2, otherwise later gains could come only from having more data.
 Compare on a subset: 2,000 train scenes (6,674 clips) instead of all 6,500, plus every val/test split.
@@ -61,4 +62,60 @@ predictions are not committed). Comparison with the frozen independent head (all
 
 Caveats: one seed against a 3-seed mean (frozen seed spread is about 0.003-0.02 AUROC, so the gap of 0.02-0.03 is larger than that
 but a single LoRA seed is not conclusive); segment F1@0.5 is about equal; the gain is smallest on unseen subtypes (0.678 vs 0.672),
-so fine-tuning does not fix that case. The frozen head on the same 2,000 scenes is still missing for a like-for-like comparison.
+so fine-tuning does not fix that case. The frozen head on the same 2,000 scenes is still missing for a like-for-like comparison. *(Superseded: see the final comparison below.)*
+
+## Final comparison (3 seeds, 2,000 train scenes, 14 December 2026)
+
+Every model saw the same 2,000 train scenes (`--max-train-scenes 2000`, the first 2,000 scene seeds) and was scored on all of
+M2's val and test splits. Mean ± std over seeds 0-2. Full table with all metrics: `results/m2_sub_comparison.md`
+(`python -m baseline.aggregate`, command at the end of this section).
+
+| Run | Where | Folders |
+|---|---|---|
+| frozen heads, independent and pairwise (A2) | Aman, RTX 5060 | `results/m2sub_s8_{head,pairwise}_s{0,1,2}/` |
+| LoRA rank 8, last 4 blocks | Kaggle T4, `gourobg` | `results/kaggle_job7_lora8_last4_s{0,1,2}/` |
+| 4-block fine-tuning | Kaggle T4, `maidul619` | `results/kaggle_job7_unfreeze4_s{0,1,2}/` |
+| LoRA last 4 + appearance augmentation, seed 2 only (A6) | Aman, RTX 5060 | `results/m2_lora_aug_s2/` |
+
+AUROC (violation detection):
+
+| split | frozen indep. | frozen pairwise | LoRA last 4 | 4-block | LoRA + aug (s2) | frozen, all 6,500 scenes |
+|---|---|---|---|---|---|---|
+| val | 0.683 ± 0.004 | 0.694 ± 0.006 | 0.769 ± 0.003 | **0.783 ± 0.002** | 0.776 | 0.739 ± 0.005 |
+| test_id | 0.683 ± 0.002 | 0.702 ± 0.007 | 0.779 ± 0.002 | **0.804 ± 0.002** | 0.783 | 0.744 ± 0.003 |
+| test_ood_objects | 0.710 ± 0.005 | 0.724 ± 0.005 | 0.794 ± 0.002 | **0.801 ± 0.008** | 0.798 | |
+| test_ood_env | 0.677 ± 0.009 | 0.695 ± 0.003 | 0.786 ± 0.008 | **0.803 ± 0.005** | 0.797 | |
+| test_ood_scenario | 0.677 ± 0.003 | 0.668 ± 0.016 | 0.760 ± 0.007 | **0.786 ± 0.006** | 0.752 | |
+| test_ood_subtype | 0.632 ± 0.007 | 0.646 ± 0.005 | 0.681 ± 0.005 | 0.683 ± 0.010 | **0.694** | |
+| test_renderer | 0.677 ± 0.005 | 0.675 ± 0.007 | 0.741 ± 0.000 | 0.754 ± 0.011 | **0.761** | |
+
+4-class F1 on test_id: frozen 0.484 ± 0.016, LoRA 0.608 ± 0.009, 4-block 0.635 ± 0.008. Segment F1@0.5 on test_id: 0.299,
+0.424, 0.464.
+
+Cost on a Kaggle T4 (6 epochs): LoRA 219-254 min of training, 4-block 235-244 min; trainable parameters 0.44 M vs 28.3 M; peak GPU
+memory 1.7 GB vs 2.0 GB (smoke run). LoRA is not faster here, only smaller.
+
+### Reading
+
+1. **Fine-tuning is worth it, and it is not just more data.** On the same 2,000 scenes, fine-tuning raises test_id AUROC from 0.683
+   (frozen) to 0.779 (LoRA) and 0.804 (4-block). Both fine-tuned models trained on 2,000 scenes also beat the frozen head trained on
+   all 6,500 scenes (0.744). The gap to the frozen head is more than ten times the seed spread on every split.
+2. **4-block fine-tuning beats LoRA, by a small margin.** 0.025 AUROC on test_id and val, 0.026 on unseen scenarios, 0.007-0.017 on
+   unseen objects, environments and the Blender renderer. Both cost about the same training time; LoRA's advantage is a 64x smaller
+   set of trained weights.
+3. **Unseen subtypes are not helped by the choice of fine-tuning.** LoRA and 4-block are equal there (0.681 vs 0.683), only about 0.05
+   above the frozen head, and it stays the weakest split by far. The model learns the trained violation types, not a general notion
+   of "physically wrong". This is a limitation to state in the thesis, and the case augmentation is least likely to fix.
+4. **The renderer gap remains.** 4-block loses 0.050 AUROC from test_id (raster) to test_renderer (Blender), LoRA 0.038.
+5. **Augmentation, one seed only.** Against LoRA seed 2 without augmentation (same seed, same scenes), the augmented run is equal on
+   the synthetic raster splits (test_id 0.783 vs 0.781) and better on the Blender renderer (0.761 vs 0.741) and unseen subtypes
+   (0.694 vs 0.688). The renderer gain fits what appearance augmentation should do, but one seed is not evidence: wait for job 9
+   seeds 0 and 1 before claiming it.
+6. **Pairwise loss:** for frozen heads it raises ranking accuracy (0.795 vs 0.699 on test_id) and AUROC slightly, and lowers temporal
+   localisation (segment F1 0.226 vs 0.299), as on the pilot.
+
+Reproduce the table:
+
+```bash
+python -m baseline.aggregate --out results/m2_sub_comparison.md "frozen independent=results/m2sub_s8_head_s?" "frozen pairwise=results/m2sub_s8_pairwise_s?" "LoRA last 4=results/kaggle_job7_lora8_last4_s?/m2_lora8_last4_s?" "4-block=results/kaggle_job7_unfreeze4_s?/m2_unfreeze4_s?" "LoRA last 4 + augmentation=results/m2_lora_aug_s?"
+```
