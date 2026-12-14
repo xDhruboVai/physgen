@@ -32,6 +32,7 @@ Checked against the files on 13 December, not copied from older notes.
 | M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
 | M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
 | LoRA rank 8, last 4 blocks, 2,000 scenes, seed 0 | done | `results/kaggle_job7_lora8_last4_s0/`; test_id AUROC 0.776 |
+| LoRA rank 8, last 4 blocks, 2,000 scenes, seeds 1 and 2 (G1, G2) | done 14 December | `results/kaggle_job7_lora8_last4_s1/`, `_s2/` (Kaggle `gourobg`, private dataset `gourobg/physgen-m2-subset`, same pack as seed 0); test_id AUROC 0.779 / 0.781, 3-seed mean 0.779 ± 0.002 (`baseline.aggregate`) |
 | Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -39,7 +40,7 @@ Checked against the files on 13 December, not copied from older notes.
 
 | Item | Who |
 |---|---|
-| Fine-tuning comparison: LoRA seeds 1-2, 4-block seeds 0-2, frozen head on the same 2,000 scenes | Gourob, Maidul, Aman |
+| Fine-tuning comparison: 4-block seeds 0-2, frozen head on the same 2,000 scenes, then the table (G3) | Maidul, Aman, then Gourob |
 | Real video preparation (WISA-80K), AI-generated video (Physion-Eval) | Aman |
 | "Before" figures: score real and AI video with the current models | Aman |
 | Augmentation (code not written), then augmented runs | Aman writes, all three run |
@@ -90,6 +91,11 @@ python kaggle/push.py --account ~/.kaggle-me --user <kaggle name> --slug <slug> 
 ```
 
 A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it again.
+
+Observed on 13-14 December (account `gourobg`): with the public dataset (about 14 GB) attached, the LoRA seed 1 and 2 notebooks
+stayed `QUEUED` for over 3 hours; pushed again with the private 3.5 GB subset dataset (same `m2_subset.pack`), seed 1 started at
+once. The cause is not confirmed. Queued notebooks count toward Kaggle's limit of 2 batch GPU sessions, so stop a queued one on
+the website before pushing a replacement.
 
 ## 6. Rules
 
