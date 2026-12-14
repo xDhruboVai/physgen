@@ -91,6 +91,11 @@ class labels (teach that appearance changes do not change the answer). If used a
 clips (reversed or frozen motion). Always probe whether real and synthetic can be told apart from the features.
 Details: `docs/supervisor/10_domain_generalisation_plan.md`, section 4.
 
+Before training on real clips, check the real train and test parts for near-duplicates. The WISA split is by file-name
+hash, and the A3 spot-check found two near-identical clips (`docs/a3/README.md`), so the same video may sit on both sides.
+Compare the features (e.g. cosine similarity of the clip features between every train and test clip), look at the closest
+pairs, and move or drop duplicates before any real clip is used in training. Otherwise the real test result is inflated.
+
 ## A9. Final evaluation
 
 Every model on every synthetic split, the held-out real clips, Physion-Eval and our own test set, three seeds, one table.

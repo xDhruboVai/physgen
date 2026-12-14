@@ -6,7 +6,7 @@ commands: `~/.kaggle-gourob`.
 ## G1, G2. LoRA rank 8 on the last 4 blocks, seeds 1 and 2 — DONE
 
 Both finished on Kaggle; Dhrubo fetched the outputs on 14 December (`results/kaggle_job7_lora8_last4_s{1,2}/`, test_id AUROC
-0.779 / 0.781). Their weights (`best.pt`) are on Dhrubo's computer, not in git. Nothing left to do here. The commands below are kept for reference.
+0.779 / 0.781). Their weights (`best.pt` + `run.json`) are in the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2). Nothing left to do here. The commands below are kept for reference.
 
 About 4-5 GPU-hours each (seed 0 took 3.75 h of training on a T4, plus scoring).
 

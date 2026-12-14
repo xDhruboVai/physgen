@@ -68,6 +68,10 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 | `m2_extras.pack` | VideoMAE V2 features (stride 8) for all of M2, stats, dataset card, model weights (frozen heads, LoRA seed 0) | 3.2 GB |
 | `SHA256SUMS` | checksums | |
 
+LoRA seeds 1 and 2 (`best.pt` + `run.json`, 9 MB each) are not in the Kaggle dataset: they are in the GitHub release
+[weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2). Put each
+`best.pt` back next to its `run.json` in `results/kaggle_job7_lora8_last4_s{1,2}/m2_lora8_last4_s{1,2}/`.
+
 The `.pack` files are zip archives; inside the two data packs every shard is xz-compressed, so unpack with the script below.
 
 ```bash
@@ -101,7 +105,8 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 ## 6. Rules
 
 - Commit only text results (`metrics.*`, `run.json`, `*.md`, logs). Weights and predictions are git-ignored; share weights
-  through your own private Kaggle dataset or a drive.
+  through your own private Kaggle dataset or a drive, or as a GitHub release asset (LoRA seeds 1 and 2:
+  [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)).
 - Commit with your own git identity, no "Co-Authored-By" lines.
 - Choose model settings on synthetic validation data only, never on the real or AI test sets.
 - Physion-Eval is test only, and the source videos it was generated from must not be used in training.
