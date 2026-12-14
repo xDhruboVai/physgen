@@ -1,0 +1,21 @@
+{
+ "run": "results\\m2_s8_head_s1",
+ "model": "OpenGVLab/VideoMAEv2-Base",
+ "window": 16,
+ "stride": 8,
+ "tubelet": 2,
+ "thr_clip": 3.0086971664428717,
+ "thr_frame": 0.2,
+ "videos": 295,
+ "failed": [],
+ "flagged": 0.38305084745762713,
+ "padded": 0,
+ "metrics": {
+  "all": {
+   "videos": 295,
+   "clean": 295,
+   "violating": 0,
+   "false_alarm_rate": 0.38305084745762713
+  }
+ }
+}

@@ -52,8 +52,10 @@ if mode == "smoke":
         sh(f"cat /kaggle/working/smoke_{name}/run.json")
 else:  # one setup and seed per kernel run: three setups in one run would pass Kaggle's 12 h session limit
     name = cfg[1]
-    rc = sh(f"python -u -m baseline finetune --root {ROOT} --out /kaggle/working/m2_{name}_s{SEED} {SETUPS[name]} "
-            f"--epochs 6 --max-train-scenes 2000 --seed {SEED} --max-minutes 540", ok=(0, 3))
+    aug = os.environ.get("JOB7_AUG") == "1"  # job 9: colour/blur/noise/JPEG augmentation (baseline/augment.py)
+    tag = "_aug" if aug else ""
+    rc = sh(f"python -u -m baseline finetune --root {ROOT} --out /kaggle/working/m2_{name}{tag}_s{SEED} {SETUPS[name]} "
+            f"--epochs 6 --max-train-scenes 2000 --seed {SEED} --max-minutes 540{' --augment' if aug else ''}", ok=(0, 3))
     print("JOB7 PAUSED, rerun to resume" if rc == 3 else f"JOB7 {name} s{SEED} TRAINING AND SCORING COMPLETE")
 sh("nvidia-smi --query-gpu=memory.used --format=csv,noheader")
 os.chdir("/kaggle/working")

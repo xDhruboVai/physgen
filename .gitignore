@@ -18,6 +18,8 @@ dataset_root/
 *.npy
 *.mp4
 datasets/
+downloads/
+results/_smoke*/
 *.pt
 results/*/predictions-*.parquet
 deliverables/

@@ -1,4 +1,5 @@
 import argparse
+import os
 
 from .train import FEATURES, evaluate, train
 
@@ -36,6 +37,8 @@ f.add_argument("--max-minutes", type=float, default=None, help="pause (exit code
 f.add_argument("--stop-file", default=None, help="pause (exit code 3) when this file exists")
 f.add_argument("--max-train-scenes", type=int, default=None)
 f.add_argument("--eval-only", action="store_true")
+f.add_argument("--augment", action="store_true", help="colour/blur/noise/JPEG augmentation, identical for both clips of a scene")
+f.add_argument("--aug-strength", type=float, default=1.0, help="scales every augmentation deviation (0 = none)")
 s = sub.add_parser("score", help="score real or AI-generated video files with a trained run")
 s.add_argument("--run", required=True)
 s.add_argument("--videos", required=True, help="folder of video files, searched recursively")
@@ -44,6 +47,12 @@ s.add_argument("--labels", default=None, help="CSV with clip_file and class (doc
 s.add_argument("--all-clean", action="store_true", help="treat every video as violation-free (false alarms)")
 s.add_argument("--no-amp", action="store_true", help="full precision, if a GPU returns NaN")
 a = p.parse_args()
+_cap = os.environ.get("PHYSGEN_VRAM_GB")  # optional hard cap on this process's PyTorch GPU memory (allocation fails instead)
+if _cap:
+    import torch
+    if torch.cuda.is_available():
+        _total = torch.cuda.get_device_properties(0).total_memory / 2**30
+        torch.cuda.set_per_process_memory_fraction(min(1.0, float(_cap) / _total))
 if a.cmd == "score":
     from .score import main
     main(a)

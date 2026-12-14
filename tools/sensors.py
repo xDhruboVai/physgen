@@ -81,4 +81,5 @@ class Sensors:
                 ac=None if b is None else bool(b.power_plugged),
                 battery=None if b is None else b.percent,
                 fresh=(now - self.t_cpu < 10) and (now - self.t_gpu < 10),
+                gpu_fresh=now - self.t_gpu < 10,
             )
