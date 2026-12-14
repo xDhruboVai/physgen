@@ -48,7 +48,8 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 |---|---|---|
 | Augmented LoRA runs, seeds 0 and 1 (job 9) | Gourob (G5, seed 0), Maidul (M4, seed 1) | nothing: job files are on `main` |
 | Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | Maidul sends `best.pt` + `run.json` of seed 0 |
-| Commit the script that made `results/m2_aug_probes.csv` (probes with augmentation are not reproducible from the repo yet) | Aman | nothing |
+| Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
+| Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
 | Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | job 9 seeds 0-1 |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
@@ -122,6 +123,8 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
   `--augment`; the strength (default 1.0) is not recorded, Aman to confirm. Runs from 14 December on record both.
 - The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
   the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
-- `results/m2_aug_probes.csv` (probes with augmentation) has no script in the repo yet.
+- `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
+  (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`, tested on a tiny generated dataset only. Its
+  defaults (all clips, 4,000 clips, seed 0, strength 1.0) are guesses; it has not yet reproduced the committed numbers.
 
 Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).

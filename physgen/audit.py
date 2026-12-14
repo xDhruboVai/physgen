@@ -121,8 +121,9 @@ def balance(root, clips):
     print(f"balance tables -> {out}")
 
 
-def _features(root, clips, max_clips, rng):
-    """Per-clip probe inputs, computed from the stored frames (what a model would see)."""
+def _features(root, clips, max_clips, rng, transform=None):
+    """Per-clip probe inputs, computed from the stored frames (what a model would see).
+    transform(frames_uint8, row) -> (frames_uint8, jpeg byte sizes or None) can alter the frames first (A5)."""
     import cv2
     keep = clips
     if len(clips) > max_clips:
@@ -131,7 +132,10 @@ def _features(root, clips, max_clips, rng):
         keep = clips[clips["scene_seed"].isin(seeds)]
     F = {}
     for row, sample in iter_clips(root, keep):
-        x = writer.decode(sample).astype(np.float32) / 255.0
+        frames, sizes = writer.decode(sample), None
+        if transform is not None:
+            frames, sizes = transform(frames, row)
+        x = frames.astype(np.float32) / 255.0
         T = len(x)
         small = np.stack([cv2.resize(f, (16, 16), interpolation=cv2.INTER_AREA) for f in x])
         gray = np.stack([cv2.resize(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY), (64, 64), interpolation=cv2.INTER_AREA) for f in x])
@@ -143,7 +147,8 @@ def _features(root, clips, max_clips, rng):
             mag = np.linalg.norm(fl, axis=-1)
             flow += [mag.mean(), mag.std(), np.percentile(mag, 95)]
         lap = [cv2.Laplacian(g, cv2.CV_32F).var() for g in gray]
-        sizes = [len(v) for k, v in sorted(sample.items()) if k.endswith((".jpg", ".png"))] or [0] * T
+        if sizes is None:
+            sizes = [len(v) for k, v in sorted(sample.items()) if k.endswith((".jpg", ".png"))] or [0] * T
         F[row.name] = dict(single=small[T // 2].ravel(), early=small[:8].mean(0).ravel(),
                            motion=np.r_[diff, flow], hf=np.r_[lap, np.asarray(sizes, float) / 1e4])
     return keep[keep["clip_id"].isin(F)], F

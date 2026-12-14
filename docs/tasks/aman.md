@@ -58,7 +58,17 @@ Do it for the frozen heads (3 seeds) and the LoRA run (`results/kaggle_job7_lora
 `m2_extras.pack`), plus Maidul's 4-block seed 0. Record these before changing anything about training: without them no
 improvement can be shown.
 
-## A5. Augmentation (needs new code) — DONE; still to do: commit the script that produced `results/m2_aug_probes.csv`, and confirm the `--aug-strength` used for A6
+## A5. Augmentation (needs new code) — DONE; two things only you can answer
+
+1. Your probe script was never committed. Dhrubo rebuilt it as `tools/a5_aug_probes.py` (same probes as `physgen audit`, run on
+   original and on augmented frames of the same clips). Tell us the settings you used (split, number of clips, seed,
+   strength), run it with them and check it gives the numbers in `results/m2_aug_probes.csv`. If it does not, commit your
+   original script instead.
+2. Write down the `--aug-strength` used for A6 (`results/m2_lora_aug_s2`): its `run.json` predates the field.
+
+```bash
+python tools/a5_aug_probes.py --root datasets/m2 --split train --max-clips 4000 --seed 0 --strength 1.0 --out results/m2_aug_probes_check.csv
+```
 
 Colour, blur, noise and compression augmentation in `baseline/finetune.py`, behind an option, **identical for the violating
 clip and its compliant partner** and never creating or hiding a violation. Check that the encoding shared between the two
