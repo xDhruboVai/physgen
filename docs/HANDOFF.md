@@ -35,6 +35,7 @@ Checked against the files on 13 December, not copied from older notes.
 | Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done (augmented runs pending) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
 | Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783 (unaugmented seed 0: 0.776); ood_subtype 0.694, renderer 0.761; 214 min on RTX 5060, peak GPU 70 C |
+| Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | Scoring ordinary video files | code and tests done, never run on real or AI video | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
