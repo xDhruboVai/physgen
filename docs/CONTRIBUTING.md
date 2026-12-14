@@ -16,7 +16,8 @@ gh pr create --fill                                     # then fill in the templ
 ```
 
 - **One task per PR** (G5, A6b, ...). Two tasks means two branches, unless one cannot be checked without the other.
-- **Never push to `main`.** Never force-push a branch after someone has started reviewing it; add commits instead.
+- **`main` is protected:** pushes to it are refused; a PR merges only after Dhrubo approves it, the `check` job is green
+  and the branch is up to date with `main`.  Never force-push a branch after someone has started reviewing it; add commits instead.
 - If `main` moves while your PR is open and GitHub reports a conflict, rebase again and push with
   `git push --force-with-lease` (only before review has started) or merge `origin/main` into your branch.
 - GitHub runs the same check (`.github/workflows/pr-check.yml`) on every PR. A red check is not merged.

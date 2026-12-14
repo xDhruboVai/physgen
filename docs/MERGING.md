@@ -49,7 +49,12 @@ Send it back (comment with `gh pr comment <n> --body "..."`, then wait) if any o
 
 ## 3. Merging
 
+`main` is protected (since 15 December): no direct pushes, no force pushes, and a PR merges only with one approval, a green
+`check` job, the branch up to date with `main`, and every review conversation resolved. Authors cannot approve their own
+PR. Dhrubo (admin) can still push to `main` in an emergency; keep that for fixes to the process itself.
+
 ```bash
+gh pr review <n> --approve                   # main is protected: one approval + green "check" + up to date with main
 gh pr merge <n> --merge --delete-branch      # a merge commit keeps each author's own commits and identity
 git checkout main && git pull
 ```
