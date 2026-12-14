@@ -2,6 +2,8 @@
 
 Read [../HANDOFF.md](../HANDOFF.md) first. Run things on the 5060; use Kaggle only if the machine is busy or too slow.
 
+Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
+
 ## A1. Set up and get the data — DONE
 
 Python 3.11 or 3.12. RTX 50 cards need a CUDA 12.8 build of torch.
@@ -89,7 +91,8 @@ was 1.7 GB; speed on the 5060 is unmeasured.
 Same commands as A4 with `--run results/m2_lora_aug_s2`, `results/kaggle_job9_lora8_last4_aug_s0/m2_lora8_last4_aug_s0` and the
 seed 1 folder, then rerun `tools/a4_summary.py` with their tags. This is the "after" figure for augmentation: compare with the
 unaugmented LoRA seeds (score `results/kaggle_job7_lora8_last4_s{1,2}` too, so both sides have 3 seeds; their weights are in
-the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)). Gourob and Maidul send you the job 9 `best.pt` files.
+the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)). Gourob and Maidul publish the job 9 weights as releases `weights-m2_lora8_last4_aug_s0` and `_s1`
+(`gh release download <name> -D <run folder>`); Maidul's 4-block seed 0 for A4 comes as `weights-m2_unfreeze4_s0`.
 
 ## A7. Adjudicate the test-set labels
 

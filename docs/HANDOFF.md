@@ -1,4 +1,4 @@
-# Handoff: start here (updated 14 December 2026)
+# Handoff: start here (updated 15 December 2026)
 
 For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -12,7 +12,7 @@ are all you need:
 Order, dependencies and shared decisions: [docs/tasks/README.md](tasks/README.md).
 
 **Prompt to give your Claude:** "Clone https://github.com/xDhruboVai/physgen, read `docs/HANDOFF.md` and `docs/tasks/<my name>.md`,
-then work through my tasks in order. Check the real state (git log, results folders, Kaggle run status) before trusting any
+then work through my tasks in order, handing each one in as a PR as `docs/CONTRIBUTING.md` says. Check the real state (git log, results folders, Kaggle run status) before trusting any
 status written in a document."
 
 ## 1. The project in three lines
@@ -47,10 +47,12 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 | Item | Who | Blocked by |
 |---|---|---|
 | Augmented LoRA runs, seeds 0 and 1 (job 9) | Gourob (G5, seed 0), Maidul (M4, seed 1) | nothing: job files are on `main` |
-| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | Maidul sends `best.pt` + `run.json` of seed 0 |
+| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | release `weights-m2_unfreeze4_s0` (Maidul) |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
-| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | job 9 seeds 0-1 |
+| Augmentation comparison table, 3 seeds (G7) | Gourob | job 9 seeds 0-1 merged; A6 strength confirmed |
+| Publish 4-block weights (seeds 0-2) and job 9 weights as GitHub releases | Maidul, Gourob | nothing |
+| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | job 9 weights released |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
 | Final evaluation (A9), thesis writing | all three | the rows above |
@@ -105,8 +107,10 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 
 ## 6. Rules
 
+- Every change reaches `main` through a pull request: authors follow [CONTRIBUTING.md](CONTRIBUTING.md), reviewers
+  [MERGING.md](MERGING.md). Run `python tools/check_pr.py --tests` before opening one.
 - Commit only text results (`metrics.*`, `run.json`, `*.md`, logs). Weights and predictions are git-ignored; share weights
-  through your own private Kaggle dataset or a drive, or as a GitHub release asset (LoRA seeds 1 and 2:
+  as a GitHub release, one per run folder (CONTRIBUTING section 4), for example (LoRA seeds 1 and 2:
   [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)).
 - Commit with your own git identity, no "Co-Authored-By" lines.
 - Choose model settings on synthetic validation data only, never on the real or AI test sets.

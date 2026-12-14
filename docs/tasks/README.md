@@ -1,12 +1,12 @@
 # Who does what, and in which order
 
-Status on 15 December 2026: stage 1 is done, stage 2 is done except collecting test videos, stage 3 is running.
+Status on 15 December 2026: stages 1-2 done except collecting test videos; stage 3 running (job 9 seeds 0-1). All work comes in as PRs.
 
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|
 | 1. Done | ~~A1 setup and data~~, ~~A2 frozen heads on 2,000 scenes~~, ~~A3 real and AI video~~ | ~~G1 LoRA seed 1~~, ~~G2 LoRA seed 2~~ | ~~M0 4-block seed 0~~, ~~M1 seed 1~~, ~~M2 seed 2~~ | |
 | 2 | ~~A4 "before" figures~~ (missing: Maidul's 4-block seed 0), ~~A5 augmentation code~~ (missing: probe script) | ~~G3 comparison table~~ (done by Dhrubo), G4 collect test videos | M3 collect test videos; send 4-block seed 0 `best.pt` + `run.json` to Aman | |
-| 3. Now | ~~A6 augmented run seed 2~~; score augmented runs on real/AI video | G5 augmented run seed 0, then send `best.pt` to Aman | M4 augmented run seed 1, then send `best.pt` to Aman | job 9 files are on `main` |
+| 3. Now | ~~A6 augmented run seed 2~~; score augmented runs on real/AI video | G5 augmented run seed 0, weights as a release; then G7 augmentation table | M4 augmented run seed 1, weights as a release; 4-block weights as releases | job 9 files are on `main` |
 | 4 | A7 adjudicate labels, A8 real mixing, A9 final evaluation | G6 annotate (annotator 1) | M5 annotate (annotator 2) | videos collected; supervisor answers |
 | 5 | writing | writing | writing | results |
 
@@ -28,4 +28,6 @@ Keep: the fine-tuning comparison, the "before" figures, augmentation, final eval
 
 ## Reporting
 
-When a task is done: commit the text results, push, and tell the team. Update the "What is done" table in `docs/HANDOFF.md`.
+When a task is done: open a pull request as described in [../CONTRIBUTING.md](../CONTRIBUTING.md) (one task per PR, `tools/check_pr.py`
+must pass, your task file and the `docs/HANDOFF.md` tables updated in the same PR). Dhrubo reviews and merges following
+[../MERGING.md](../MERGING.md); nobody pushes to `main` directly.

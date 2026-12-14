@@ -3,10 +3,14 @@
 Read [../HANDOFF.md](../HANDOFF.md) first (sections 4 to 6). Kaggle account used so far: `maidul619`. Token folder in the
 commands: `~/.kaggle-maidul`.
 
+Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
+
 ## M0. Check the 4-block run for seed 0 — DONE (14 December)
 
-Still open from M0: send Aman `best.pt` and `run.json` of seed 0 (`results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`), the last
-missing row of his "before" figures (A4).
+Still open from M0: publish `best.pt` and `run.json` of seed 0 (`results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`) as the
+GitHub release `weights-m2_unfreeze4_s0` (CONTRIBUTING section 4), the last missing row of Aman's "before" figures (A4).
+Do the same for seeds 1 and 2 (`weights-m2_unfreeze4_s1`, `_s2`) if the files are still on your computer, so A9 has them.
+Put the release links in your PR.
 
 If the files are no longer on your computer, fetch them again (the Kaggle output is kept):
 
@@ -39,7 +43,8 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 ```
 
 The run folder inside is `m2_lora8_last4_aug_s1/`; its `run.json` must show `"augment": true`. Commit the text results only.
-Then send Aman the `best.pt` and `run.json` of that folder (a drive link, not git): he scores it on real and AI video (A6b).
+Then publish the weights as a GitHub release (CONTRIBUTING section 4), release name `weights-m2_lora8_last4_aug_s1`:
+Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
 The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
 ## M5. Annotate the test videos as annotator 2

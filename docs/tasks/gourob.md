@@ -3,6 +3,8 @@
 Read [../HANDOFF.md](../HANDOFF.md) first (sections 4 to 6). Kaggle account used so far: `gourobg`. Token folder in the
 commands: `~/.kaggle-gourob`.
 
+Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
+
 ## G1, G2. LoRA rank 8 on the last 4 blocks, seeds 1 and 2 — DONE
 
 Both finished on Kaggle; Dhrubo fetched the outputs on 14 December (`results/kaggle_job7_lora8_last4_s{1,2}/`, test_id AUROC
@@ -49,8 +51,24 @@ python kaggle/push.py --account ~/.kaggle-gourob --user gourobg --slug physgen-j
 ```
 
 The run folder inside is `m2_lora8_last4_aug_s0/`; its `run.json` must show `"augment": true`. Commit the text results only.
-Then send Aman the `best.pt` and `run.json` of that folder (a drive link, not git): he scores it on real and AI video (A6b).
+Then publish the weights as a GitHub release (CONTRIBUTING section 4), release name `weights-m2_lora8_last4_aug_s0`:
+Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
 The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
+
+## G7. Augmentation comparison table (after G5 and M4 are merged)
+
+Three augmented LoRA seeds: s0 (yours), s1 (Maidul), s2 (Aman, `results/m2_lora_aug_s2`). Compare with the three plain LoRA
+seeds on every split. `baseline.aggregate` keeps only the last glob of a repeated label, and seed 2 sits in another folder
+layout, so first make repeated labels add up (in `main()`: `groups.setdefault(label, []).extend(load(pattern))`, plus a test
+in `tests/`), then:
+
+```bash
+python -m baseline.aggregate --out results/m2_aug_comparison.md "LoRA last 4=results/kaggle_job7_lora8_last4_s?/m2_lora8_last4_s?" "LoRA last 4 + aug=results/kaggle_job9_lora8_last4_aug_s?/m2_lora8_last4_aug_s?" "LoRA last 4 + aug=results/m2_lora_aug_s2"
+```
+
+Write a short reading at the end of `docs/job7_m2_finetune.md`: does augmentation help on `test_renderer` and the OOD splits
+over three seeds (mean ± std), and does it cost anything on `test_id`? Say plainly if the difference is within one std.
+Before writing, check with Aman which `--aug-strength` seed 2 used; if it was not 1.0, seed 2 is not comparable: say so.
 
 ## G6. Annotate the test videos as annotator 1
 
