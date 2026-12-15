@@ -50,7 +50,6 @@ copied from older notes.
 | Item | Who | Blocked by |
 |---|---|---|
 | Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
-| Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
 | Check that the private and public `m2_subset.pack` hold the same data (G7a) | Gourob | nothing |
 | Augmentation comparison table, 3 seeds (G7) | Gourob | G7a; A6 strength (Aman) before using seed 2 |
@@ -135,7 +134,9 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 - The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
   the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
 - `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
-  (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`, tested on a tiny generated dataset only. Its
-  defaults (all clips, 4,000 clips, seed 0, strength 1.0) are guesses; it has not yet reproduced the committed numbers.
+  (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`. Settings of the committed file, confirmed by
+  Aman: train split, 2,000 clips, seed 0, strength 1.0 (now the script's defaults). Run on the full `datasets/m2` it
+  reproduces 13 of the 14 numbers exactly (`results/m2_aug_probes_check.csv`); the augmented P6 four-class value is 0.2614
+  instead of 0.2645, because the original used the stored JPEG sizes for P6 and this script re-encodes the augmented frames.
 
 Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).
