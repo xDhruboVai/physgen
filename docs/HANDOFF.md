@@ -32,7 +32,7 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 | M2 shortcut audit | done | compliant-vs-violating probes at 0.500-0.501 (`stats/probes.csv` in `m2_extras.pack`) |
 | M2 frozen baselines, independent and pairwise, 3 seeds | done | `results/m2_s8_summary.md`, reproduces from the metric files; test_id AUROC 0.744 / 0.757 |
 | LoRA rank 8 on the last 4 blocks, 2,000 scenes, seeds 0-2 (G1, G2) | done | `results/kaggle_job7_lora8_last4_s{0,1,2}/`; test_id AUROC 0.779 ± 0.002 |
-| 4-block fine-tuning (last 4 encoder blocks unfrozen), 2,000 scenes, seeds 0-2 (M0-M2) | done | `results/kaggle_job7_unfreeze4_s{0,1,2}/`; test_id AUROC 0.804 ± 0.002 |
+| 4-block fine-tuning (last 4 encoder blocks unfrozen), 2,000 scenes, seeds 0-2 (M0-M2) | done | `results/kaggle_job7_unfreeze4_s{0,1,2}/`; test_id AUROC 0.804 ± 0.002; weights: releases [weights-m2_unfreeze4_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s0), [weights-m2_unfreeze4_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s1), [weights-m2_unfreeze4_s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_unfreeze4_s2) |
 | Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
 | Fine-tuning comparison (G3): frozen vs LoRA vs 4-block, 3 seeds, same 2,000 scenes | done | `results/m2_sub_comparison.md`, reading in `docs/job7_m2_finetune.md` (end): 4-block > LoRA > frozen on every split except unseen subtypes (LoRA = 4-block) |
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done (augmented runs pending) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
@@ -48,11 +48,11 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 | Item | Who | Blocked by |
 |---|---|---|
 | Augmented LoRA run, seed 1 (job 9; seed 0 done, G5) | Maidul (M4) | nothing: job files are on `main` |
-| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | release `weights-m2_unfreeze4_s0` (Maidul) |
+| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
 | Augmentation comparison table, 3 seeds (G7) | Gourob | job 9 seed 1 merged (seed 0 done); A6 strength confirmed |
-| Publish 4-block weights (seeds 0-2) and job 9 weights as GitHub releases | Maidul, Gourob | nothing |
+| Publish job 9 weights as GitHub releases (4-block seeds 0-2 done: `weights-m2_unfreeze4_s{0,1,2}`; seed 0 done: `weights-m2_lora8_last4_aug_s0`) | Maidul (seed 1) | M4 |
 | Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | seed 0: nothing (release `weights-m2_lora8_last4_aug_s0`); seed 1: its release |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |

@@ -5,8 +5,8 @@ Status on 15 December 2026: stages 1-2 done except collecting test videos; stage
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|
 | 1. Done | ~~A1 setup and data~~, ~~A2 frozen heads on 2,000 scenes~~, ~~A3 real and AI video~~ | ~~G1 LoRA seed 1~~, ~~G2 LoRA seed 2~~ | ~~M0 4-block seed 0~~, ~~M1 seed 1~~, ~~M2 seed 2~~ | |
-| 2 | ~~A4 "before" figures~~ (missing: Maidul's 4-block seed 0), ~~A5 augmentation code~~ (missing: probe script) | ~~G3 comparison table~~ (done by Dhrubo), G4 collect test videos | M3 collect test videos; send 4-block seed 0 `best.pt` + `run.json` to Aman | |
-| 3. Now | ~~A6 augmented run seed 2~~; score augmented runs on real/AI video | ~~G5 augmented run seed 0, weights as a release~~; then G7 augmentation table | M4 augmented run seed 1, weights as a release; 4-block weights as releases | job 9 files are on `main` |
+| 2 | ~~A4 "before" figures~~ (missing: Maidul's 4-block seed 0), ~~A5 augmentation code~~ (missing: probe script) | ~~G3 comparison table~~ (done by Dhrubo), G4 collect test videos | M3 collect test videos; ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | |
+| 3. Now | ~~A6 augmented run seed 2~~; score augmented runs on real/AI video | ~~G5 augmented run seed 0, weights as a release~~; then G7 augmentation table | M4 augmented run seed 1, weights as a release; ~~4-block weights as releases~~ | job 9 files are on `main` |
 | 4 | A7 adjudicate labels, A8 real mixing, A9 final evaluation | G6 annotate (annotator 1) | M5 annotate (annotator 2) | videos collected; supervisor answers |
 | 5 | writing | writing | writing | results |
 
