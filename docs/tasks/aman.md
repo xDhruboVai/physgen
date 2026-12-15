@@ -49,7 +49,11 @@ Run this on the restored full `datasets/m2` (not the subset root). Push the text
 - Split the real clips into a training part and a held-out test part **before** anything trains on them. Write down which
   clips are used and excluded.
 
-## A4. "Before" figures (no changes to the models) — DONE except Maidul's 4-block seed 0 (waiting for his `best.pt`)
+## A4. "Before" figures (no changes to the models) — DONE except Maidul's 4-block seed 0 (unblocked)
+
+Maidul's 4-block seed 0 weights are in release `weights-m2_unfreeze4_s0`:
+`gh release download weights-m2_unfreeze4_s0 -D results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`. Score it like the rows
+below and add it to the summary.
 
 ```bash
 python -m baseline score --run results/m2_s8_head_s0 --videos <real test folder> --out results/score_real_head_s0 --all-clean
@@ -66,7 +70,8 @@ improvement can be shown.
    original and on augmented frames of the same clips). Tell us the settings you used (split, number of clips, seed,
    strength), run it with them and check it gives the numbers in `results/m2_aug_probes.csv`. If it does not, commit your
    original script instead.
-2. Write down the `--aug-strength` used for A6 (`results/m2_lora_aug_s2`): its `run.json` predates the field.
+2. Write down the `--aug-strength` used for A6 (`results/m2_lora_aug_s2`): its `run.json` predates the field. Gourob's G7
+   waits for this answer, so it is now the most urgent of your items.
 
 ```bash
 python tools/a5_aug_probes.py --root datasets/m2 --split train --max-clips 4000 --seed 0 --strength 1.0 --out results/m2_aug_probes_check.csv
@@ -86,13 +91,20 @@ python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lo
 Stop and resume with `--max-minutes 80` (exit code 3 means paused: run the same line again). Peak GPU memory of LoRA on a T4
 was 1.7 GB; speed on the 5060 is unmeasured.
 
-## A6b. Score the augmented runs on real and AI video (after job 9 seeds 0-1)
+## A6b. Score the augmented runs on real and AI video — unblocked
+
+Job 9 seeds 0 and 1 are merged and their weights are published:
+
+```bash
+gh release download weights-m2_lora8_last4_aug_s0 -D results/kaggle_job9_lora8_last4_aug_s0/m2_lora8_last4_aug_s0/
+gh release download weights-m2_lora8_last4_aug_s1 -D results/kaggle_job9_lora8_last4_aug_s1/m2_lora8_last4_aug_s1/
+```
 
 Same commands as A4 with `--run results/m2_lora_aug_s2`, `results/kaggle_job9_lora8_last4_aug_s0/m2_lora8_last4_aug_s0` and the
 seed 1 folder, then rerun `tools/a4_summary.py` with their tags. This is the "after" figure for augmentation: compare with the
 unaugmented LoRA seeds (score `results/kaggle_job7_lora8_last4_s{1,2}` too, so both sides have 3 seeds; their weights are in
-the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)). Gourob and Maidul publish the job 9 weights as releases `weights-m2_lora8_last4_aug_s0` and `_s1`
-(`gh release download <name> -D <run folder>`); Maidul's 4-block seed 0 for A4 comes as `weights-m2_unfreeze4_s0`.
+the GitHub release [weights-m2-lora8-last4-s1-s2](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2-lora8-last4-s1-s2)).
+Maidul's 4-block seed 0 for A4 is in `weights-m2_unfreeze4_s0` (see A4).
 
 ## A7. Adjudicate the test-set labels
 

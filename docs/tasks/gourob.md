@@ -63,7 +63,27 @@ Then publish the weights as a GitHub release (CONTRIBUTING section 4), release n
 Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
 The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
+## G7a. Check that the private and public `m2_subset.pack` hold the same data (before G7)
+
+G5 and the plain LoRA seeds read your private copy (`gourobg/physgen-m2-subset`); M4 and 4-block seeds 1-2 read the public
+one (`xdhrubo/purple-yak-teapot-x7q2`). The file sizes differ (HANDOFF section 7). G7 mixes runs from both, so check first.
+
+1. Make a Kaggle notebook **without GPU** (CPU only; no training). Attach both datasets.
+2. Open each `m2_subset.pack` with Python's `zipfile` (it is a zip). Reading the central directory is enough; do not extract.
+3. For every member compare name, uncompressed size and CRC-32 (`ZipInfo.filename`, `file_size`, `CRC`).
+4. Write the result to `results/m2_subset_pack_compare.md`: number of members in each pack, members only in one pack,
+   members with a different size or CRC, and the conclusion.
+5. Commit the short script that made it as `tools/compare_packs.py` (takes the two pack paths, prints or writes the markdown).
+   Put the exact command in the PR.
+
+If they differ only in members that are not training/val/test shards or manifests (e.g. a README or card), say so. If any
+shard or manifest differs, list them and stop: G7 must not mix runs from the two packs without Dhrubo's decision.
+Hand in as its own PR.
+
 ## G7. Augmentation comparison table (after G5 and M4 are merged)
+
+Starts after G7a's PR is merged. The table must state which pack each run used (private or public `m2_subset.pack`).
+
 
 Three augmented LoRA seeds: s0 (yours), s1 (Maidul), s2 (Aman, `results/m2_lora_aug_s2`). Compare with the three plain LoRA
 seeds on every split. `baseline.aggregate` keeps only the last glob of a repeated label, and seed 2 sits in another folder
