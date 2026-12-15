@@ -39,7 +39,15 @@ Follow `docs/real_test_protocol.md`, section 1: 2-6 s clips, rigid objects only,
 violation, all three classes. Between you aim for 50-100 clips (a proposal). Record model, version, prompt and date for AI
 clips. Do not use sources that Aman uses for training. Keep the videos out of git.
 
-## G5. Augmented LoRA run, seed 0 (job 9) — do this now
+## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
+
+Ran on Kaggle (T4, 263 min of training, 6 epochs, best epoch 5); results in `results/kaggle_job9_lora8_last4_aug_s0/`,
+`run.json` shows `"augment": true, "aug_strength": 1.0`. test_id AUROC 0.785 (plain LoRA seed 0: 0.776). Weights
+(`best.pt` + `run.json`) in the GitHub release
+[weights-m2_lora8_last4_aug_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s0) for A6b.
+Input was `m2_subset.pack` from the private Kaggle dataset `gourobg/physgen-m2-subset`, the same file plain LoRA seeds 0-2
+used (the public copy queued for hours, see G1/G2); same split clip counts and 500 steps per epoch as the public pack.
+The commands below are kept for reference.
 
 Same setup as G1 with `--augment` (colour, blur, noise, JPEG; `baseline/augment.py`). About 4-5 GPU-hours.
 

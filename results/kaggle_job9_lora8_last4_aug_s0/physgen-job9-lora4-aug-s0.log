@@ -1,0 +1,237 @@
+[{"stream_name":"stderr","time":7.971110513,"data":"/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.\n"}
+,{"stream_name":"stderr","time":7.97115304,"data":"  _validate(nbdict, ref, version, version_minor, relax_add_props)\n"}
+,{"stream_name":"stderr","time":8.986015108,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.986040174,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.986045294,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.986048936,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.662423176,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.662454349,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.662459313,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.662463023,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":12.09624612,"data":"$ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader\r\n"}
+,{"stream_name":"stdout","time":12.146753931,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":12.146785224,"data":"Tesla T4, 15360 MiB\r\n"}
+,{"stream_name":"stdout","time":12.146790045,"data":"[0s rc=0]\r\n"}
+,{"stream_name":"stdout","time":12.146793835,"data":"$ pip install -q -r requirements.txt 2\u003e\u00261 | tail -3\r\n"}
+,{"stream_name":"stdout","time":16.509228382,"data":"[4s rc=0]\r\n"}
+,{"stream_name":"stdout","time":16.661209767,"data":"$ python kaggle/m2_pack.py unpack '/kaggle/input/datasets/gourobg/physgen-m2-subset/m2_subset.pack' /tmp \u003e /tmp/unpack.log\r\n"}
+,{"stream_name":"stdout","time":342.442030362,"data":"[326s rc=0]\r\n"}
+,{"stream_name":"stdout","time":342.442067285,"data":"$ python -u -m baseline finetune --root /tmp/m2 --out /kaggle/working/m2_lora8_last4_aug_s0 --lora 8 --lora-blocks 4 --epochs 6 --max-train-scenes 2000 --seed 0 --max-minutes 540 --augment\r\n"}
+,{"stream_name":"stdout","time":378.362061027,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\r\n"}
+,{"stream_name":"stdout","time":378.412198815,"data":"\rconfig.json:   0%|                                    | 0.00/919 [00:00\u003c?, ?B/s]\rconfig.json: 100%|█████████████████████████████| 919/919 [00:00\u003c00:00, 3.48MB/s]\r\n"}
+,{"stream_name":"stdout","time":378.462971514,"data":"\rpreprocessor_config.json:   0%|                       | 0.00/304 [00:00\u003c?, ?B/s]\rpreprocessor_config.json: 100%|████████████████| 304/304 [00:00\u003c00:00, 2.01MB/s]\r\n"}
+,{"stream_name":"stdout","time":378.66593497,"data":"\r\n"}
+,{"stream_name":"stdout","time":379.428830963,"data":"\rmodel.safetensors: reconstructing file:   0%|      |  0.00B /  345MB            \u001b[A\rmodel.safetensors: downloading bytes:                       |  0.00B            \r\n"}
+,{"stream_name":"stdout","time":379.531047063,"data":"\rmodel.safetensors: reconstructing file:   3%|▏     | 9.66MB /  345MB            \u001b[A\rmodel.safetensors: downloading bytes: █▏                    | 18.3MB            \r\n"}
+,{"stream_name":"stdout","time":379.633332944,"data":"\rmodel.safetensors: reconstructing file:   6%|▎     | 19.0MB /  345MB,  949kB/s  \u001b[A\rmodel.safetensors: downloading bytes: █▉                    | 30.1MB, 1.80MB/s  \r\n"}
+,{"stream_name":"stdout","time":379.837858406,"data":"\rmodel.safetensors: reconstructing file:  11%|▋     | 37.9MB /  345MB, 1.86MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ███                   | 48.0MB, 2.94MB/s  \rmodel.safetensors: downloading bytes: ████▏                 | 65.9MB, 4.66MB/s  \r\n"}
+,{"stream_name":"stdout","time":379.939275461,"data":"\rmodel.safetensors: reconstructing file:  22%|█▎    | 75.6MB /  345MB, 4.66MB/s  \u001b[A\rmodel.safetensors: downloading bytes: █████▏                | 82.0MB, 6.35MB/s  \r\n"}
+,{"stream_name":"stdout","time":380.042119271,"data":"\rmodel.safetensors: reconstructing file:  27%|█▋    | 94.7MB /  345MB, 7.27MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██████▍               |  101MB, 7.85MB/s  \r\n"}
+,{"stream_name":"stdout","time":380.297684258,"data":"\rmodel.safetensors: reconstructing file:  34%|██    |  116MB /  345MB, 9.04MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████▍             |  133MB, 10.9MB/s  \rmodel.safetensors: downloading bytes: █████████▉            |  157MB, 12.5MB/s  \r\n"}
+,{"stream_name":"stdout","time":380.502231778,"data":"\rmodel.safetensors: reconstructing file:  47%|██▊   |  161MB /  345MB, 12.4MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████████▋         |  199MB, 16.1MB/s  \r\n"}
+,{"stream_name":"stdout","time":380.704485018,"data":"\rmodel.safetensors: reconstructing file:  63%|███▊  |  217MB /  345MB, 16.1MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██████████████▊       |  233MB, 19.5MB/s  \r\n"}
+,{"stream_name":"stdout","time":380.909087322,"data":"\rmodel.safetensors: reconstructing file:  75%|████▍ |  258MB /  345MB, 21.0MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ████████████████▎     |  256MB, 21.3MB/s  \rmodel.safetensors: downloading bytes: ██████████████████    |  283MB, 23.3MB/s  \r\n"}
+,{"stream_name":"stdout","time":381.214449085,"data":"\rmodel.safetensors: reconstructing file:  91%|█████▍|  314MB /  345MB, 24.8MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ███████████████████▊  |  310MB, 25.6MB/s  \r\n"}
+,{"stream_name":"stdout","time":381.265344193,"data":"\rmodel.safetensors: reconstructing file: 100%|██████|  345MB /  345MB, 28.4MB/s  \u001b[A\rmodel.safetensors: downloading bytes: ██████████████████████|  328MB, 29.0MB/s  \rmodel.safetensors: downloading bytes: ██████████████████████|  328MB, 29.0MB/s  \r\n"}
+,{"stream_name":"stdout","time":381.265393563,"data":"\rmodel.safetensors: reconstructing file: 100%|██████|  345MB /  345MB, 30.4MB/s  \r\n"}
+,{"stream_name":"stdout","time":386.894720302,"data":"/kaggle/working/physgen/baseline/model.py:14: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True\r\n"}
+,{"stream_name":"stdout","time":386.894767983,"data":"  self.encoder = nn.TransformerEncoder(layer, layers)\r\n"}
+,{"stream_name":"stdout","time":480.962218028,"data":"epoch 0 step 20 loss 1.2728 1.6 min\r\n"}
+,{"stream_name":"stdout","time":576.22505597,"data":"epoch 0 step 40 loss 1.2315 3.1 min\r\n"}
+,{"stream_name":"stdout","time":673.377853359,"data":"epoch 0 step 60 loss 1.2255 4.8 min\r\n"}
+,{"stream_name":"stdout","time":763.699549359,"data":"epoch 0 step 80 loss 1.1091 6.3 min\r\n"}
+,{"stream_name":"stdout","time":857.851043119,"data":"epoch 0 step 100 loss 1.1409 7.8 min\r\n"}
+,{"stream_name":"stdout","time":950.854431194,"data":"epoch 0 step 120 loss 1.1473 9.4 min\r\n"}
+,{"stream_name":"stdout","time":1040.995558881,"data":"epoch 0 step 140 loss 1.0893 10.9 min\r\n"}
+,{"stream_name":"stdout","time":1137.270359653,"data":"epoch 0 step 160 loss 1.0889 12.5 min\r\n"}
+,{"stream_name":"stdout","time":1233.660046245,"data":"epoch 0 step 180 loss 1.0639 14.1 min\r\n"}
+,{"stream_name":"stdout","time":1327.421364644,"data":"epoch 0 step 200 loss 1.0647 15.7 min\r\n"}
+,{"stream_name":"stdout","time":1423.550094082,"data":"epoch 0 step 220 loss 1.0331 17.3 min\r\n"}
+,{"stream_name":"stdout","time":1519.914215655,"data":"epoch 0 step 240 loss 1.0069 18.9 min\r\n"}
+,{"stream_name":"stdout","time":1614.973501752,"data":"epoch 0 step 260 loss 1.0113 20.5 min\r\n"}
+,{"stream_name":"stdout","time":1708.899148514,"data":"epoch 0 step 280 loss 1.0015 22.0 min\r\n"}
+,{"stream_name":"stdout","time":1808.076218158,"data":"epoch 0 step 300 loss 0.9732 23.7 min\r\n"}
+,{"stream_name":"stdout","time":1903.45207364,"data":"epoch 0 step 320 loss 1.0116 25.3 min\r\n"}
+,{"stream_name":"stdout","time":1998.749355333,"data":"epoch 0 step 340 loss 0.9930 26.9 min\r\n"}
+,{"stream_name":"stdout","time":2097.330700162,"data":"epoch 0 step 360 loss 0.9624 28.5 min\r\n"}
+,{"stream_name":"stdout","time":2192.354581538,"data":"epoch 0 step 380 loss 1.0210 30.1 min\r\n"}
+,{"stream_name":"stdout","time":2285.000759058,"data":"epoch 0 step 400 loss 0.9544 31.6 min\r\n"}
+,{"stream_name":"stdout","time":2381.66779416,"data":"epoch 0 step 420 loss 0.9221 33.2 min\r\n"}
+,{"stream_name":"stdout","time":2476.764624246,"data":"epoch 0 step 440 loss 0.9166 34.8 min\r\n"}
+,{"stream_name":"stdout","time":2573.015991646,"data":"epoch 0 step 460 loss 0.9200 36.4 min\r\n"}
+,{"stream_name":"stdout","time":2667.8670302,"data":"epoch 0 step 480 loss 0.9147 38.0 min\r\n"}
+,{"stream_name":"stdout","time":2761.572041756,"data":"epoch 0 step 500 loss 0.9254 39.6 min\r\n"}
+,{"stream_name":"stdout","time":2761.572075508,"data":"epoch 0 trained in 39.6 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":3034.116681519,"data":"epoch  0 loss 1.0400 val auroc 0.619 segF1@0.5 0.191 tIoU 0.413\r\n"}
+,{"stream_name":"stdout","time":3133.166452023,"data":"epoch 1 step 520 loss 0.9233 1.7 min\r\n"}
+,{"stream_name":"stdout","time":3229.378239973,"data":"epoch 1 step 540 loss 0.8705 3.3 min\r\n"}
+,{"stream_name":"stdout","time":3322.161719779,"data":"epoch 1 step 560 loss 0.9058 4.8 min\r\n"}
+,{"stream_name":"stdout","time":3416.960665915,"data":"epoch 1 step 580 loss 0.8998 6.4 min\r\n"}
+,{"stream_name":"stdout","time":3514.273038882,"data":"epoch 1 step 600 loss 0.8416 8.0 min\r\n"}
+,{"stream_name":"stdout","time":3611.418422286,"data":"epoch 1 step 620 loss 0.9055 9.6 min\r\n"}
+,{"stream_name":"stdout","time":3704.088094366,"data":"epoch 1 step 640 loss 0.8604 11.2 min\r\n"}
+,{"stream_name":"stdout","time":3794.933509286,"data":"epoch 1 step 660 loss 0.8173 12.7 min\r\n"}
+,{"stream_name":"stdout","time":3886.426775945,"data":"epoch 1 step 680 loss 0.8152 14.2 min\r\n"}
+,{"stream_name":"stdout","time":3981.521473468,"data":"epoch 1 step 700 loss 0.8291 15.8 min\r\n"}
+,{"stream_name":"stdout","time":4077.56038507,"data":"epoch 1 step 720 loss 0.8357 17.4 min\r\n"}
+,{"stream_name":"stdout","time":4169.809293911,"data":"epoch 1 step 740 loss 0.8075 18.9 min\r\n"}
+,{"stream_name":"stdout","time":4263.180556208,"data":"epoch 1 step 760 loss 0.8305 20.5 min\r\n"}
+,{"stream_name":"stdout","time":4358.50514041,"data":"epoch 1 step 780 loss 0.7726 22.1 min\r\n"}
+,{"stream_name":"stdout","time":4451.292500044,"data":"epoch 1 step 800 loss 0.7942 23.6 min\r\n"}
+,{"stream_name":"stdout","time":4547.556239066,"data":"epoch 1 step 820 loss 0.8469 25.2 min\r\n"}
+,{"stream_name":"stdout","time":4643.166701384,"data":"epoch 1 step 840 loss 0.7947 26.8 min\r\n"}
+,{"stream_name":"stdout","time":4734.85469388,"data":"epoch 1 step 860 loss 0.8362 28.3 min\r\n"}
+,{"stream_name":"stdout","time":4826.893361086,"data":"epoch 1 step 880 loss 0.7344 29.9 min\r\n"}
+,{"stream_name":"stdout","time":4921.923483529,"data":"epoch 1 step 900 loss 0.7298 31.5 min\r\n"}
+,{"stream_name":"stdout","time":5017.446619274,"data":"epoch 1 step 920 loss 0.7581 33.1 min\r\n"}
+,{"stream_name":"stdout","time":5115.422275303,"data":"epoch 1 step 940 loss 0.8488 34.7 min\r\n"}
+,{"stream_name":"stdout","time":5207.654745054,"data":"epoch 1 step 960 loss 0.7581 36.2 min\r\n"}
+,{"stream_name":"stdout","time":5301.116434514,"data":"epoch 1 step 980 loss 0.7644 37.8 min\r\n"}
+,{"stream_name":"stdout","time":5394.066533803,"data":"epoch 1 step 1000 loss 0.7554 39.3 min\r\n"}
+,{"stream_name":"stdout","time":5394.066568005,"data":"epoch 1 trained in 39.3 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":5665.603188488,"data":"epoch  1 loss 0.8214 val auroc 0.728 segF1@0.5 0.261 tIoU 0.434\r\n"}
+,{"stream_name":"stdout","time":5762.726339742,"data":"epoch 2 step 1020 loss 0.7329 1.6 min\r\n"}
+,{"stream_name":"stdout","time":5859.14198634,"data":"epoch 2 step 1040 loss 0.7398 3.2 min\r\n"}
+,{"stream_name":"stdout","time":5952.014320264,"data":"epoch 2 step 1060 loss 0.6880 4.8 min\r\n"}
+,{"stream_name":"stdout","time":6048.457176214,"data":"epoch 2 step 1080 loss 0.6782 6.4 min\r\n"}
+,{"stream_name":"stdout","time":6140.574915939,"data":"epoch 2 step 1100 loss 0.7441 7.9 min\r\n"}
+,{"stream_name":"stdout","time":6233.529558988,"data":"epoch 2 step 1120 loss 0.7689 9.5 min\r\n"}
+,{"stream_name":"stdout","time":6328.2120346,"data":"epoch 2 step 1140 loss 0.6951 11.0 min\r\n"}
+,{"stream_name":"stdout","time":6423.87693275,"data":"epoch 2 step 1160 loss 0.6778 12.6 min\r\n"}
+,{"stream_name":"stdout","time":6520.146240636,"data":"epoch 2 step 1180 loss 0.6951 14.2 min\r\n"}
+,{"stream_name":"stdout","time":6613.91550772,"data":"epoch 2 step 1200 loss 0.7090 15.8 min\r\n"}
+,{"stream_name":"stdout","time":6706.470067471,"data":"epoch 2 step 1220 loss 0.7259 17.3 min\r\n"}
+,{"stream_name":"stdout","time":6800.214735521,"data":"epoch 2 step 1240 loss 0.7120 18.9 min\r\n"}
+,{"stream_name":"stdout","time":6897.481214989,"data":"epoch 2 step 1260 loss 0.6559 20.5 min\r\n"}
+,{"stream_name":"stdout","time":6989.852072543,"data":"epoch 2 step 1280 loss 0.7083 22.1 min\r\n"}
+,{"stream_name":"stdout","time":7083.674410452,"data":"epoch 2 step 1300 loss 0.6923 23.6 min\r\n"}
+,{"stream_name":"stdout","time":7184.886048467,"data":"epoch 2 step 1320 loss 0.7058 25.3 min\r\n"}
+,{"stream_name":"stdout","time":7279.804406966,"data":"epoch 2 step 1340 loss 0.7421 26.9 min\r\n"}
+,{"stream_name":"stdout","time":7371.681738922,"data":"epoch 2 step 1360 loss 0.7329 28.4 min\r\n"}
+,{"stream_name":"stdout","time":7466.162058009,"data":"epoch 2 step 1380 loss 0.6945 30.0 min\r\n"}
+,{"stream_name":"stdout","time":7555.857000265,"data":"epoch 2 step 1400 loss 0.7071 31.5 min\r\n"}
+,{"stream_name":"stdout","time":7653.97969273,"data":"epoch 2 step 1420 loss 0.6626 33.1 min\r\n"}
+,{"stream_name":"stdout","time":7744.001774156,"data":"epoch 2 step 1440 loss 0.6539 34.6 min\r\n"}
+,{"stream_name":"stdout","time":7836.569946573,"data":"epoch 2 step 1460 loss 0.6334 36.2 min\r\n"}
+,{"stream_name":"stdout","time":7932.57702817,"data":"epoch 2 step 1480 loss 0.6934 37.8 min\r\n"}
+,{"stream_name":"stdout","time":8024.58719551,"data":"epoch 2 step 1500 loss 0.6912 39.3 min\r\n"}
+,{"stream_name":"stdout","time":8024.587230859,"data":"epoch 2 trained in 39.3 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":8296.312942307,"data":"epoch  2 loss 0.7016 val auroc 0.738 segF1@0.5 0.315 tIoU 0.411\r\n"}
+,{"stream_name":"stdout","time":8393.655195899,"data":"epoch 3 step 1520 loss 0.6351 1.6 min\r\n"}
+,{"stream_name":"stdout","time":8488.096580233,"data":"epoch 3 step 1540 loss 0.6657 3.2 min\r\n"}
+,{"stream_name":"stdout","time":8583.044391708,"data":"epoch 3 step 1560 loss 0.6125 4.8 min\r\n"}
+,{"stream_name":"stdout","time":8677.115754783,"data":"epoch 3 step 1580 loss 0.6620 6.3 min\r\n"}
+,{"stream_name":"stdout","time":8770.90854692,"data":"epoch 3 step 1600 loss 0.6648 7.9 min\r\n"}
+,{"stream_name":"stdout","time":8864.835945451,"data":"epoch 3 step 1620 loss 0.6245 9.5 min\r\n"}
+,{"stream_name":"stdout","time":8959.597103358,"data":"epoch 3 step 1640 loss 0.6733 11.1 min\r\n"}
+,{"stream_name":"stdout","time":9052.306379096,"data":"epoch 3 step 1660 loss 0.6373 12.6 min\r\n"}
+,{"stream_name":"stdout","time":9144.876192571,"data":"epoch 3 step 1680 loss 0.6229 14.1 min\r\n"}
+,{"stream_name":"stdout","time":9239.327473134,"data":"epoch 3 step 1700 loss 0.6490 15.7 min\r\n"}
+,{"stream_name":"stdout","time":9335.392528391,"data":"epoch 3 step 1720 loss 0.6196 17.3 min\r\n"}
+,{"stream_name":"stdout","time":9430.0547557,"data":"epoch 3 step 1740 loss 0.5775 18.9 min\r\n"}
+,{"stream_name":"stdout","time":9525.974543419,"data":"epoch 3 step 1760 loss 0.6415 20.5 min\r\n"}
+,{"stream_name":"stdout","time":9616.604970945,"data":"epoch 3 step 1780 loss 0.6362 22.0 min\r\n"}
+,{"stream_name":"stdout","time":9715.46227949,"data":"epoch 3 step 1800 loss 0.6064 23.7 min\r\n"}
+,{"stream_name":"stdout","time":9806.561922145,"data":"epoch 3 step 1820 loss 0.6073 25.2 min\r\n"}
+,{"stream_name":"stdout","time":9900.233076,"data":"epoch 3 step 1840 loss 0.6221 26.7 min\r\n"}
+,{"stream_name":"stdout","time":9997.256660966,"data":"epoch 3 step 1860 loss 0.6298 28.3 min\r\n"}
+,{"stream_name":"stdout","time":10091.942667948,"data":"epoch 3 step 1880 loss 0.5649 29.9 min\r\n"}
+,{"stream_name":"stdout","time":10186.267157199,"data":"epoch 3 step 1900 loss 0.6741 31.5 min\r\n"}
+,{"stream_name":"stdout","time":10280.12107433,"data":"epoch 3 step 1920 loss 0.5778 33.1 min\r\n"}
+,{"stream_name":"stdout","time":10375.198733727,"data":"epoch 3 step 1940 loss 0.5989 34.6 min\r\n"}
+,{"stream_name":"stdout","time":10464.37022976,"data":"epoch 3 step 1960 loss 0.5706 36.1 min\r\n"}
+,{"stream_name":"stdout","time":10553.035629444,"data":"epoch 3 step 1980 loss 0.6055 37.6 min\r\n"}
+,{"stream_name":"stdout","time":10646.795968225,"data":"epoch 3 step 2000 loss 0.6537 39.2 min\r\n"}
+,{"stream_name":"stdout","time":10646.796028243,"data":"epoch 3 trained in 39.2 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":10917.161996131,"data":"epoch  3 loss 0.6253 val auroc 0.762 segF1@0.5 0.356 tIoU 0.441\r\n"}
+,{"stream_name":"stdout","time":11014.196274614,"data":"epoch 4 step 2020 loss 0.5290 1.6 min\r\n"}
+,{"stream_name":"stdout","time":11108.376612935,"data":"epoch 4 step 2040 loss 0.5434 3.2 min\r\n"}
+,{"stream_name":"stdout","time":11205.160481307,"data":"epoch 4 step 2060 loss 0.5796 4.8 min\r\n"}
+,{"stream_name":"stdout","time":11301.389090119,"data":"epoch 4 step 2080 loss 0.5890 6.4 min\r\n"}
+,{"stream_name":"stdout","time":11397.871007195,"data":"epoch 4 step 2100 loss 0.5613 8.0 min\r\n"}
+,{"stream_name":"stdout","time":11493.259412923,"data":"epoch 4 step 2120 loss 0.5661 9.6 min\r\n"}
+,{"stream_name":"stdout","time":11589.533539766,"data":"epoch 4 step 2140 loss 0.5459 11.2 min\r\n"}
+,{"stream_name":"stdout","time":11682.449411126,"data":"epoch 4 step 2160 loss 0.5630 12.8 min\r\n"}
+,{"stream_name":"stdout","time":11776.00403829,"data":"epoch 4 step 2180 loss 0.5294 14.3 min\r\n"}
+,{"stream_name":"stdout","time":11869.241891893,"data":"epoch 4 step 2200 loss 0.6381 15.9 min\r\n"}
+,{"stream_name":"stdout","time":11962.93385621,"data":"epoch 4 step 2220 loss 0.5870 17.4 min\r\n"}
+,{"stream_name":"stdout","time":12057.458333643,"data":"epoch 4 step 2240 loss 0.5425 19.0 min\r\n"}
+,{"stream_name":"stdout","time":12151.494402866,"data":"epoch 4 step 2260 loss 0.5697 20.6 min\r\n"}
+,{"stream_name":"stdout","time":12246.825836477,"data":"epoch 4 step 2280 loss 0.5645 22.2 min\r\n"}
+,{"stream_name":"stdout","time":12343.203356561,"data":"epoch 4 step 2300 loss 0.5393 23.8 min\r\n"}
+,{"stream_name":"stdout","time":12436.278433082,"data":"epoch 4 step 2320 loss 0.5377 25.3 min\r\n"}
+,{"stream_name":"stdout","time":12525.90149853,"data":"epoch 4 step 2340 loss 0.5415 26.8 min\r\n"}
+,{"stream_name":"stdout","time":12619.190515637,"data":"epoch 4 step 2360 loss 0.5924 28.4 min\r\n"}
+,{"stream_name":"stdout","time":12714.318402924,"data":"epoch 4 step 2380 loss 0.5901 30.0 min\r\n"}
+,{"stream_name":"stdout","time":12808.239927132,"data":"epoch 4 step 2400 loss 0.5751 31.5 min\r\n"}
+,{"stream_name":"stdout","time":12898.142265104,"data":"epoch 4 step 2420 loss 0.4952 33.0 min\r\n"}
+,{"stream_name":"stdout","time":12993.358726154,"data":"epoch 4 step 2440 loss 0.5770 34.6 min\r\n"}
+,{"stream_name":"stdout","time":13087.879185653,"data":"epoch 4 step 2460 loss 0.5087 36.2 min\r\n"}
+,{"stream_name":"stdout","time":13184.442443052,"data":"epoch 4 step 2480 loss 0.5506 37.8 min\r\n"}
+,{"stream_name":"stdout","time":13278.745132773,"data":"epoch 4 step 2500 loss 0.5756 39.4 min\r\n"}
+,{"stream_name":"stdout","time":13278.745173691,"data":"epoch 4 trained in 39.4 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":13550.691138645,"data":"epoch  4 loss 0.5597 val auroc 0.772 segF1@0.5 0.376 tIoU 0.443\r\n"}
+,{"stream_name":"stdout","time":13644.47038009,"data":"epoch 5 step 2520 loss 0.4793 1.6 min\r\n"}
+,{"stream_name":"stdout","time":13734.81150955,"data":"epoch 5 step 2540 loss 0.5184 3.1 min\r\n"}
+,{"stream_name":"stdout","time":13829.290422725,"data":"epoch 5 step 2560 loss 0.5536 4.6 min\r\n"}
+,{"stream_name":"stdout","time":13921.519630737,"data":"epoch 5 step 2580 loss 0.5473 6.2 min\r\n"}
+,{"stream_name":"stdout","time":14014.684556655,"data":"epoch 5 step 2600 loss 0.4976 7.7 min\r\n"}
+,{"stream_name":"stdout","time":14112.164413238,"data":"epoch 5 step 2620 loss 0.5513 9.4 min\r\n"}
+,{"stream_name":"stdout","time":14206.915814547,"data":"epoch 5 step 2640 loss 0.5042 10.9 min\r\n"}
+,{"stream_name":"stdout","time":14304.088465454,"data":"epoch 5 step 2660 loss 0.5435 12.6 min\r\n"}
+,{"stream_name":"stdout","time":14399.607011637,"data":"epoch 5 step 2680 loss 0.5145 14.1 min\r\n"}
+,{"stream_name":"stdout","time":14492.87339305,"data":"epoch 5 step 2700 loss 0.5343 15.7 min\r\n"}
+,{"stream_name":"stdout","time":14588.51836767,"data":"epoch 5 step 2720 loss 0.5652 17.3 min\r\n"}
+,{"stream_name":"stdout","time":14682.732396739,"data":"epoch 5 step 2740 loss 0.5170 18.9 min\r\n"}
+,{"stream_name":"stdout","time":14774.862569945,"data":"epoch 5 step 2760 loss 0.5504 20.4 min\r\n"}
+,{"stream_name":"stdout","time":14868.683291123,"data":"epoch 5 step 2780 loss 0.5165 22.0 min\r\n"}
+,{"stream_name":"stdout","time":14967.907174988,"data":"epoch 5 step 2800 loss 0.5099 23.6 min\r\n"}
+,{"stream_name":"stdout","time":15063.74781918,"data":"epoch 5 step 2820 loss 0.5232 25.2 min\r\n"}
+,{"stream_name":"stdout","time":15158.091570047,"data":"epoch 5 step 2840 loss 0.5247 26.8 min\r\n"}
+,{"stream_name":"stdout","time":15248.060775404,"data":"epoch 5 step 2860 loss 0.5376 28.3 min\r\n"}
+,{"stream_name":"stdout","time":15344.48022151,"data":"epoch 5 step 2880 loss 0.5553 29.9 min\r\n"}
+,{"stream_name":"stdout","time":15435.87454435,"data":"epoch 5 step 2900 loss 0.5148 31.4 min\r\n"}
+,{"stream_name":"stdout","time":15532.803407753,"data":"epoch 5 step 2920 loss 0.5291 33.0 min\r\n"}
+,{"stream_name":"stdout","time":15629.386285199,"data":"epoch 5 step 2940 loss 0.5294 34.6 min\r\n"}
+,{"stream_name":"stdout","time":15726.401548256,"data":"epoch 5 step 2960 loss 0.4919 36.3 min\r\n"}
+,{"stream_name":"stdout","time":15820.524163139,"data":"epoch 5 step 2980 loss 0.5078 37.8 min\r\n"}
+,{"stream_name":"stdout","time":15913.283984477,"data":"epoch 5 step 3000 loss 0.5017 39.4 min\r\n"}
+,{"stream_name":"stdout","time":15913.284029259,"data":"epoch 5 trained in 39.4 min, peak GPU memory 1.7 GB, torch.float16\r\n"}
+,{"stream_name":"stdout","time":16184.67830742,"data":"epoch  5 loss 0.5247 val auroc 0.773 segF1@0.5 0.377 tIoU 0.452\r\n"}
+,{"stream_name":"stdout","time":16455.803240892,"data":"scored val: 1692 clips\r\n"}
+,{"stream_name":"stdout","time":16731.577614439,"data":"scored test_id: 1699 clips\r\n"}
+,{"stream_name":"stdout","time":16892.244489001,"data":"scored test_ood_objects: 972 clips\r\n"}
+,{"stream_name":"stdout","time":17057.012623305,"data":"scored test_ood_env: 1016 clips\r\n"}
+,{"stream_name":"stdout","time":17220.231422959,"data":"scored test_ood_scenario: 877 clips\r\n"}
+,{"stream_name":"stdout","time":17355.307452436,"data":"scored test_ood_subtype: 817 clips\r\n"}
+,{"stream_name":"stdout","time":17461.33965907,"data":"scored test_renderer: 653 clips\r\n"}
+,{"stream_name":"stdout","time":17464.376089759,"data":"                           val   test_id  test_ood_objects  test_ood_env  test_ood_scenario  test_ood_subtype  test_renderer\r\n"}
+,{"stream_name":"stdout","time":17464.376131322,"data":"clips                 1692.000  1699.000           972.000      1016.000            877.000           817.000        653.000\r\n"}
+,{"stream_name":"stdout","time":17464.376137652,"data":"violating             1192.000  1199.000           672.000       716.000            577.000           517.000        458.000\r\n"}
+,{"stream_name":"stdout","time":17464.37614241,"data":"auroc                    0.773     0.785             0.792         0.787              0.771             0.697          0.766\r\n"}
+,{"stream_name":"stdout","time":17464.376146986,"data":"accuracy                 0.646     0.650             0.648         0.650              0.652             0.563          0.658\r\n"}
+,{"stream_name":"stdout","time":17464.376151938,"data":"pairwise_ranking_acc     0.794     0.806             0.784         0.806              0.752             0.692          0.814\r\n"}
+,{"stream_name":"stdout","time":17464.376156434,"data":"macro_f1_4class          0.591     0.609             0.601         0.613              0.471             0.393          0.598\r\n"}
+,{"stream_name":"stdout","time":17464.376161351,"data":"mean_tiou                0.482     0.477             0.458         0.484              0.525             0.509          0.466\r\n"}
+,{"stream_name":"stdout","time":17464.376166196,"data":"localised_fraction       0.960     0.963             0.946         0.971              0.946             0.940          0.963\r\n"}
+,{"stream_name":"stdout","time":17464.37618475,"data":"onset_mae_frames         6.925     6.719             7.099         7.217              7.079             8.582          7.240\r\n"}
+,{"stream_name":"stdout","time":17464.376188562,"data":"offset_mae_frames        9.689    10.112            10.186         9.696             11.467             8.399         10.898\r\n"}
+,{"stream_name":"stdout","time":17464.376192176,"data":"segment_f1@0.3           0.534     0.560             0.555         0.576              0.605             0.373          0.547\r\n"}
+,{"stream_name":"stdout","time":17464.376195744,"data":"segment_f1@0.5           0.382     0.408             0.384         0.414              0.446             0.310          0.389\r\n"}
+,{"stream_name":"stdout","time":17464.376199334,"data":"segment_f1@0.7           0.180     0.174             0.189         0.187              0.274             0.148          0.173\r\n"}
+,{"stream_name":"stdout","time":17470.111721965,"data":"[17128s rc=0]\r\n"}
+,{"stream_name":"stdout","time":17470.111767381,"data":"JOB7 lora8_last4 s0 TRAINING AND SCORING COMPLETE\r\n"}
+,{"stream_name":"stdout","time":17470.111772757,"data":"$ nvidia-smi --query-gpu=memory.used --format=csv,noheader\r\n"}
+,{"stream_name":"stdout","time":17470.162418198,"data":"0 MiB\r\n"}
+,{"stream_name":"stdout","time":17470.162461033,"data":"0 MiB\r\n"}
+,{"stream_name":"stdout","time":17470.162466745,"data":"[0s rc=0]\r\n"}
+,{"stream_name":"stdout","time":17470.162470819,"data":"JOB7 FULL DONE\r\n"}
+,{"stream_name":"stderr","time":17473.455791708,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17473.455837571,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17473.684910257,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17473.684958197,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17474.584578461,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":17474.687197429,"data":"[NbConvertApp] Writing 15324 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":17477.365255555,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17478.130985982,"data":"[NbConvertApp] Writing 284343 bytes to __results__.html\n"}
+]
