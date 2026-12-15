@@ -51,9 +51,8 @@ copied from older notes.
 |---|---|---|
 | Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
-| Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
 | Check that the private and public `m2_subset.pack` hold the same data (G7a) | Gourob | nothing |
-| Augmentation comparison table, 3 seeds (G7) | Gourob | G7a; A6 strength (Aman) before using seed 2 |
+| Augmentation comparison table, 3 seeds (G7) | Gourob | G7a (A6 used strength 1.0, so seed 2 is comparable) |
 | Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | nothing: releases `weights-m2_lora8_last4_aug_s0` and `_s1` are published |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
@@ -126,7 +125,8 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
   test files pass. Only data generation needs `pybullet`; training and evaluation do not.
 - RTX 5060 (Aman): A2 and A6 ran there (A6: 214 min, peak GPU 70 C); A3/A4 tools ran there too.
 - `results/m2_lora_aug_s2/run.json` predates the fix that records `augment` / `aug_strength` in `run.json`; PR #1 says it used
-  `--augment`; the strength (default 1.0) is not recorded, Aman to confirm. Runs from 14 December on record both.
+  `--augment`; the strength was 1.0 (the default; confirmed by Aman, the command had no `--aug-strength`), so it is comparable with
+  job 9 seeds 0 and 1. Runs from 14 December on record both in `run.json`.
 - Two copies of `m2_subset.pack`: G5 (augmented seed 0) and the three plain LoRA seeds read Gourob's private copy
   (`gourobg/physgen-m2-subset`, 3,535,698,361 bytes); M4 and 4-block seeds 1-2 read the public pack
   (`xdhrubo/purple-yak-teapot-x7q2`, 3,535,700,545 bytes, repacked 13 December). Clip counts per split and steps per epoch
