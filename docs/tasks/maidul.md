@@ -48,10 +48,7 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen-job9-lora4-aug-s1 output --out results/kaggle_job9_lora8_last4_aug_s1
 ```
 
-The run folder inside is `m2_lora8_last4_aug_s1/`; its `run.json` must show `"augment": true`. Commit the text results only.
-Then publish the weights as a GitHub release (CONTRIBUTING section 4), release name `weights-m2_lora8_last4_aug_s1`:
-Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
-The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
+The commands above are kept for reference; the release is published (see above).
 
 ## M5. Annotate the test videos as annotator 2
 
