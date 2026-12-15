@@ -38,6 +38,7 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done (augmented runs pending) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
 | Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783, renderer 0.761, ood_subtype 0.694 (same seed without augmentation: 0.781, 0.741, 0.688; one seed, not yet evidence); 214 min on RTX 5060, peak GPU 70 C |
 | Augmented LoRA-4 run, seed 0 (G5, job 9): `results/kaggle_job9_lora8_last4_aug_s0/` | done | 2,000 scenes, 6 epochs, best epoch 5, `augment: true`, strength 1.0; test_id AUROC 0.785, renderer 0.766, ood_subtype 0.697 (same seed without augmentation: 0.776, 0.741, 0.678); weights: release [weights-m2_lora8_last4_aug_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s0); 263 min on a Kaggle T4 |
+| Augmented LoRA-4 run, seed 1 (M4, job 9): `results/kaggle_job9_lora8_last4_aug_s1/` | done | `augment` true, strength 1.0, best epoch 5; test_id AUROC 0.784, renderer 0.765, ood_subtype 0.703 (same seed without augmentation: 0.779, 0.742, 0.678); audit and 2-seed comparison in its `audit.md`; weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1) |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done except Maidul's 4-block seed 0 | real clean-clip false alarms 0.27-0.39; AI AUROC 0.56-0.58 (frozen heads 0.565 +- 0.012, LoRA 0.570); frames.json not in git |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
@@ -47,13 +48,11 @@ Checked against the files on 14 December (after merging PR #1 and fetching Gouro
 
 | Item | Who | Blocked by |
 |---|---|---|
-| Augmented LoRA run, seed 1 (job 9; seed 0 done, G5) | Maidul (M4) | nothing: job files are on `main` |
 | Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
-| Augmentation comparison table, 3 seeds (G7) | Gourob | job 9 seed 1 merged (seed 0 done); A6 strength confirmed |
-| Publish job 9 weights as GitHub releases (4-block seeds 0-2 done: `weights-m2_unfreeze4_s{0,1,2}`; seed 0 done: `weights-m2_lora8_last4_aug_s0`) | Maidul (seed 1) | M4 |
-| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | seed 0: nothing (release `weights-m2_lora8_last4_aug_s0`); seed 1: its release |
+| Augmentation comparison table, 3 seeds (G7) | Gourob | nothing for seeds 0-1 (merged); A6 strength (Aman) before using seed 2 |
+| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | nothing: releases `weights-m2_lora8_last4_aug_s0` and `_s1` are published |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
 | Final evaluation (A9), thesis writing | all three | the rows above |

@@ -34,7 +34,12 @@ For seed 2 replace `s1` with `s2`.
 
 See G4 in [gourob.md](gourob.md): agree who collects which violation classes, and do not use sources used for training.
 
-## M4. Augmented LoRA run, seed 1 (job 9) — do this now
+## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
+
+Results: `results/kaggle_job9_lora8_last4_aug_s1/`; audit and comparison with plain LoRA and 4-block: its `audit.md`.
+`run.json` shows `"augment": true`, strength 1.0; best epoch 5. Weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1)
+(SHA-256 of both assets checked against the local files). Aman can score it for A6b:
+`gh release download weights-m2_lora8_last4_aug_s1 -D results/kaggle_job9_lora8_last4_aug_s1/m2_lora8_last4_aug_s1/`.
 
 ```bash
 git pull
