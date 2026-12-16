@@ -1,4 +1,41 @@
-# Pilot results (M1)
+# Results
+
+Text results of every run. Weights and prediction files are not in git (see [../docs/HANDOFF.md](../docs/HANDOFF.md), section 6).
+Each run folder holds `metrics.json` and `metrics.md` (per split and per breakdown) and `run.json` (settings and chosen
+thresholds). Summary tables are made with `python -m baseline.aggregate` (mean ± population std over seeds).
+
+## Summary files
+
+| File | Holds |
+|---|---|
+| `pilot_s8_summary.md` | M1 pilot, frozen encoder, stride 8 (3 seeds) and stride 16 (old PC), independent and pairwise heads. |
+| `pilot_ft_summary.md` | M1 pilot: frozen vs fine-tuned (last 4 blocks) encoder, 3 seeds. |
+| `m2_s8_summary.md` | M2, frozen encoder, stride 8, independent and pairwise heads, 3 seeds, full training set. |
+| `m2sub_s8_summary.md` | M2, frozen heads trained on the same 2,000 scenes as the fine-tuning runs, 3 seeds. |
+| `m2_sub_comparison.md` | Frozen vs LoRA vs 4-block fine-tuning, 2,000 scenes, 3 seeds, all splits and metrics. |
+| `m2_aug_comparison.md` | LoRA last 4 with and without appearance augmentation, 3 seeds each (G7). |
+| `m2_subset_pack_compare.md` | Check that the private and the public `m2_subset.pack` hold identical data (G7a). |
+| `m2_aug_probes.csv` | Shortcut probes P1-P6 on original and augmented frames (A5). |
+| `m2_aug_probes_check.csv` | Re-run of those probes by `tools/a5_aug_probes.py`, to check the committed values. |
+| `a4_before_summary.md`, `a4_before.csv` | "Before" figures on real (WISA) and AI-generated (Physion-Eval) video (A4); the CSV has the same numbers. |
+| `a6b_aug_summary.md`, `a6b_aug.csv` | Plain vs augmented LoRA runs scored on real and AI video (A6b); the CSV has the same numbers. |
+
+## Run folders
+
+| Folders | Holds |
+|---|---|
+| `pilot_head`, `pilot_head_pairwise` | M1 pilot, frozen encoder, stride 16, single run: independent and pairwise heads. |
+| `pilot_s8_head_s*`, `pilot_s8_pairwise_s*` | M1 pilot, frozen encoder, stride 8, seeds 0-2. |
+| `pilot_ft_u4`, `pilot_ft_u4_s1`, `pilot_ft_u4_s2` | M1 pilot, last 4 encoder blocks fine-tuned, seeds 0-2. |
+| `m2_s8_head_s*`, `m2_s8_pairwise_s*` | M2, frozen encoder, stride 8, full training set, seeds 0-2. |
+| `m2sub_s8_head_s*`, `m2sub_s8_pairwise_s*` | M2, frozen encoder, 2,000 training scenes, seeds 0-2. |
+| `kaggle_job7_*` | Job 7 on Kaggle (2,000 scenes): LoRA last 4 (`lora8_last4_s*`), 4-block (`unfreeze4_s*`), and a smoke test. |
+| `kaggle_job9_*` | Job 9 on Kaggle: LoRA last 4 with appearance augmentation, seeds 0 and 1. |
+| `m2_lora_aug_s2` | Augmented LoRA last 4, seed 2, run locally (A6). |
+| `score_real_*` | Scores of runs on the 295 held-out real WISA clips (`python -m baseline score`). |
+| `score_ai_*` | Scores of runs on the sampled Physion-Eval AI-generated clips. |
+
+## Pilot results (M1)
 
 Dataset: `docs/pilot/dataset_card.md`. 1,900 train scenes (4,934 pairs), 200 val, 200 test_id,
 150 per OOD split, 30 Blender scenes (`test_renderer`); free fall, ramp slide and billiards;
@@ -10,7 +47,7 @@ Model: frozen VideoMAE V2-Base (16-frame windows, stride 16, one feature per 2 f
 Full tables: `pilot_head/metrics.md` (cross-entropy only) and `pilot_head_pairwise/metrics.md`
 (+ ranking loss: violating clip above its c0 partner).
 
-## Main numbers (test_id)
+### Main numbers (test_id)
 
 | Metric | Independent | + pairwise loss |
 |---|---|---|
@@ -21,7 +58,7 @@ Full tables: `pilot_head/metrics.md` (cross-entropy only) and `pilot_head_pairwi
 | Onset error (frames, localised clips) | **7.2** | 8.3 |
 | Segment F1 @ IoU 0.3 / 0.5 / 0.7 | **0.475 / 0.379 / 0.168** | 0.468 / 0.291 / 0.142 |
 
-## Generalisation (AUROC / segment F1@0.5, independent head)
+### Generalisation (AUROC / segment F1@0.5, independent head)
 
 | Split | AUROC | Seg F1@0.5 |
 |---|---|---|
@@ -32,7 +69,7 @@ Full tables: `pilot_head/metrics.md` (cross-entropy only) and `pilot_head_pairwi
 | test_ood_objects (unseen shape family) | 0.640 | 0.241 |
 | test_ood_subtype (S1.5, S2.7 zero-shot) | 0.623 | 0.171 |
 
-## Observations
+### Observations
 
 - The task is learnable but far from solved with a frozen encoder: train AUROC 0.92-0.98 vs val
   0.72-0.74, and val stops improving around epoch 27-46. Fine-tuning the encoder (doc 10 ablation)
@@ -51,7 +88,7 @@ Full tables: `pilot_head/metrics.md` (cross-entropy only) and `pilot_head_pairwi
   probe (0.35 vs 0.25) stays above chance even within one scenario: violations add image change after the
   onset, which a crude statistic can pick up. See `docs/supervisor/03_shortcut_audit.md`.
 
-## Pilot at the doc's stride 8 (new PC, 3 seeds)
+### Pilot at the doc's stride 8 (new PC, 3 seeds)
 
 Same dataset regenerated from the same seeds on the RTX machine (`validate`: 0 errors; clip counts match the
 dataset card to within one clip per cell; shortcut probes unchanged, all at chance). Features at stride 8
@@ -74,7 +111,7 @@ Observations: stride 8 gives +4 AUROC for the independent head and +2 for the pa
 costs localisation (-8 points segment F1@0.5). The OOD ordering is unchanged (objects and zero-shot subtypes
 are hardest).
 
-## Encoder fine-tuning ablation (JOB2)
+### Encoder fine-tuning ablation (JOB2)
 
 Last 4 encoder blocks and the temporal head trained end to end, independent (cross-entropy) variant, 6 epochs,
 seeds 0, 1, 2 (best epoch 3, 4, 4, counting from 0), Kaggle T4, 3.7 to 4.3 h of training per seed. Files:
@@ -93,7 +130,7 @@ Mechanics (c2) improved little: class accuracy on test_id 0.35 frozen, 0.38 fine
 fine-tuned AUROC (0.688) is close to the frozen pairwise model (0.676), whose ranking accuracy is higher (0.757 against
 0.692).
 
-## Reproduce
+### Reproduce
 
 ```bash
 .venv/Scripts/python -m physgen generate --config configs/pilot.yaml --split train --num-scenes 1900 --out datasets/pilot
