@@ -63,7 +63,12 @@ Then publish the weights as a GitHub release (CONTRIBUTING section 4), release n
 Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
 The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
-## G7a. Check that the private and public `m2_subset.pack` hold the same data (before G7)
+## G7a. Check that the private and public `m2_subset.pack` hold the same data (before G7) — DONE (15 December)
+
+Result: `results/m2_subset_pack_compare.md`. All 199 members (95 shards, 95 manifests, 9 split/config files) have the
+same name, size and CRC-32 in both packs, so the data is identical. The 2,184-byte file size difference is zip header
+extra fields only. Runs on either pack can be mixed in G7. Script: `tools/compare_packs.py`, test
+`tests/test_compare_packs.py`.
 
 G5 and the plain LoRA seeds read your private copy (`gourobg/physgen-m2-subset`); M4 and 4-block seeds 1-2 read the public
 one (`xdhrubo/purple-yak-teapot-x7q2`). The file sizes differ (HANDOFF section 7). G7 mixes runs from both, so check first.
