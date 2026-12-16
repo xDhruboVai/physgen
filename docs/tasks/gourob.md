@@ -101,7 +101,7 @@ python -m baseline.aggregate --out results/m2_aug_comparison.md "LoRA last 4=res
 
 Write a short reading at the end of `docs/job7_m2_finetune.md`: does augmentation help on `test_renderer` and the OOD splits
 over three seeds (mean ± std), and does it cost anything on `test_id`? Say plainly if the difference is within one std.
-Before writing, check with Aman which `--aug-strength` seed 2 used; if it was not 1.0, seed 2 is not comparable: say so.
+Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so the three are comparable.
 
 ## G6. Annotate the test videos as annotator 1
 
