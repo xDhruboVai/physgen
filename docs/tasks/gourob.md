@@ -113,4 +113,4 @@ Protocol sections 2-5. Label without seeing Maidul's labels or any model output.
 
 ## Writing
 
-Data generator and dataset chapter. Sources: `README.md`, `docs/pilot/dataset_card.md`, the M2 `stats/` in `m2_extras.pack`.
+Data generator and dataset chapter. Sources: `docs/generator.md`, `docs/pilot/dataset_card.md`, the M2 `stats/` in `m2_extras.pack`.
