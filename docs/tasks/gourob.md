@@ -63,7 +63,12 @@ Then publish the weights as a GitHub release (CONTRIBUTING section 4), release n
 Aman downloads it from there to score it on real and AI video (A6b). PR: results text files + task file + HANDOFF row.
 The run should take about 4 h of training; if the log ends with `JOB7 PAUSED`, push it again (it starts over).
 
-## G7a. Check that the private and public `m2_subset.pack` hold the same data (before G7)
+## G7a. Check that the private and public `m2_subset.pack` hold the same data (before G7) — DONE (15 December)
+
+Result: `results/m2_subset_pack_compare.md`. All 199 members (95 shards, 95 manifests, 9 split/config files) have the
+same name, size and CRC-32 in both packs, so the data is identical. The 2,184-byte file size difference is zip header
+extra fields only. Runs on either pack can be mixed in G7. Script: `tools/compare_packs.py`, test
+`tests/test_compare_packs.py`.
 
 G5 and the plain LoRA seeds read your private copy (`gourobg/physgen-m2-subset`); M4 and 4-block seeds 1-2 read the public
 one (`xdhrubo/purple-yak-teapot-x7q2`). The file sizes differ (HANDOFF section 7). G7 mixes runs from both, so check first.
@@ -96,7 +101,7 @@ python -m baseline.aggregate --out results/m2_aug_comparison.md "LoRA last 4=res
 
 Write a short reading at the end of `docs/job7_m2_finetune.md`: does augmentation help on `test_renderer` and the OOD splits
 over three seeds (mean ± std), and does it cost anything on `test_id`? Say plainly if the difference is within one std.
-Before writing, check with Aman which `--aug-strength` seed 2 used; if it was not 1.0, seed 2 is not comparable: say so.
+Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so the three are comparable.
 
 ## G6. Annotate the test videos as annotator 1
 
