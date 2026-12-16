@@ -67,7 +67,7 @@ so fine-tuning does not fix that case. The frozen head on the same 2,000 scenes 
 ## Final comparison (3 seeds, 2,000 train scenes, 14 December 2026)
 
 Every model saw the same 2,000 train scenes (`--max-train-scenes 2000`, the first 2,000 scene seeds) and was scored on all of
-M2's val and test splits. Mean ± std over seeds 0-2. Full table with all metrics: `results/m2_sub_comparison.md`
+M2's val and test splits. Mean ± population std over seeds 0-2 (as `baseline.aggregate`). Full table with all metrics: `results/m2_sub_comparison.md`
 (`python -m baseline.aggregate`, command at the end of this section).
 
 | Run | Where | Folders |
@@ -124,33 +124,36 @@ python -m baseline.aggregate --out results/m2_sub_comparison.md "frozen independ
 
 Table: `results/m2_aug_comparison.md` (it lists which run read which pack). Plain LoRA last 4, seeds 0-2, against the same
 model trained with appearance augmentation (`--augment`, strength 1.0), seeds 0 (G5), 1 (M4) and 2 (A6). Same 2,000 scenes.
+Mean ± population std over seeds (as `baseline.aggregate`); "within one std" below means the larger of the two groups' stds.
+Changes are computed from the unrounded means.
 
 | split | AUROC plain | AUROC aug | change | Seg F1@0.5 plain | Seg F1@0.5 aug |
 |---|---|---|---|---|---|
 | test_id | 0.779 ± 0.002 | 0.784 ± 0.001 | +0.005 | 0.424 ± 0.018 | 0.420 ± 0.010 |
-| test_renderer | 0.741 ± 0.000 | 0.764 ± 0.002 | +0.023 | 0.378 ± 0.026 | 0.391 ± 0.003 |
+| test_renderer | 0.741 ± 0.000 | 0.764 ± 0.002 | +0.022 | 0.378 ± 0.026 | 0.391 ± 0.003 |
 | test_ood_subtype | 0.681 ± 0.005 | 0.698 ± 0.004 | +0.017 | 0.309 ± 0.015 | 0.295 ± 0.011 |
 | test_ood_env | 0.786 ± 0.008 | 0.792 ± 0.004 | +0.006 | 0.435 ± 0.016 | 0.423 ± 0.008 |
 | test_ood_objects | 0.794 ± 0.002 | 0.792 ± 0.005 | −0.002 | 0.401 ± 0.012 | 0.391 ± 0.006 |
-| test_ood_scenario | 0.760 ± 0.007 | 0.758 ± 0.009 | −0.002 | 0.448 ± 0.010 | 0.452 ± 0.015 |
+| test_ood_scenario | 0.760 ± 0.007 | 0.758 ± 0.009 | −0.001 | 0.448 ± 0.010 | 0.452 ± 0.015 |
 
 ### Reading
 
-1. **Augmentation helps on the Blender renderer.** AUROC 0.741 → 0.764 (+0.023), more than ten times the seed std of either
+1. **Augmentation helps on the Blender renderer.** AUROC 0.741 → 0.764 (+0.022), more than nine times the seed std of either
    group; every augmented seed (0.766, 0.765, 0.761) beats every plain seed (0.741-0.742). Ranking accuracy rises too (0.750 →
-   0.782, std 0.023). This is the appearance shift augmentation targets. It closes about 60 % of LoRA's raster-to-Blender gap
-   (0.038 → 0.020), not all of it.
+   0.782, std 0.023). This is the appearance shift augmentation targets. It closes about 45 % of LoRA's raster-to-Blender gap
+   (0.037 → 0.020), not all of it.
 2. **It also helps on unseen subtypes,** 0.681 → 0.698 (+0.017, about 3-4 std). Unexpected, since augmentation only changes
    appearance; a likely reading is that it stops the model leaning on look-based cues of the trained subtypes. It remains the
    weakest split.
 3. **No cost on test_id.** AUROC 0.779 → 0.784 (+0.005, small but above one std); 4-class F1 0.608 → 0.604, within one std.
-4. **Unseen environments, objects and scenarios: no clear change.** All AUROC differences (+0.006, −0.002, −0.002) are within one std.
-   4-class F1 is slightly lower on unseen objects (−0.014) and environments (−0.012), just over one std; with 3 seeds this is not
-   a firm effect.
+4. **Unseen environments, objects and scenarios: no clear AUROC change, some signs of a cost elsewhere.** All AUROC differences
+   (+0.006, −0.002, −0.001) are within one std. 4-class F1 is lower on unseen objects (−0.014), environments (−0.012) and
+   scenarios (−0.008), by 1.5 to 2.3 std, and ranking accuracy is lower on unseen scenarios (−0.019, 1.6 std). With 3 seeds
+   these are not firm effects.
 5. **Temporal localisation is unchanged.** Segment F1@0.5 differs by at most 0.014 on any split, inside one std everywhere. The
    drop seen for seed 0 alone (G5 audit) does not hold over three seeds.
 
 In short: appearance augmentation is worth keeping. It buys a clear gain on the renderer shift and on unseen subtypes at no
 cost on the training distribution. It does not carry over to real and AI video (A6b, `results/a6b_aug_summary.md`, same six
 runs): AI AUROC 0.574 ± 0.009 plain vs 0.570 ± 0.011 augmented, real clean clips flagged 0.412 vs 0.364, both within the seed
-spread. The synthetic renderer gap it closes is not the gap to real or generated video.
+spread (A6b's ± is the sample sd, n-1, so do not compare it directly with the population std above). The synthetic renderer gap it closes is not the gap to real or generated video.
