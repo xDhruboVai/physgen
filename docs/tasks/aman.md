@@ -72,8 +72,9 @@ improvement can be shown.
    P6 four-class value, is 0.2614 instead of 0.2645: the original took P6's byte sizes from the stored, unaugmented JPEGs;
    the rebuilt script re-encodes the augmented frames. Dhrubo may decide whether to keep the rebuilt script (done here) or
    add the original.
-2. Write down the `--aug-strength` used for A6 (`results/m2_lora_aug_s2`): its `run.json` predates the field. Gourob's G7
-   waits for this answer, so it is now the most urgent of your items.
+2. ~~Write down the `--aug-strength` used for A6~~ DONE: A6 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0. The command had
+   `--augment` and no `--aug-strength`, and the option's default has been 1.0 since the commit that added it (`eff8dfa`,
+   `baseline/__main__.py`). Its `run.json` predates the `augment` / `aug_strength` fields, so it does not show this.
 
 ```bash
 python tools/a5_aug_probes.py --root datasets/m2 --split train --max-clips 2000 --seed 0 --strength 1.0 --out results/m2_aug_probes_check.csv
@@ -89,6 +90,8 @@ clips before the onset still holds. Add a test, run the shortcut probes, add `ka
 ```bash
 python -m baseline finetune --root datasets/m2 --out results/m2_lora_aug_s2 --lora 8 --lora-blocks 4 --epochs 6 --max-train-scenes 2000 --seed 2 --augment
 ```
+
+Run with `--aug-strength` 1.0 (the default). The run was done in chunks of `--max-minutes 80` with `PHYSGEN_VRAM_GB=6.5`.
 
 Stop and resume with `--max-minutes 80` (exit code 3 means paused: run the same line again). Peak GPU memory of LoRA on a T4
 was 1.7 GB; speed on the 5060 is unmeasured.
