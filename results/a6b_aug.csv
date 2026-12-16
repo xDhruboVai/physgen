@@ -1,0 +1,7 @@
+setup,run,real_false_alarm,ai_false_alarm,ai_detection,ai_auroc
+LoRA last 4 (no augmentation),lora8_last4_s0,0.39322033898305087,0.496,0.606,0.570176
+LoRA last 4 (no augmentation),lora8_last4_s1,0.4101694915254237,0.374,0.446,0.56684
+LoRA last 4 (no augmentation),lora8_last4_s2,0.43389830508474575,0.446,0.582,0.584492
+LoRA last 4 + augmentation (strength 1.0),lora8_last4_aug_s0,0.4271186440677966,0.396,0.478,0.558408
+LoRA last 4 + augmentation (strength 1.0),lora8_last4_aug_s1,0.3423728813559322,0.252,0.362,0.5692840000000001
+LoRA last 4 + augmentation (strength 1.0),lora_aug_s2,0.3220338983050847,0.286,0.388,0.5809559999999999
