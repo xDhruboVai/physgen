@@ -43,6 +43,7 @@ copied from older notes.
 | Private vs public `m2_subset.pack` (G7a) | done | `results/m2_subset_pack_compare.md`: 199 of 199 members identical (name, size, CRC-32; 95 shards, 95 manifests, 9 split/config); the 2,184-byte size difference is zip header extra fields only, so runs on either pack can be compared |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
+| Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread; AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -51,7 +52,6 @@ copied from older notes.
 | Item | Who | Blocked by |
 |---|---|---|
 | Augmentation comparison table, 3 seeds (G7) | Gourob | nothing: G7a done (packs identical), A6 used strength 1.0 |
-| Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | nothing: releases `weights-m2_lora8_last4_aug_s0` and `_s1` are published |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
 | Final evaluation (A9), thesis writing | all three | the rows above |

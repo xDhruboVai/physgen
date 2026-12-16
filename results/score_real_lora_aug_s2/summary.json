@@ -1,0 +1,21 @@
+{
+ "run": "results\\m2_lora_aug_s2",
+ "model": "OpenGVLab/VideoMAEv2-Base",
+ "window": 16,
+ "stride": 8,
+ "tubelet": 2,
+ "thr_clip": 1.6976111507415776,
+ "thr_frame": 0.35000000000000003,
+ "videos": 295,
+ "failed": [],
+ "flagged": 0.3220338983050847,
+ "padded": 0,
+ "metrics": {
+  "all": {
+   "videos": 295,
+   "clean": 295,
+   "violating": 0,
+   "false_alarm_rate": 0.3220338983050847
+  }
+ }
+}
