@@ -64,7 +64,7 @@ ranges are in [physgen/violations.py](physgen/violations.py).
 
 | | M1 pilot | M2 |
 |---|---|---|
-| Scenes | 1,900 train, 200 val, 200 test_id, 150 per OOD split, 30 Blender (`test_renderer`) | 8,700 raster scenes, plus the Blender `test_renderer` split (195 scenes) |
+| Scenes | 1,900 train, 200 val, 200 test_id, 150 per OOD split, 30 Blender (`test_renderer`) | Seven raster splits, plus the Blender `test_renderer` split (195 scenes) |
 | Clips and pairs | 10,290 clips; the 1,900 train scenes give 4,934 pairs | 29,476 clips, 20,581 pairs, 0 validation errors |
 | Content | free fall, ramp slide, billiards; static camera; procedural primitives | includes moving cameras and YCB objects |
 | Documentation | [docs/pilot/dataset_card.md](docs/pilot/dataset_card.md) | [docs/m2_baselines.md](docs/m2_baselines.md), [docs/HANDOFF.md](docs/HANDOFF.md) |
@@ -137,8 +137,8 @@ violation-level results on real video exist yet. Source: [results/a4_before_summ
 
 ### Findings
 
-- Fine-tuning the encoder helps: test_id AUROC rises from 0.683 (frozen) to 0.779 (LoRA last 4) and 0.804 (4-block). The 4-block
-  model is better than LoRA, and LoRA better than frozen, on every split except unseen subtypes, where LoRA and 4-block are equal
+- Fine-tuning the encoder helps: test_id AUROC rises from 0.683 (frozen) to 0.779 (LoRA last 4) and 0.804 (4-block). On AUROC the
+  4-block model is better than LoRA, and LoRA better than frozen, on every split except unseen subtypes, where LoRA and 4-block are equal
   ([results/m2_sub_comparison.md](results/m2_sub_comparison.md), reading in [docs/job7_m2_finetune.md](docs/job7_m2_finetune.md)).
 - Unseen violation subtypes are the hardest case for every model (AUROC 0.632 frozen, 0.683 for 4-block)
   ([results/m2_sub_comparison.md](results/m2_sub_comparison.md)).
