@@ -85,9 +85,10 @@ If they differ only in members that are not training/val/test shards or manifest
 shard or manifest differs, list them and stop: G7 must not mix runs from the two packs without Dhrubo's decision.
 Hand in as its own PR.
 
-## G7. Augmentation comparison table (after G5 and M4 are merged)
+## G7. Augmentation comparison table (after G5 and M4 are merged) — DONE (16 December)
 
-Unblocked: G5 and M4 are merged, G7a is done (packs identical) and A6 used strength 1.0. The table must state which pack each run used (private or public `m2_subset.pack`).
+Done: `results/m2_aug_comparison.md` (with the pack each run read) and the reading at the end of `docs/job7_m2_finetune.md`.
+Augmentation raises AUROC on test_renderer (+0.023) and ood_subtype (+0.017), no cost on test_id; segment F1 unchanged.
 
 
 Three augmented LoRA seeds: s0 (yours), s1 (Maidul), s2 (Aman, `results/m2_lora_aug_s2`). Compare with the three plain LoRA
