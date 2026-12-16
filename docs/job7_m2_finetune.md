@@ -151,4 +151,6 @@ model trained with appearance augmentation (`--augment`, strength 1.0), seeds 0 
    drop seen for seed 0 alone (G5 audit) does not hold over three seeds.
 
 In short: appearance augmentation is worth keeping. It buys a clear gain on the renderer shift and on unseen subtypes at no
-cost on the training distribution. Whether this carries over to real and AI video is A6b.
+cost on the training distribution. It does not carry over to real and AI video (A6b, `results/a6b_aug_summary.md`, same six
+runs): AI AUROC 0.574 ± 0.009 plain vs 0.570 ± 0.011 augmented, real clean clips flagged 0.412 vs 0.364, both within the seed
+spread. The synthetic renderer gap it closes is not the gap to real or generated video.

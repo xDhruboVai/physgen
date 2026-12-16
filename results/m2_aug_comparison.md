@@ -10,9 +10,14 @@ Augmented runs use `--augment --aug-strength 1.0` (seed 2: the default, confirme
 | plain s2 | `results/kaggle_job7_lora8_last4_s2` | Kaggle T4 | private `gourobg/physgen-m2-subset` |
 | aug s0 (G5) | `results/kaggle_job9_lora8_last4_aug_s0` | Kaggle T4 | private `gourobg/physgen-m2-subset` |
 | aug s1 (M4) | `results/kaggle_job9_lora8_last4_aug_s1` | Kaggle T4 | public `xdhrubo/purple-yak-teapot-x7q2` |
-| aug s2 (A6) | `results/m2_lora_aug_s2` | RTX 5060 (Aman) | local `datasets/m2`; source pack not recorded (asked Aman) |
+| aug s2 (A6) | `results/m2_lora_aug_s2` | RTX 5060 (Aman) | full M2, `m2_full_xz.pack` from public `xdhrubo/purple-yak-teapot-x7q2` (Aman, 16 December) |
 
-The private and public packs hold identical data (`results/m2_subset_pack_compare.md`, G7a), so the Kaggle runs are comparable.
+The private and public `m2_subset.pack` hold identical data (`results/m2_subset_pack_compare.md`, G7a), so the Kaggle runs are
+comparable. A6 read the full M2 set; `finetune --max-train-scenes 2000` keeps the first 2,000 train scene seeds in sorted order,
+the same rule `kaggle/m2_pack.py` used to build the subset, and val and the test splits are complete in both (same clip counts:
+test_id 1,699, ood_objects 972, ood_env 1,016, ood_scenario 877, ood_subtype 817, renderer 653). So all six runs trained on the
+same 2,000 scenes and were scored on the same clips. A6's `run.json` does not record `max_train_scenes`; this rests on its
+command line (A5/A6 PR) and the code.
 
 Made with:
 
