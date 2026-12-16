@@ -1,6 +1,7 @@
 # Augmentation comparison: LoRA last 4 with and without appearance augmentation (G7)
 
-Three seeds each, same 2,000 training scenes, LoRA rank 8 on the last 4 encoder blocks, 6 epochs. Mean ± std over seeds.
+Three seeds each, same 2,000 training scenes, LoRA rank 8 on the last 4 encoder blocks, 6 epochs.
+Mean ± population std over seeds (as `baseline.aggregate`).
 Augmented runs use `--augment --aug-strength 1.0` (seed 2: the default, confirmed by Aman in the A5/A6 PR).
 
 | run | folder | where it ran | data |
