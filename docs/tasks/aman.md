@@ -119,6 +119,15 @@ Maidul's 4-block seed 0 for A4 is in `weights-m2_unfreeze4_s0` (see A4).
 
 Resolve Gourob's and Maidul's disagreements (protocol section 2), report Cohen's kappa and onset difference.
 
+The tool is ready (`tools/a7_adjudicate.py`, tested in `tests/test_a7_adjudicate.py`); it needs the two `labels.csv` files (G6 and M5).
+
+```bash
+python tools/a7_adjudicate.py compare labels_gourob.csv labels_maidul.csv --out results/a7
+# fill class / onset_frame / offset_frame in results/a7/disagreements.csv for every row and save it as results/a7/resolved.csv
+python tools/a7_adjudicate.py finalize labels_gourob.csv labels_maidul.csv --resolution results/a7/resolved.csv --out results/a7
+```
+
+`compare` writes `agreement.md` / `agreement.json` (Cohen's kappa for the class and for violation yes/no, mean absolute onset and offset difference, with a 6-frame tolerance) and `disagreements.csv`. `finalize` writes `final_labels.csv` and stops if a disagreement has no resolution or a clip was labelled by only one annotator. Resolve the disagreements blind to any model output.
 ## A8. Mix real clips into training (only if the supervisor allows it; needs new code)
 
 Do not simply label real clips "no violation": the model can learn "looks real = correct". Prefer using real clips without
