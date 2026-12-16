@@ -41,7 +41,7 @@ copied from older notes.
 | Augmented LoRA-4 run, seed 0 (G5, job 9): `results/kaggle_job9_lora8_last4_aug_s0/` | done | 2,000 scenes, 6 epochs, best epoch 5, `augment: true`, strength 1.0; test_id AUROC 0.785, renderer 0.766, ood_subtype 0.697 (same seed without augmentation: 0.776, 0.741, 0.678); weights: release [weights-m2_lora8_last4_aug_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s0); 263 min on a Kaggle T4 |
 | Augmented LoRA-4 run, seed 1 (M4, job 9): `results/kaggle_job9_lora8_last4_aug_s1/` | done | `augment` true, strength 1.0, best epoch 5; test_id AUROC 0.784, renderer 0.765, ood_subtype 0.703 (same seed without augmentation: 0.779, 0.742, 0.678); audit and 2-seed comparison in its `audit.md`; weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1) |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
-| "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done except Maidul's 4-block seed 0 | real clean-clip false alarms 0.27-0.39; AI AUROC 0.56-0.58 (frozen heads 0.565 +- 0.012, LoRA 0.570); frames.json not in git |
+| "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -49,7 +49,6 @@ copied from older notes.
 
 | Item | Who | Blocked by |
 |---|---|---|
-| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
 | Check that the private and public `m2_subset.pack` hold the same data (G7a) | Gourob | nothing |
