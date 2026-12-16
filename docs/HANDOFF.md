@@ -126,7 +126,7 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 - `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
   (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`. Settings of the committed file, confirmed by
   Aman: train split, 2,000 clips, seed 0, strength 1.0 (now the script's defaults). Run on the full `datasets/m2` it
-  reproduces 23 of the 24 values (every non-empty cell of the four metric columns) exactly (`results/m2_aug_probes_check.csv`); the augmented P6 four-class value is 0.2614
-  instead of 0.2645, because the original used the stored JPEG sizes for P6 and this script re-encodes the augmented frames.
+  reproduces 23 of the 24 values (every non-empty cell of the four metric columns) exactly
+  (`results/m2_aug_probes_check.csv`); the augmented P6 four-class value is 0.2614 instead of 0.2645, because the original used the stored JPEG sizes for P6 and this script re-encodes the augmented frames.
 
 Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).
