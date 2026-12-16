@@ -66,16 +66,18 @@ improvement can be shown.
 
 ## A5. Augmentation (needs new code) — DONE; two things only you can answer
 
-1. Your probe script was never committed. Dhrubo rebuilt it as `tools/a5_aug_probes.py` (same probes as `physgen audit`, run on
-   original and on augmented frames of the same clips). Tell us the settings you used (split, number of clips, seed,
-   strength), run it with them and check it gives the numbers in `results/m2_aug_probes.csv`. If it does not, commit your
-   original script instead.
+1. ~~Probe settings~~ DONE. The original script was never committed; Dhrubo rebuilt it as `tools/a5_aug_probes.py`. The settings
+   of `results/m2_aug_probes.csv` are: train split, 2,000 clips, seed 0 (also the augmentation seed, epoch 0), strength 1.0.
+   With them the script reproduces 13 of the 14 numbers exactly (`results/m2_aug_probes_check.csv`). The 14th, the augmented
+   P6 four-class value, is 0.2614 instead of 0.2645: the original took P6's byte sizes from the stored, unaugmented JPEGs;
+   the rebuilt script re-encodes the augmented frames. Dhrubo may decide whether to keep the rebuilt script (done here) or
+   add the original.
 2. ~~Write down the `--aug-strength` used for A6~~ DONE: A6 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0. The command had
    `--augment` and no `--aug-strength`, and the option's default has been 1.0 since the commit that added it (`eff8dfa`,
    `baseline/__main__.py`). Its `run.json` predates the `augment` / `aug_strength` fields, so it does not show this.
 
 ```bash
-python tools/a5_aug_probes.py --root datasets/m2 --split train --max-clips 4000 --seed 0 --strength 1.0 --out results/m2_aug_probes_check.csv
+python tools/a5_aug_probes.py --root datasets/m2 --split train --max-clips 2000 --seed 0 --strength 1.0 --out results/m2_aug_probes_check.csv
 ```
 
 Colour, blur, noise and compression augmentation in `baseline/finetune.py`, behind an option, **identical for the violating
