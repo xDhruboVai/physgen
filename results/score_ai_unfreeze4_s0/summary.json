@@ -1,0 +1,71 @@
+{
+ "run": "results\\kaggle_job7_unfreeze4_s0\\m2_unfreeze4_s0",
+ "model": "OpenGVLab/VideoMAEv2-Base",
+ "window": 16,
+ "stride": 8,
+ "tubelet": 2,
+ "thr_clip": 1.7807739925384527,
+ "thr_frame": 0.2,
+ "videos": 1000,
+ "failed": [],
+ "flagged": 0.485,
+ "padded": 0,
+ "metrics": {
+  "all": {
+   "videos": 1000,
+   "clean": 500,
+   "violating": 500,
+   "false_alarm_rate": 0.43,
+   "detection_rate": 0.54,
+   "class_accuracy": 0.31,
+   "auroc": 0.571368
+  },
+  "by_source": {
+   "Hailuo 2.3": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.47,
+    "detection_rate": 0.56,
+    "class_accuracy": 0.33,
+    "auroc": 0.5878000000000001
+   },
+   "Kling 2.5": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.36,
+    "detection_rate": 0.51,
+    "class_accuracy": 0.29,
+    "auroc": 0.5952
+   },
+   "Sora 2": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.51,
+    "detection_rate": 0.58,
+    "class_accuracy": 0.36,
+    "auroc": 0.5314
+   },
+   "Veo 3.1 Fast": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.44,
+    "detection_rate": 0.6,
+    "class_accuracy": 0.35,
+    "auroc": 0.6211000000000001
+   },
+   "Wan 2.2": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.37,
+    "detection_rate": 0.45,
+    "class_accuracy": 0.22,
+    "auroc": 0.5222
+   }
+  }
+ }
+}

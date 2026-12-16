@@ -1,13 +1,17 @@
 """A5: shortcut probes (P1-P6) on original frames vs. appearance-augmented frames -> results/m2_aug_probes.csv.
 
-Reconstruction of the script behind results/m2_aug_probes.csv (the original was never committed). Its exact settings
-(split, clip count, seed, strength) are ASSUMPTIONS to be confirmed by Aman; the defaults below are guesses.
+Reconstruction of the script behind results/m2_aug_probes.csv (the original was never committed). The settings of that
+run, confirmed by Aman (who ran it) and reproduced on 15 December: split train, 2,000 clips, seed 0 (sampling and
+augmentation seed), epoch 0, strength 1.0. These are the defaults below. With them this script reproduces 13 of the 14
+numbers exactly; the augmented P6 four-class value is 0.2614 here and 0.2645 in the committed file. The original took the
+P6 byte sizes of augmented clips from the stored (unaugmented) JPEGs; this script re-encodes the augmented frames, which
+is the more faithful measurement.
 
 Both columns use the SAME clips (scenes sampled once with default_rng(seed), as audit._features does). The augmented
 pass runs every clip through baseline.augment with the scene's parameters. P4, P5 and P5b do not look at pixels, so
 they are identical in both columns.
 
-python tools/a5_aug_probes.py --root /path/to/dataset [--split train] [--max-clips 4000] [--seed 0] [--strength 1.0]
+python tools/a5_aug_probes.py --root /path/to/dataset [--split train] [--max-clips 2000] [--seed 0] [--strength 1.0]
 """
 import argparse
 import os
@@ -52,8 +56,8 @@ def probe_rows(keep, F):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--root", required=True, help="dataset root (with manifest/ and shards/)")
-    ap.add_argument("--split", default=None, help="only manifest rows with this split (default: all clips)")
-    ap.add_argument("--max-clips", type=int, default=4000)
+    ap.add_argument("--split", default="train", help="only manifest rows with this split ('' = all clips)")
+    ap.add_argument("--max-clips", type=int, default=2000)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--strength", type=float, default=1.0)
     ap.add_argument("--epoch", type=int, default=0)

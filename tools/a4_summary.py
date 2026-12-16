@@ -33,17 +33,17 @@ if len(h) > 1:
 L += ["", "AI AUROC by generator:", "", "| Generator | " + " | ".join(tags) + " |", "|---|" + "---|" * len(tags)]
 for g in sorted(by[0]):
     L.append(f"| {g} | " + " | ".join(f"{b[g]['auroc']:.3f}" for b in by) + " |")
+rf = [x[1] for x in rows]
+au = [x[4] for x in rows]
+gen = {g: [b[g]["auroc"] for b in by] for g in by[0]}
 L += ["", "## Reading", "",
-      "- On clean real clips every run raises a false alarm on roughly a quarter to two fifths of clips. This is the "
-      "figure the augmentation and real-mixing work should bring down.",
-      "- On AI video, detection is close to chance (AUROC about 0.56 to 0.58). Only Veo 3.1 Fast is clearly above chance "
-      "(about 0.62 to 0.67); Sora 2 is near 0.5. The LoRA run is not better than the frozen heads here, even though it is "
-      "better on the synthetic splits.",
-      "- The seed spread in real false alarms is large (0.27 to 0.38 across three heads), so differences of a few points "
-      "between single runs mean little.",
-      "- Physion glitches are not our three classes, so class accuracy and localisation are not reported.",
-      "- Missing: Maidul's 4-block seed 0 run (no weights here). Score it with the same commands once its best.pt is "
-      "available, then rerun this script with its tag added."]
+      f"- On clean real clips the runs raise a false alarm on {min(rf):.2f} to {max(rf):.2f} of clips "
+      "(`Real false alarms` column). This is the figure the augmentation and real-mixing work should bring down.",
+      f"- On AI video the AUROC is {min(au):.3f} to {max(au):.3f}, close to chance (0.5). Per generator the best is "
+      f"{max(gen, key=lambda g: st.mean(gen[g]))} (mean {max(st.mean(v) for v in gen.values()):.3f}) and the worst is "
+      f"{min(gen, key=lambda g: st.mean(gen[g]))} (mean {min(st.mean(v) for v in gen.values()):.3f}).",
+      "- Seeds differ a lot in real false alarms (see the frozen-head rows), so a few points between single runs mean little.",
+      "- Physion glitches are not our three classes, so class accuracy and localisation are not reported."]
 open("results/a4_before_summary.md", "w", encoding="utf8").write("\n".join(L) + "\n")
 w = csv.writer(open("results/a4_before.csv", "w", newline=""))
 w.writerow(["run", "real_false_alarm", "ai_false_alarm", "ai_detection", "ai_auroc"])

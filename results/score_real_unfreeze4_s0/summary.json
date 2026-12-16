@@ -1,0 +1,21 @@
+{
+ "run": "results\\kaggle_job7_unfreeze4_s0\\m2_unfreeze4_s0",
+ "model": "OpenGVLab/VideoMAEv2-Base",
+ "window": 16,
+ "stride": 8,
+ "tubelet": 2,
+ "thr_clip": 1.7807739925384527,
+ "thr_frame": 0.2,
+ "videos": 295,
+ "failed": [],
+ "flagged": 0.4915254237288136,
+ "padded": 0,
+ "metrics": {
+  "all": {
+   "videos": 295,
+   "clean": 295,
+   "violating": 0,
+   "false_alarm_rate": 0.4915254237288136
+  }
+ }
+}
