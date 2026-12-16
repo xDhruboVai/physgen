@@ -41,14 +41,14 @@ for n, tags in GROUPS.items():
     for t in tags:
         d = data[t]
         L.append(f"| {t} | {d['real_false_alarm']:.3f} | {d['ai_false_alarm']:.3f} | {d['ai_detection']:.3f} | {d['ai_auroc']:.3f} |")
-L += ["", "Mean +- sd over 3 seeds:", "", "| Setup | Real false alarms | AI false alarms | AI detection | AI AUROC |", "|---|---|---|---|---|"]
+L += ["", "Mean +- sample sd (n-1) over 3 seeds:", "", "| Setup | Real false alarms | AI false alarms | AI detection | AI AUROC |", "|---|---|---|---|---|"]
 stats = {}
 for n, tags in GROUPS.items():
     stats[n] = {k: [data[t][k] for t in tags] for k in KEYS}
     L.append(f"| {n} | " + " | ".join(ms(stats[n][k]) for k in KEYS) + " |")
 a, b = names
-L += ["", "Difference (augmentation minus plain), and whether it is larger than the seed spread (sd of either group):", "",
-      "| Figure | Difference | Larger than both sds? |", "|---|---|---|"]
+L += ["", "Difference (augmentation minus plain), and whether it is larger than the seed spread (sample sd (n-1) of either group):", "",
+      "| Figure | Difference | Larger than both sample sds (n-1)? |", "|---|---|---|"]
 verdict = {}
 for k in KEYS:
     diff = st.mean(stats[b][k]) - st.mean(stats[a][k])
@@ -68,9 +68,9 @@ def word(k):
 L += ["", "## Reading", "",
       f"- Real clean clips flagged: {st.mean(stats[a]['real_false_alarm']):.3f} without and "
       f"{st.mean(stats[b]['real_false_alarm']):.3f} with augmentation (difference {verdict['real_false_alarm'][0]:+.3f}; "
-      f"{word('real_false_alarm')} than the seed spread).",
+      f"{word('real_false_alarm')} than the seed spread, sample sd (n-1)).",
       f"- AI AUROC: {st.mean(stats[a]['ai_auroc']):.3f} without and {st.mean(stats[b]['ai_auroc']):.3f} with augmentation "
-      f"(difference {verdict['ai_auroc'][0]:+.3f}; {word('ai_auroc')} than the seed spread). AUROC does not depend on the "
+      f"(difference {verdict['ai_auroc'][0]:+.3f}; {word('ai_auroc')} than the seed spread, sample sd (n-1)). AUROC does not depend on the "
       "threshold, so it is the fairer figure for detection.",
       f"- AI false alarms ({verdict['ai_false_alarm'][0]:+.3f}) and AI detection ({verdict['ai_detection'][0]:+.3f}) move in "
       "the same direction, which is what a change of the effective threshold does; they do not show a better or worse "

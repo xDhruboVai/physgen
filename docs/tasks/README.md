@@ -1,6 +1,6 @@
 # Who does what, and in which order
 
-Status on 15 December 2026: stages 1-2 done except collecting test videos; stage 3: all augmented runs done (PRs #2-#4 merged), G7 and A6b open (G7a done). All work comes in as PRs.
+Status on 16 December 2026: all augmented runs done; A4, A5 (probe settings), A6, A6b and G7a done (PRs #6-#10 merged). G7 is the open item of stage 3. Next: collecting and annotating test videos (G4/M3, G6/M5, A7). A8 waits for the supervisor. All work comes in as PRs.
 
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|

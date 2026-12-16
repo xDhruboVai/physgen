@@ -71,7 +71,7 @@ extra fields only. Runs on either pack can be mixed in G7. Script: `tools/compar
 `tests/test_compare_packs.py`.
 
 G5 and the plain LoRA seeds read your private copy (`gourobg/physgen-m2-subset`); M4 and 4-block seeds 1-2 read the public
-one (`xdhrubo/purple-yak-teapot-x7q2`). The file sizes differ (HANDOFF section 7). G7 mixes runs from both, so check first.
+one (`xdhrubo/purple-yak-teapot-x7q2`). The file sizes differ (HANDOFF section 2, G7a row). G7 mixes runs from both, so check first.
 
 1. Make a Kaggle notebook **without GPU** (CPU only; no training). Attach both datasets.
 2. Open each `m2_subset.pack` with Python's `zipfile` (it is a zip). Reading the central directory is enough; do not extract.
@@ -87,7 +87,7 @@ Hand in as its own PR.
 
 ## G7. Augmentation comparison table (after G5 and M4 are merged)
 
-Starts after G7a's PR is merged. The table must state which pack each run used (private or public `m2_subset.pack`).
+Unblocked: G5 and M4 are merged, G7a is done (packs identical) and A6 used strength 1.0. The table must state which pack each run used (private or public `m2_subset.pack`).
 
 
 Three augmented LoRA seeds: s0 (yours), s1 (Maidul), s2 (Aman, `results/m2_lora_aug_s2`). Compare with the three plain LoRA
@@ -101,7 +101,9 @@ python -m baseline.aggregate --out results/m2_aug_comparison.md "LoRA last 4=res
 
 Write a short reading at the end of `docs/job7_m2_finetune.md`: does augmentation help on `test_renderer` and the OOD splits
 over three seeds (mean ± std), and does it cost anything on `test_id`? Say plainly if the difference is within one std.
-Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so the three are comparable.
+Report mean ± population std, as `baseline.aggregate` does (same as `results/m2_sub_comparison.md`), and say so in the table
+caption. A6b (`results/a6b_aug_summary.md`) uses the sample sd (n-1), so do not compare its ± with G7's directly.
+Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so all three augmented seeds are comparable.
 
 ## G6. Annotate the test videos as annotator 1
 

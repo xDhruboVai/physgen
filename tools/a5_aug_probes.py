@@ -2,8 +2,8 @@
 
 Reconstruction of the script behind results/m2_aug_probes.csv (the original was never committed). The settings of that
 run, confirmed by Aman (who ran it) and reproduced on 15 December: split train, 2,000 clips, seed 0 (sampling and
-augmentation seed), epoch 0, strength 1.0. These are the defaults below. With them this script reproduces 13 of the 14
-numbers exactly; the augmented P6 four-class value is 0.2614 here and 0.2645 in the committed file. The original took the
+augmentation seed), epoch 0, strength 1.0. These are the defaults below. With them this script reproduces 23 of the 24
+values (every non-empty cell of the four metric columns) exactly; the augmented P6 four-class value is 0.2614 here and 0.2645 in the committed file. The original took the
 P6 byte sizes of augmented clips from the stored (unaugmented) JPEGs; this script re-encodes the augmented frames, which
 is the more faithful measurement.
 

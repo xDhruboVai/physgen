@@ -70,8 +70,8 @@ improvement can be shown.
 
 1. ~~Probe settings~~ DONE. The original script was never committed; Dhrubo rebuilt it as `tools/a5_aug_probes.py`. The settings
    of `results/m2_aug_probes.csv` are: train split, 2,000 clips, seed 0 (also the augmentation seed, epoch 0), strength 1.0.
-   With them the script reproduces 13 of the 14 numbers exactly (`results/m2_aug_probes_check.csv`). The 14th, the augmented
-   P6 four-class value, is 0.2614 instead of 0.2645: the original took P6's byte sizes from the stored, unaugmented JPEGs;
+   With them the script reproduces 23 of the 24 values (every non-empty cell of the four metric columns) exactly
+   (`results/m2_aug_probes_check.csv`). The 24th, the augmented P6 four-class value, is 0.2614 instead of 0.2645: the original took P6's byte sizes from the stored, unaugmented JPEGs;
    the rebuilt script re-encodes the augmented frames. Dhrubo may decide whether to keep the rebuilt script (done here) or
    add the original.
 2. ~~Write down the `--aug-strength` used for A6~~ DONE: A6 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0. The command had
@@ -100,7 +100,7 @@ was 1.7 GB; speed on the 5060 is unmeasured.
 
 ## A6b. Score the augmented runs on real and AI video — DONE
 
-Result: `results/a6b_aug_summary.md` (table and reading), `results/a6b_aug.csv`; per-run figures in `results/score_{real,ai}_<run>/summary.json`. Plain LoRA vs LoRA + augmentation, 3 seeds each: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570; neither difference is larger than the seed spread. Made with `tools/a6b_summary.py`.
+Result: `results/a6b_aug_summary.md` (table and reading), `results/a6b_aug.csv`; per-run figures in `results/score_{real,ai}_<run>/summary.json`. Plain LoRA vs LoRA + augmentation, 3 seeds each: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570; neither difference is larger than the seed spread (sample sd, n-1). Made with `tools/a6b_summary.py`.
 
 Job 9 seeds 0 and 1 are merged and their weights are published:
 

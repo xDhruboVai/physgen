@@ -1,4 +1,4 @@
-# Handoff: start here (updated 15 December 2026)
+# Handoff: start here (updated 16 December 2026)
 
 For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -23,8 +23,7 @@ with a small temporal head (`baseline/`). The goal is that it also works on real
 
 ## 2. What is done
 
-Checked against the files on 15 December (after merging PRs #2-#4: 4-block weights releases, augmented seeds 0 and 1), not
-copied from older notes.
+Checked against the files on 16 December (after merging PRs #6-#10), not copied from older notes.
 
 | Item | State | Evidence |
 |---|---|---|
@@ -37,13 +36,13 @@ copied from older notes.
 | Frozen heads on the same 2,000 scenes (A2), 3 seeds, independent and pairwise | done | `results/m2sub_s8_summary.md`; test_id AUROC 0.683 / 0.702 |
 | Fine-tuning comparison (G3): frozen vs LoRA vs 4-block, 3 seeds, same 2,000 scenes | done | `results/m2_sub_comparison.md`, reading in `docs/job7_m2_finetune.md` (end): 4-block > LoRA > frozen on every split except unseen subtypes (LoRA = 4-block) |
 | Appearance augmentation code (A5): `baseline/augment.py`, `--augment`, `kaggle/job9*.py` | done; augmented runs done (seeds 0 and 1 on Kaggle, seed 2 locally) | `tests/test_augment.py`; probes unchanged by augmentation, `results/m2_aug_probes.csv` |
-| Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783, renderer 0.761, ood_subtype 0.694 (same seed without augmentation: 0.781, 0.741, 0.688; one seed, not yet evidence); 214 min on RTX 5060, peak GPU 70 C |
+| Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4, `--augment`, strength 1.0 (the default; the command had no `--aug-strength`; this `run.json` predates the fields that record it), so comparable with job 9 seeds 0 and 1; test_id AUROC 0.783, renderer 0.761, ood_subtype 0.694 (same seed without augmentation: 0.781, 0.741, 0.688; one seed, not yet evidence); 214 min on RTX 5060, peak GPU 70 C |
 | Augmented LoRA-4 run, seed 0 (G5, job 9): `results/kaggle_job9_lora8_last4_aug_s0/` | done | 2,000 scenes, 6 epochs, best epoch 5, `augment: true`, strength 1.0; test_id AUROC 0.785, renderer 0.766, ood_subtype 0.697 (same seed without augmentation: 0.776, 0.741, 0.678); weights: release [weights-m2_lora8_last4_aug_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s0); 263 min on a Kaggle T4 |
 | Augmented LoRA-4 run, seed 1 (M4, job 9): `results/kaggle_job9_lora8_last4_aug_s1/` | done | `augment` true, strength 1.0, best epoch 5; test_id AUROC 0.784, renderer 0.765, ood_subtype 0.703 (same seed without augmentation: 0.779, 0.742, 0.678); audit and 2-seed comparison in its `audit.md`; weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1) |
-| Private vs public `m2_subset.pack` (G7a) | done | `results/m2_subset_pack_compare.md`: 199 of 199 members identical (name, size, CRC-32; 95 shards, 95 manifests, 9 split/config); the 2,184-byte size difference is zip header extra fields only, so runs on either pack can be compared |
+| Private vs public `m2_subset.pack` (G7a): `tools/compare_packs.py` | done | `results/m2_subset_pack_compare.md`: 199 of 199 members identical (name, size, CRC-32; 95 shards, 95 manifests, 9 split/config); the 2,184-byte size difference is zip header extra fields only, so runs on either pack can be compared. G5 and the three plain LoRA seeds read Gourob's private copy (`gourobg/physgen-m2-subset`, 3,535,698,361 bytes); M4 and 4-block seeds 1-2 read the public pack (`xdhrubo/purple-yak-teapot-x7q2`, 3,535,700,545 bytes, repacked 13 December) |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
-| Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread; AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
+| Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread (sample sd, n-1); AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -122,20 +121,12 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 - `tests/test_pipeline.py`: 5 pass, 3 could not run on the machine used (no `pybullet` for Python 3.13 on Windows). The other
   test files pass. Only data generation needs `pybullet`; training and evaluation do not.
 - RTX 5060 (Aman): A2 and A6 ran there (A6: 214 min, peak GPU 70 C); A3/A4 tools ran there too.
-- `results/m2_lora_aug_s2/run.json` predates the fix that records `augment` / `aug_strength` in `run.json`; PR #1 says it used
-  `--augment`; the strength was 1.0 (the default; confirmed by Aman, the command had no `--aug-strength`), so it is comparable with
-  job 9 seeds 0 and 1. Runs from 14 December on record both in `run.json`.
-- Two copies of `m2_subset.pack`: G5 (augmented seed 0) and the three plain LoRA seeds read Gourob's private copy
-  (`gourobg/physgen-m2-subset`, 3,535,698,361 bytes); M4 and 4-block seeds 1-2 read the public pack
-  (`xdhrubo/purple-yak-teapot-x7q2`, 3,535,700,545 bytes, repacked 13 December). Clip counts per split and steps per epoch
-  match. G7a (15 December) compared them member by member: all 199 members have the same name, size and CRC-32, and the
-  2,184 bytes are zip header extra fields only (`results/m2_subset_pack_compare.md`). The data is identical.
 - The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
   the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
 - `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
   (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`. Settings of the committed file, confirmed by
   Aman: train split, 2,000 clips, seed 0, strength 1.0 (now the script's defaults). Run on the full `datasets/m2` it
-  reproduces 13 of the 14 numbers exactly (`results/m2_aug_probes_check.csv`); the augmented P6 four-class value is 0.2614
+  reproduces 23 of the 24 values (every non-empty cell of the four metric columns) exactly (`results/m2_aug_probes_check.csv`); the augmented P6 four-class value is 0.2614
   instead of 0.2645, because the original used the stored JPEG sizes for P6 and this script re-encodes the augmented frames.
 
 Older notes (history, measurements, pitfalls) are in [docs/archive/](archive/).
