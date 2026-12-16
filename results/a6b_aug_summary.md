@@ -11,16 +11,16 @@ Scored with `python -m baseline score` (thresholds from synthetic validation, st
 | lora8_last4_aug_s1 | 0.342 | 0.252 | 0.362 | 0.569 |
 | lora_aug_s2 | 0.322 | 0.286 | 0.388 | 0.581 |
 
-Mean +- sd over 3 seeds:
+Mean +- sample sd (n-1) over 3 seeds:
 
 | Setup | Real false alarms | AI false alarms | AI detection | AI AUROC |
 |---|---|---|---|---|
 | LoRA last 4 (no augmentation) | 0.412 +- 0.020 | 0.439 +- 0.061 | 0.545 +- 0.086 | 0.574 +- 0.009 |
 | LoRA last 4 + augmentation (strength 1.0) | 0.364 +- 0.056 | 0.311 +- 0.075 | 0.409 +- 0.061 | 0.570 +- 0.011 |
 
-Difference (augmentation minus plain), and whether it is larger than the seed spread (sd of either group):
+Difference (augmentation minus plain), and whether it is larger than the seed spread (sample sd (n-1) of either group):
 
-| Figure | Difference | Larger than both sds? |
+| Figure | Difference | Larger than both sample sds (n-1)? |
 |---|---|---|
 | real_false_alarm | -0.049 | no |
 | ai_false_alarm | -0.127 | yes |
@@ -39,8 +39,8 @@ AI AUROC by generator, mean over 3 seeds:
 
 ## Reading
 
-- Real clean clips flagged: 0.412 without and 0.364 with augmentation (difference -0.049; not larger than the seed spread).
-- AI AUROC: 0.574 without and 0.570 with augmentation (difference -0.004; not larger than the seed spread). AUROC does not depend on the threshold, so it is the fairer figure for detection.
+- Real clean clips flagged: 0.412 without and 0.364 with augmentation (difference -0.049; not larger than the seed spread, sample sd (n-1)).
+- AI AUROC: 0.574 without and 0.570 with augmentation (difference -0.004; not larger than the seed spread, sample sd (n-1)). AUROC does not depend on the threshold, so it is the fairer figure for detection.
 - AI false alarms (-0.127) and AI detection (-0.135) move in the same direction, which is what a change of the effective threshold does; they do not show a better or worse detector on their own.
 - Three seeds per setup and one training subset (2,000 scenes): the differences are indications, not proof.
 - The augmented seeds 0 and 1 were trained on Kaggle (`results/kaggle_job9_*`), seed 2 locally (`results/m2_lora_aug_s2`); the plain runs were trained on Kaggle (`results/kaggle_job7_lora8_last4_s?`).

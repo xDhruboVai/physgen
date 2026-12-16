@@ -1,6 +1,6 @@
 # Who does what, and in which order
 
-Status on 16 December 2026: stages 1-2 done except collecting test videos; stage 3 done (augmented runs, G7a, G7, A6b). All work comes in as PRs.
+Status on 16 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). Next: collecting and annotating test videos (G4/M3, G6/M5, A7). A8 waits for the supervisor. All work comes in as PRs.
 
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|

@@ -96,3 +96,20 @@ def test_not_up_to_date(repo):
     g(repo, "checkout", "-q", "feat")
     f, _ = fails(repo)
     assert any("up to date" in n for n in f)
+
+
+def warns(repo):
+    rep = check_pr.run_checks(repo, "main")
+    return [n for lvl, n, _ in rep.items if lvl == "WARN"]
+
+
+def test_result_without_producer_warns(repo):
+    commit(repo, {"results/new_table.csv": "a,b\n1,2\n"})
+    assert any("producing script" in n for n in warns(repo))
+
+
+def test_result_named_in_modified_doc(repo):
+    # README.md exists on main; the branch only modifies it, naming the new result file
+    commit(repo, {"results/new_table.csv": "a,b\n1,2\n",
+                  "README.md": "hi\npython tools/x.py --out results/new_table.csv\n"})
+    assert not any("producing script" in n for n in warns(repo))

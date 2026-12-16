@@ -111,13 +111,14 @@ def check_results_layout(rep, root, files, base_ref):
         rep.add("PASS", "results run folders (none added)")
 
 
-def check_result_producers(rep, root, added):
+def check_result_producers(rep, root, added, changed=None):
+    # added: new files (the result files to check); changed: added + modified files, whose .py/.md text is searched
     tops = [f for f in added if Path(f).parent.as_posix() == "results" and Path(f).suffix in (".csv", ".md")
             and Path(f).name.lower() != "readme.md"]
     if not tops:
         return
     texts = []
-    for f in added:
+    for f in (changed if changed is not None else added):
         if f.endswith((".py", ".md")) and not f.startswith("results/"):
             b = read_blob(root, f)
             if b:
@@ -219,7 +220,7 @@ def run_checks(root, base, tests=False):
 
     # 6. results layout
     check_results_layout(rep, root, set(changed), base)
-    check_result_producers(rep, root, added)
+    check_result_producers(rep, root, added, changed)
 
     # 7. py_compile
     broken = []
