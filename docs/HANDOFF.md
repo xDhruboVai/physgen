@@ -40,6 +40,7 @@ copied from older notes.
 | Augmented LoRA-4 run, seed 2 (A6): `results/m2_lora_aug_s2/` | done | 2,000 scenes, 6 epochs, best epoch 4; test_id AUROC 0.783, renderer 0.761, ood_subtype 0.694 (same seed without augmentation: 0.781, 0.741, 0.688; one seed, not yet evidence); 214 min on RTX 5060, peak GPU 70 C |
 | Augmented LoRA-4 run, seed 0 (G5, job 9): `results/kaggle_job9_lora8_last4_aug_s0/` | done | 2,000 scenes, 6 epochs, best epoch 5, `augment: true`, strength 1.0; test_id AUROC 0.785, renderer 0.766, ood_subtype 0.697 (same seed without augmentation: 0.776, 0.741, 0.678); weights: release [weights-m2_lora8_last4_aug_s0](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s0); 263 min on a Kaggle T4 |
 | Augmented LoRA-4 run, seed 1 (M4, job 9): `results/kaggle_job9_lora8_last4_aug_s1/` | done | `augment` true, strength 1.0, best epoch 5; test_id AUROC 0.784, renderer 0.765, ood_subtype 0.703 (same seed without augmentation: 0.779, 0.742, 0.678); audit and 2-seed comparison in its `audit.md`; weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1) |
+| Private vs public `m2_subset.pack` (G7a) | done | `results/m2_subset_pack_compare.md`: 199 of 199 members identical (name, size, CRC-32; 95 shards, 95 manifests, 9 split/config); the 2,184-byte size difference is zip header extra fields only, so runs on either pack can be compared |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done except Maidul's 4-block seed 0 | real clean-clip false alarms 0.27-0.39; AI AUROC 0.56-0.58 (frozen heads 0.565 +- 0.012, LoRA 0.570); frames.json not in git |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
@@ -52,8 +53,7 @@ copied from older notes.
 | Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Confirm the settings of `results/m2_aug_probes.csv` (split, clip count, seed, strength) so `tools/a5_aug_probes.py` reproduces it, or commit the original script | Aman | nothing |
 | Say which `--aug-strength` A6 (`results/m2_lora_aug_s2`) used; it is not recorded anywhere | Aman | nothing |
-| Check that the private and public `m2_subset.pack` hold the same data (G7a) | Gourob | nothing |
-| Augmentation comparison table, 3 seeds (G7) | Gourob | G7a; A6 strength (Aman) before using seed 2 |
+| Augmentation comparison table, 3 seeds (G7) | Gourob | A6 strength (Aman) before using seed 2 (G7a done: packs identical) |
 | Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | nothing: releases `weights-m2_lora8_last4_aug_s0` and `_s1` are published |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
 | Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
@@ -130,8 +130,8 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
 - Two copies of `m2_subset.pack`: G5 (augmented seed 0) and the three plain LoRA seeds read Gourob's private copy
   (`gourobg/physgen-m2-subset`, 3,535,698,361 bytes); M4 and 4-block seeds 1-2 read the public pack
   (`xdhrubo/purple-yak-teapot-x7q2`, 3,535,700,545 bytes, repacked 13 December). Clip counts per split and steps per epoch
-  match, but member-by-member contents were never compared (`results/kaggle_job9_lora8_last4_aug_s0/audit.md`, section
-  "Input data"). Comparisons that mix runs from the two packs assume they hold the same clips; G7a checks this.
+  match. G7a (15 December) compared them member by member: all 199 members have the same name, size and CRC-32, and the
+  2,184 bytes are zip header extra fields only (`results/m2_subset_pack_compare.md`). The data is identical.
 - The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
   the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
 - `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
