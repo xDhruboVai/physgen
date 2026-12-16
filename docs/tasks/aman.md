@@ -49,7 +49,9 @@ Run this on the restored full `datasets/m2` (not the subset root). Push the text
 - Split the real clips into a training part and a held-out test part **before** anything trains on them. Write down which
   clips are used and excluded.
 
-## A4. "Before" figures (no changes to the models) — DONE except Maidul's 4-block seed 0 (unblocked)
+## A4. "Before" figures (no changes to the models) — DONE
+
+Result: `results/a4_before_summary.md` (table), `results/score_{real,ai}_<run>/` (`summary.json`, `scores.csv`). Maidul's 4-block seed 0 is the last row: real false alarms 0.492, AI AUROC 0.571 (`results/score_*_unfreeze4_s0/summary.json`). Folders were built with `tools/a4_prepare_eval.py`; the table with `tools/a4_summary.py`.
 
 Maidul's 4-block seed 0 weights are in release `weights-m2_unfreeze4_s0`:
 `gh release download weights-m2_unfreeze4_s0 -D results/kaggle_job7_unfreeze4_s0/m2_unfreeze4_s0/`. Score it like the rows

@@ -42,7 +42,7 @@ copied from older notes.
 | Augmented LoRA-4 run, seed 1 (M4, job 9): `results/kaggle_job9_lora8_last4_aug_s1/` | done | `augment` true, strength 1.0, best epoch 5; test_id AUROC 0.784, renderer 0.765, ood_subtype 0.703 (same seed without augmentation: 0.779, 0.742, 0.678); audit and 2-seed comparison in its `audit.md`; weights: release [weights-m2_lora8_last4_aug_s1](https://github.com/xDhruboVai/physgen/releases/tag/weights-m2_lora8_last4_aug_s1) |
 | Private vs public `m2_subset.pack` (G7a) | done | `results/m2_subset_pack_compare.md`: 199 of 199 members identical (name, size, CRC-32; 95 shards, 95 manifests, 9 split/config); the 2,184-byte size difference is zip header extra fields only, so runs on either pack can be compared |
 | Real and AI video (A3): `tools/a3_real_select.py`, `docs/a3/` | done | 1,000 real WISA clips (705 train / 295 test, split by name hash before training); Physion-Eval 9,569 AI clips downloaded, test only; 1,499 Physion source videos excluded; clips and zip not in git |
-| "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done except Maidul's 4-block seed 0 | real clean-clip false alarms 0.27-0.39; AI AUROC 0.56-0.58 (frozen heads 0.565 +- 0.012, LoRA 0.570); frames.json not in git |
+| "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
 
@@ -50,7 +50,6 @@ copied from older notes.
 
 | Item | Who | Blocked by |
 |---|---|---|
-| Score Maidul's 4-block seed 0 on real and AI video (last missing row of A4) | Aman | nothing: release `weights-m2_unfreeze4_s0` is published |
 | Augmentation comparison table, 3 seeds (G7) | Gourob | nothing: G7a done (packs identical), A6 used strength 1.0 |
 | Score the augmented runs on real and AI video ("after" figures for augmentation) | Aman | nothing: releases `weights-m2_lora8_last4_aug_s0` and `_s1` are published |
 | Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
