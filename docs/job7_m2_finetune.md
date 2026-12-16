@@ -147,8 +147,8 @@ Changes are computed from the unrounded means.
    weakest split.
 3. **No cost on test_id.** AUROC 0.779 → 0.784 (+0.005, small but above one std); 4-class F1 0.608 → 0.604, within one std.
 4. **Unseen environments, objects and scenarios: no clear AUROC change, some signs of a cost elsewhere.** All AUROC differences
-   (+0.006, −0.002, −0.001) are within one std. 4-class F1 is lower on unseen objects (−0.014), environments (−0.012) and
-   scenarios (−0.008), by 1.5 to 2.3 std, and ranking accuracy is lower on unseen scenarios (−0.019, 1.6 std). With 3 seeds
+   (+0.006, −0.002, −0.001) are within one std. 4-class F1 is lower on unseen objects (−0.014), environments (−0.011) and
+   scenarios (−0.008), by 1.5 to 2.3 std, and ranking accuracy is lower on unseen scenarios (−0.018, 1.6 std). With 3 seeds
    these are not firm effects.
 5. **Temporal localisation is unchanged.** Segment F1@0.5 differs by at most 0.014 on any split, inside one std everywhere. The
    drop seen for seed 0 alone (G5 audit) does not hold over three seeds.
