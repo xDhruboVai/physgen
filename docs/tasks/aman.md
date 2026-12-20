@@ -119,7 +119,7 @@ Maidul's 4-block seed 0 for A4 is in `weights-m2_unfreeze4_s0` (see A4).
 
 Resolve Gourob's and Maidul's disagreements (protocol section 2), report Cohen's kappa and onset difference.
 
-Runs on the 300 AI clips (after G6 and M5); you are the third person who resolves disagreements. The tool is ready (`tools/a7_adjudicate.py`, tested in `tests/test_a7_adjudicate.py`); it needs the two `labels.csv` files (G6 and M5).
+Runs on the 400 clips (300 AI + 100 real) (after G6 and M5); you are the third person who resolves disagreements. The tool is ready (`tools/a7_adjudicate.py`, tested in `tests/test_a7_adjudicate.py`); it needs the two `labels.csv` files (G6 and M5).
 
 ```bash
 python tools/a7_adjudicate.py compare labels_gourob.csv labels_maidul.csv --out results/a7
@@ -147,10 +147,10 @@ runs. Fix the prompt wording on synthetic val before touching any AI clip.
 ## A9. Final evaluation
 
 Every model (frozen, LoRA last 4, 4-block, LoRA + augmentation, VLM zero-shot, VLM fine-tuned) on all synthetic splits, the 295 held-out
-WISA real clips, Physion-Eval and our 300 AI clips. Three seeds where a model is trained, one table. Full-M2 training only for the final
+WISA real clips, Physion-Eval, our 300 AI clips and our 100 real clips. Three seeds where a model is trained, one table. Full-M2 training only for the final
 model and its "before" version (roughly 4 times the subset's training time).
 
-Domain generalisation (supervisor decision D5): report every metric per generator (the three generators), including timestamps
+Report our 100 real clips as their own group: false-alarm rate, plus a per-prompt comparison of the real clip against each generator where useful (a real clip labelled as violating by both annotators is a finding to note, not an error to fix). Domain generalisation (supervisor decision D5): report every metric per generator (the three generators), including timestamps
 (onset and offset error, segment F1). Thresholds come from synthetic val only. If anything (a threshold, the VLM prompt wording) is
 ever tuned on AI clips, use leave-one-generator-out: tune on two generators, test on the third, for each of the three.
 

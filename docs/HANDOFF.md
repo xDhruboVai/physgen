@@ -45,7 +45,7 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
 | Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread (sample sd, n-1); AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
-| Real / AI test set annotation protocol | updated 20 December for the 300-clip, three-generator set | `docs/real_test_protocol.md`; meeting record `docs/supervisor/11_meeting_2026-12-20.md` |
+| Real / AI test set annotation protocol | updated 20 December for the 400-clip set (300 AI from three generators, 100 real) | `docs/real_test_protocol.md`; meeting record `docs/supervisor/11_meeting_2026-12-20.md` |
 | Label agreement and adjudication tool (A7) | done (tool only; no labels yet) | `tools/a7_adjudicate.py`, `tests/test_a7_adjudicate.py`; needs Gourob's and Maidul's `labels.csv` |
 
 ## 3. What is left
@@ -53,11 +53,11 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Item | Who | Blocked by |
 |---|---|---|
 | Prompt list (G4a, 100 natural prompts), ingest tool (M3a), annotation page (G6a) | Gourob, Maidul, Gourob | nothing; do first |
-| Our AI test set, 300 clips from three generators, 100 each: generate (G4, M3) | Gourob, Maidul | G4a, M3a |
-| Annotate all 300 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
+| Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate and record (G4, M3) | Gourob, Maidul | G4a, M3a |
+| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
 | VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
-| Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval and the 300 AI clips, every metric per generator (domain generalisation) | Aman | the rows above |
+| Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
 | Thesis writing | all three | results |
 
 Open items assumed until the supervisor confirms them (generators, VLM scope and compute): [tasks/README.md](tasks/README.md).

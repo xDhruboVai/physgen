@@ -44,7 +44,7 @@ For seed 2 replace `s1` with `s2`.
 ## M3. Generate AI test videos (with Gourob)
 
 Needs G4a (prompts). Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100 prompts; generator 3 (proposal: Wan 2.2) makes
-prompts 51-100 (Gourob makes 1-50). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the terms-of-use note
+prompts 51-100 (Gourob makes 1-50). **Real clips (D6).** Also record real clips for prompts 51-100 (Gourob records 1-50): same setup as in G4 (phone on a tripod, static camera, 1080p, 2-6 s, a lamp, own recordings, generator `real`, device recorded). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the terms-of-use note
 for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
 
 ## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
@@ -65,7 +65,7 @@ The commands above are kept for reference; the release is published (see above).
 
 ## M5. Annotate the test videos as annotator 2
 
-Annotate all 300 clips (same rules as G6), after they have been renamed and shuffled by M3a. `docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
+Annotate all 400 clips (300 AI + 100 real; same rules as G6), after they have been renamed and shuffled by M3a. `docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
 
 ## Writing
 

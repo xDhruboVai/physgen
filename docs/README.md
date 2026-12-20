@@ -29,7 +29,7 @@ described in [supervisor/README.txt](supervisor/README.txt).
 | [supervisor/08_progress_report.md](supervisor/08_progress_report.md) | Detailed progress report (3 December 2026). |
 | [supervisor/09_objective_timeline_status.md](supervisor/09_objective_timeline_status.md) | Objective, timeline and current position (3 December 2026). |
 | [supervisor/10_domain_generalisation_plan.md](supervisor/10_domain_generalisation_plan.md) | Plan for lightweight, domain-generalised detection of physics violations (draft). |
-| [supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md) | Supervisor meeting of 20 December 2026: five decisions and the resulting task changes. |
+| [supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md) | Supervisor meeting of 20 December 2026: six decisions and the resulting task changes. |
 
 ## Team process
 

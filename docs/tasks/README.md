@@ -1,6 +1,6 @@
 # Who does what, and in which order
 
-Status on 20 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our AI test set is 300 clips from three generators (100 each, natural prompts), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next: G4a, M3a, G6a and A8 in parallel. All work comes in as PRs.
+Status on 20 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our own test set is 300 AI clips from three generators (100 each, natural prompts) plus 100 real violation-free clips recorded by the team (D6), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next: G4a, M3a, G6a and A8 in parallel. All work comes in as PRs.
 
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@ Status on 20 December 2026: stages 1-3 done except collecting test videos (stage
 | 2. Done | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo) | ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | |
 | 3. Done | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | job 9 files are on `main` |
 | 4. Now (in parallel) | A8 VLM baseline (A8a zero-shot, A8b LoRA fine-tune) | G4a prompt list (first, small PR); G6a annotation page | M3a ingest tool | nothing |
-| 5 | A7 adjudicate labels (300 clips) | G4 generate 100 clips (generator 1) + 50 (generator 3), then G6 annotate all 300 | M3 generate 100 clips (generator 2) + 50 (generator 3), ingest, then M5 annotate all 300 | G4a prompts, M3a tool, G6a page; order: generation, ingest, annotation, adjudication |
+| 5 | A7 adjudicate labels (400 clips) | G4 generate 100 clips (generator 1) + 50 (generator 3), record real clips for prompts 1-50, then G6 annotate all 400 | M3 generate 100 clips (generator 2) + 50 (generator 3), record real clips for prompts 51-100, ingest, then M5 annotate all 400 | G4a prompts, M3a tool, G6a page; order: generation, ingest, annotation, adjudication |
 | 6 | A9 final evaluation (every model, per generator) | writing | writing | A7 final labels, A8 results |
 | 7 | writing | writing | writing | results |
 
@@ -35,7 +35,7 @@ Assumed until confirmed (the supervisor has not said otherwise; ask at the next 
 
 ## If time runs short
 
-Keep: the fine-tuning comparison, the "before" figures, augmentation, the 300-clip test set, final evaluation, writing. Drop first: A8b (VLM fine-tune), then fewer clips per generator.
+Keep: the fine-tuning comparison, the "before" figures, augmentation, the 400-clip test set (300 AI + 100 real), final evaluation, writing. Drop first: A8b (VLM fine-tune), then fewer clips per generator.
 
 ## Reporting
 

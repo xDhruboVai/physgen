@@ -54,6 +54,8 @@ version, `prompt_id`, date, seed or settings and the generator's terms-of-use no
 videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
 `tools/m3_ingest.py` (M3a).
 
+**Real clips (D6).** Also record real clips for prompts 1-50 (Maidul records 51-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
+
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
 
 Ran on Kaggle (T4, 263 min of training, 6 epochs, best epoch 5); results in `results/kaggle_job9_lora8_last4_aug_s0/`,
@@ -131,7 +133,7 @@ in the PR.
 
 ## G6. Annotate the test videos as annotator 1
 
-Annotate all 300 clips, after they have been renamed and shuffled by M3a. Protocol sections 2-5. Label without seeing Maidul's labels or
+Annotate all 400 clips (300 AI + 100 real), after they have been renamed and shuffled by M3a. Protocol sections 2-5. Label without seeing Maidul's labels or
 any model output. Send your `labels` file to Aman.
 
 ## Writing
