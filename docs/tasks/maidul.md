@@ -30,9 +30,22 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 
 For seed 2 replace `s1` with `s2`.
 
-## M3. Collect test videos (with Gourob)
+## M3a. Ingest tool (do first)
 
-See G4 in [gourob.md](gourob.md): agree who collects which violation classes, and do not use sources used for training.
+`tools/m3_ingest.py` with tests in `tests/`. Input: raw generator outputs and their metadata. It:
+
+- checks the length is 2-6 s: trims to the first 6 s if longer, rejects if shorter than 2 s;
+- converts to H.264 MP4 at the native frame rate;
+- renames to random ids `v0001.mp4` ... in shuffled order, so annotators do not see the generator;
+- flags near-duplicates by perceptual hash (protocol section 6);
+- writes `sources.csv` with columns `clip_file,generator,version,prompt_id,prompt,date,seed,original_name,terms`, and a private
+  mapping file (random id to original name) that is never committed.
+
+## M3. Generate AI test videos (with Gourob)
+
+Needs G4a (prompts). Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100 prompts; generator 3 (proposal: Wan 2.2) makes
+prompts 51-100 (Gourob makes 1-50). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the terms-of-use note
+for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
 
 ## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
 
@@ -52,7 +65,7 @@ The commands above are kept for reference; the release is published (see above).
 
 ## M5. Annotate the test videos as annotator 2
 
-`docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
+Annotate all 300 clips (same rules as G6), after they have been renamed and shuffled by M3a. `docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
 
 ## Writing
 

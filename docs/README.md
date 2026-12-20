@@ -7,7 +7,7 @@ Start with [HANDOFF.md](HANDOFF.md) for the current project status. The project 
 | File | Contents |
 |---|---|
 | [generator.md](generator.md) | Technical reference: setup, commands, configuration switches, splits, output format, violations, validation, measured performance, baseline, known limits. |
-| [real_test_protocol.md](real_test_protocol.md) | Draft annotation protocol for the real and AI-generated test set (`test_real`). |
+| [real_test_protocol.md](real_test_protocol.md) | Annotation protocol for the AI-generated test set (300 clips, three generators) and the domain-generalisation evaluation (`test_real`). |
 | [execution_plan.md](execution_plan.md) | Plan for the domain-generalisation work on M2 (5 December 2026): what to repeat and in which order. |
 | [m2_baselines.md](m2_baselines.md) | Frozen-encoder baselines on M2 (job 6): data checks, headline numbers, caveats. |
 | [job7_m2_finetune.md](job7_m2_finetune.md) | Fine-tuning on M2 (job 7): setup, runs and the three-seed comparison of frozen, LoRA and 4-block fine-tuning. |
@@ -29,6 +29,7 @@ described in [supervisor/README.txt](supervisor/README.txt).
 | [supervisor/08_progress_report.md](supervisor/08_progress_report.md) | Detailed progress report (3 December 2026). |
 | [supervisor/09_objective_timeline_status.md](supervisor/09_objective_timeline_status.md) | Objective, timeline and current position (3 December 2026). |
 | [supervisor/10_domain_generalisation_plan.md](supervisor/10_domain_generalisation_plan.md) | Plan for lightweight, domain-generalised detection of physics violations (draft). |
+| [supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md) | Supervisor meeting of 20 December 2026: five decisions and the resulting task changes. |
 
 ## Team process
 

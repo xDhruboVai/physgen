@@ -119,7 +119,7 @@ Maidul's 4-block seed 0 for A4 is in `weights-m2_unfreeze4_s0` (see A4).
 
 Resolve Gourob's and Maidul's disagreements (protocol section 2), report Cohen's kappa and onset difference.
 
-The tool is ready (`tools/a7_adjudicate.py`, tested in `tests/test_a7_adjudicate.py`); it needs the two `labels.csv` files (G6 and M5).
+Runs on the 300 AI clips (after G6 and M5); you are the third person who resolves disagreements. The tool is ready (`tools/a7_adjudicate.py`, tested in `tests/test_a7_adjudicate.py`); it needs the two `labels.csv` files (G6 and M5).
 
 ```bash
 python tools/a7_adjudicate.py compare labels_gourob.csv labels_maidul.csv --out results/a7
@@ -128,22 +128,31 @@ python tools/a7_adjudicate.py finalize labels_gourob.csv labels_maidul.csv --res
 ```
 
 `compare` writes `agreement.md` / `agreement.json` (Cohen's kappa for the class and for violation yes/no, mean absolute onset and offset difference, with a 6-frame tolerance) and `disagreements.csv`. `finalize` writes `final_labels.csv` and stops if a disagreement has no resolution or a clip was labelled by only one annotator. Resolve the disagreements blind to any model output.
-## A8. Mix real clips into training (only if the supervisor allows it; needs new code)
+## A8. VLM baseline (new, 20 December 2026; can start now, in parallel with collection)
 
-Do not simply label real clips "no violation": the model can learn "looks real = correct". Prefer using real clips without
-class labels (teach that appearance changes do not change the answer). If used as compliant, also make violations from real
-clips (reversed or frozen motion). Always probe whether real and synthetic can be told apart from the features.
-Details: `docs/supervisor/10_domain_generalisation_plan.md`, section 4.
+The old A8 (mixing real clips into training) was dropped by the supervisor on 20 December 2026; training stays synthetic only.
+The new A8 adds a vision-language model (VLM, a multimodal LLM) as another model next to the VideoMAE models.
+Model choice and output format are assumed until confirmed (see `docs/tasks/README.md`).
 
-Before training on real clips, check the real train and test parts for near-duplicates. The WISA split is by file-name
-hash, and the A3 spot-check found two near-identical clips (`docs/a3/README.md`), so the same video may sit on both sides.
-Compare the features (e.g. cosine similarity of the clip features between every train and test clip), look at the closest
-pairs, and move or drop duplicates before any real clip is used in training. Otherwise the real test result is inflated.
+**A8a. Zero-shot.** Choose a small open VLM that fits the compute (Kaggle T4 x2, your RTX 5060; for example Qwen2.5-VL 3B or 7B).
+Give it the clip frames and ask for JSON `{violation, class, onset_frame, offset_frame}`. Evaluate on a fixed subset of the
+synthetic test splits (write the subset down), the 295 held-out WISA real clips and Physion-Eval, with the same metrics as
+`baseline/`: AUROC where a score exists, class F1, onset and offset error, segment F1.
+
+**A8b. Fine-tune with LoRA** on the same 2,000 M2 training scenes as the other runs. Model selection on synthetic val only.
+
+Code in its own module (proposal: `baseline/vlm.py`), tests, and results folders with `run.json` and `metrics.json` like the other
+runs. Fix the prompt wording on synthetic val before touching any AI clip.
 
 ## A9. Final evaluation
 
-Every model on every synthetic split, the held-out real clips, Physion-Eval and our own test set, three seeds, one table.
-Full-M2 training only for the final model and its "before" version (roughly 4 times the subset's training time).
+Every model (frozen, LoRA last 4, 4-block, LoRA + augmentation, VLM zero-shot, VLM fine-tuned) on all synthetic splits, the 295 held-out
+WISA real clips, Physion-Eval and our 300 AI clips. Three seeds where a model is trained, one table. Full-M2 training only for the final
+model and its "before" version (roughly 4 times the subset's training time).
+
+Domain generalisation (supervisor decision D5): report every metric per generator (the three generators), including timestamps
+(onset and offset error, segment F1). Thresholds come from synthetic val only. If anything (a threshold, the VLM prompt wording) is
+ever tuned on AI clips, use leave-one-generator-out: tune on two generators, test on the third, for each of the three.
 
 ## Writing
 

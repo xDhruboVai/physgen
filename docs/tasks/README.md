@@ -1,14 +1,16 @@
 # Who does what, and in which order
 
-Status on 20 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. Next: collecting and annotating test videos (G4/M3, G6/M5, A7). A8 waits for the supervisor. All work comes in as PRs.
+Status on 20 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our AI test set is 300 clips from three generators (100 each, natural prompts), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next: G4a, M3a, G6a and A8 in parallel. All work comes in as PRs.
 
 | Stage | Aman (RTX 5060) | Gourob (Kaggle) | Maidul (Kaggle) | Needs |
 |---|---|---|---|---|
 | 1. Done | ~~A1 setup and data~~, ~~A2 frozen heads on 2,000 scenes~~, ~~A3 real and AI video~~ | ~~G1 LoRA seed 1~~, ~~G2 LoRA seed 2~~ | ~~M0 4-block seed 0~~, ~~M1 seed 1~~, ~~M2 seed 2~~ | |
-| 2 | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo), G4 collect test videos | M3 collect test videos; ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | |
-| 3. Now | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; then ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | job 9 files are on `main` |
-| 4 | A7 adjudicate labels, A8 real mixing, A9 final evaluation | G6 annotate (annotator 1) | M5 annotate (annotator 2) | videos collected; supervisor answers |
-| 5 | writing | writing | writing | results |
+| 2. Done | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo) | ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | |
+| 3. Done | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | job 9 files are on `main` |
+| 4. Now (in parallel) | A8 VLM baseline (A8a zero-shot, A8b LoRA fine-tune) | G4a prompt list (first, small PR); G6a annotation page | M3a ingest tool | nothing |
+| 5 | A7 adjudicate labels (300 clips) | G4 generate 100 clips (generator 1) + 50 (generator 3), then G6 annotate all 300 | M3 generate 100 clips (generator 2) + 50 (generator 3), ingest, then M5 annotate all 300 | G4a prompts, M3a tool, G6a page; order: generation, ingest, annotation, adjudication |
+| 6 | A9 final evaluation (every model, per generator) | writing | writing | A7 final labels, A8 results |
+| 7 | writing | writing | writing | results |
 
 Writing split (proposal, change it if you agree on another): Gourob: data generator and dataset chapter. Maidul: model and
 fine-tuning experiments. Aman: generalisation, real/AI evaluation and discussion. Everyone checks the others' numbers against
@@ -16,15 +18,24 @@ the `metrics.json` files. The older report describes a previous generator, so me
 
 ## Questions for the supervisor (team, ask early)
 
-1. May real video be used in training, given the title says "synthetic supervised"? (blocks A8)
-2. What is the deadline? If it is close, drop A8 and present real mixing as future work.
-3. Are the promised comparisons with AI chat models and human annotators, mAP and calibration still required?
-4. Is domain generalisation to unseen AI video the main contribution?
-5. May commercial AI-generated videos be used in our test set if model, version and prompt are recorded?
+Answered on 20 December 2026 (see [../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)): real video in training is not necessary, so it is not mixed in (old A8 dropped).
+
+1. What is the deadline? If it is close, drop A8b (VLM fine-tune) and keep the zero-shot VLM.
+2. Are the promised comparisons with AI chat models and human annotators, mAP and calibration still required?
+3. Is domain generalisation to unseen AI video the main contribution? (The meeting added a per-generator test, but not the answer to this.)
+4. May commercial AI-generated videos be used in our test set if model, version and prompt are recorded? (Needed for the three generators.)
+
+Assumed until confirmed (the supervisor has not said otherwise; ask at the next meeting):
+
+- Which three generators: Veo 3.1, Kling 2.5 and Wan 2.2 (proposal; Wan because its open weights run free).
+- The VLM is in addition to the VideoMAE models (compared in A9), not a replacement.
+- The VLM outputs violation yes/no, class and onset/offset.
+- The VLM is tried zero-shot first, then fine-tuned.
+- Compute is Kaggle T4 x2 and Aman's RTX 5060, so a small open VLM (for example Qwen2.5-VL 3B or 7B).
 
 ## If time runs short
 
-Keep: the fine-tuning comparison, the "before" figures, augmentation, final evaluation, writing. Drop: real mixing (A8).
+Keep: the fine-tuning comparison, the "before" figures, augmentation, the 300-clip test set, final evaluation, writing. Drop first: A8b (VLM fine-tune), then fewer clips per generator.
 
 ## Reporting
 
