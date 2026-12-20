@@ -33,11 +33,28 @@ python -m baseline.aggregate --out results/m2_sub_comparison.md "frozen=results/
 Put the table and a short reading into `docs/job7_m2_finetune.md`:
 mean ± std over 3 seeds per split, and whether unseen subtypes improve (with seed 0 they barely did).
 
-## G4. Collect test videos (with Maidul)
+## G4a. Prompt list (do first, small PR)
 
-Follow `docs/real_test_protocol.md`, section 1: 2-6 s clips, rigid objects only, about equal numbers with and without a
-violation, all three classes. Between you aim for 50-100 clips (a proposal). Record model, version, prompt and date for AI
-clips. Do not use sources that Aman uses for training. Keep the videos out of git.
+Write 100 natural prompts in `docs/test_ai/prompts.csv`, columns `prompt_id,scenario,prompt` (ids 1-100). Supervisor decision of
+20 December 2026: the prompts describe ordinary scenes and never ask for a violation.
+
+- Our scope only: rigid objects, static camera, 2-6 s, scenarios like ours: ball dropped or bouncing, block sliding down a ramp,
+  billiard or marble collisions, dominoes, a stack of blocks toppling, and a few other everyday rigid-object scenes.
+- A light source may be described so that shadows are visible.
+- Never use words like impossible, glitch, magic, wrong or floating.
+- The same 100 prompts are used for all three generators, so the generators can be compared on the same scenes.
+
+Maidul reviews the list before generation starts.
+
+## G4. Generate AI test videos (with Maidul)
+
+Follow `docs/real_test_protocol.md`, section 1. Needs G4a (prompts) and, for ingest, M3a (tool). Generator 1 (proposal: Veo 3.1)
+makes 100 clips from all 100 prompts; generator 3 (proposal: Wan 2.2) makes prompts 1-50 (Maidul makes 51-100). For every clip record generator,
+version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
+videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
+`tools/m3_ingest.py` (M3a).
+
+**Real clips (D6).** Also record real clips for prompts 1-50 (Maidul records 51-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
 
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
 
@@ -107,9 +124,17 @@ Report mean ± population std, as `baseline.aggregate` does (same as `results/m2
 caption. A6b (`results/a6b_aug_summary.md`) uses the sample sd (n-1), so do not compare its ± with G7's directly.
 Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so all three augmented seeds are comparable.
 
+## G6a. Annotation page (before annotation starts)
+
+An offline HTML page, `tools/annotate.html`: one file, no internet, no libraries. It opens a local clip, steps frame by frame,
+lets the annotator pick class 0-3 and `artefact`, mark the onset and offset frames, write notes, and saves or appends rows in the
+`labels.csv` format of `docs/real_test_protocol.md`, section 5. Describe how you checked it (open it in a browser, label two clips)
+in the PR.
+
 ## G6. Annotate the test videos as annotator 1
 
-Protocol sections 2-5. Label without seeing Maidul's labels or any model output. Send your `labels` file to Aman.
+Annotate all 400 clips (300 AI + 100 real), after they have been renamed and shuffled by M3a. Protocol sections 2-5. Label without seeing Maidul's labels or
+any model output. Send your `labels` file to Aman.
 
 ## Writing
 

@@ -1,4 +1,4 @@
-# Handoff: start here (updated 16 December 2026)
+# Handoff: start here (updated 20 December 2026)
 
 For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -45,16 +45,22 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
 | Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread (sample sd, n-1); AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
-| Real / AI test set annotation protocol | draft | `docs/real_test_protocol.md` |
+| Real / AI test set annotation protocol | updated 20 December for the 400-clip set (300 AI from three generators, 100 real) | `docs/real_test_protocol.md`; meeting record `docs/supervisor/11_meeting_2026-12-20.md` |
 | Label agreement and adjudication tool (A7) | done (tool only; no labels yet) | `tools/a7_adjudicate.py`, `tests/test_a7_adjudicate.py`; needs Gourob's and Maidul's `labels.csv` |
 
 ## 3. What is left
 
 | Item | Who | Blocked by |
 |---|---|---|
-| Our own real / AI test set: collect (G4, M3), annotate (G6, M5), adjudicate (A7) | all three | nothing for collecting |
-| Mixing real clips into training (A8; code not written) | Aman | supervisor answer: may real video be used in training? |
-| Final evaluation (A9), thesis writing | all three | the rows above |
+| Prompt list (G4a, 100 natural prompts), ingest tool (M3a), annotation page (G6a) | Gourob, Maidul, Gourob | nothing; do first |
+| Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate and record (G4, M3) | Gourob, Maidul | G4a, M3a |
+| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
+| Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
+| VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
+| Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
+| Thesis writing | all three | results |
+
+Open items assumed until the supervisor confirms them (generators, VLM scope and compute): [tasks/README.md](tasks/README.md).
 
 ## 4. Where everything is
 
@@ -123,7 +129,7 @@ A training run that ends with `JOB7 PAUSED` cannot resume on Kaggle: push it aga
   test files pass. Only data generation needs `pybullet`; training and evaluation do not.
 - RTX 5060 (Aman): A2 and A6 ran there (A6: 214 min, peak GPU 70 C); A3/A4 tools ran there too.
 - The real WISA split is by file-name hash; Aman saw two near-identical clips in a spot-check, so near-duplicates may sit in both
-  the real train and test parts (`docs/a3/README.md`). Keep this in mind when real clips are mixed into training (A8).
+  the real train and test parts (`docs/a3/README.md`). Real clips are no longer used in training (decision of 20 December 2026), so this only matters for how the real test result is read.
 - `results/m2_aug_probes.csv` (probes with augmentation): the original script was never committed. `tools/a5_aug_probes.py`
   (15 December) rebuilds it from `physgen/audit.py` and `baseline/augment.py`. Settings of the committed file, confirmed by
   Aman: train split, 2,000 clips, seed 0, strength 1.0 (now the script's defaults). Run on the full `datasets/m2` it

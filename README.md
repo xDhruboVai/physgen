@@ -200,9 +200,10 @@ Full technical reference: [docs/generator.md](docs/generator.md).
 ## Project status
 
 Done: the generator, the M1 and M2 datasets (validated), frozen baselines, the three-seed comparison of LoRA, 4-block fine-tuning
-and appearance augmentation, and the "before" figures on real (WISA) and AI-generated (Physion-Eval) video. Next: collecting and
-annotating our own real and AI-generated test videos, the final evaluation on them, and thesis writing. Whether real video may be
-mixed into training is an open question for the supervisor. Details: [docs/HANDOFF.md](docs/HANDOFF.md),
+and appearance augmentation, and the "before" figures on real (WISA) and AI-generated (Physion-Eval) video. Next, after the supervisor meeting of 20 December 2026: 300
+AI-generated test clips from three generators (100 each, natural prompts) plus 100 real clips recorded by the team, all annotated blind by two people, a vision-language model baseline,
+and a final evaluation that reports every metric per generator to test domain generalisation, including timestamps. Training stays
+synthetic only. Details: [docs/HANDOFF.md](docs/HANDOFF.md),
 [docs/tasks/README.md](docs/tasks/README.md).
 
 ## Team
