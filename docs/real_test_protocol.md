@@ -15,6 +15,7 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). A
 
 - Two annotators label every clip independently, without seeing each other's labels or any model output.
 - A third person resolves disagreements (class differs, or onset/offset differ by more than 6 frames at 24 fps).
+- Where the two agree, the final onset and offset are the mean of their two frames, rounded half up (`tools/a7_adjudicate.py`, compare/finalize).
 - Report agreement: Cohen's kappa for class, mean absolute onset difference in frames.
 
 ## 3. What counts as a violation
