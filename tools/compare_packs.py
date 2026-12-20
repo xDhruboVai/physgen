@@ -152,7 +152,7 @@ def main():
     res = compare(a.pack_a, a.pack_b, deep=not a.no_deep, workers=a.workers)
     md, same = report(res, a.label_a, a.label_b, a.pack_a, a.pack_b, not a.no_deep)
     if a.out:
-        Path(a.out).write_text(md)
+        Path(a.out).write_text(md, encoding="utf-8")
     print(md)
     return 0 if same else 1
 
