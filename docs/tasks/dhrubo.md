@@ -5,7 +5,7 @@ reviewed and merged. From now on he also has the tasks below. Generator 3 is his
 
 Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
 
-## D1. Prompt list (stage 1, do first, small PR)
+## D1. Prompt list (stage 1, do first, small PR) — DONE, PR pending Maidul's review (M3b)
 
 Moved here from Gourob (was G4a). Write 100 natural prompts in `docs/test_ai/prompts.csv`, columns `prompt_id,scenario,prompt` (ids 1-100).
 Supervisor decision of 20 December 2026: the prompts describe ordinary scenes and never ask for a violation.
@@ -18,6 +18,9 @@ Supervisor decision of 20 December 2026: the prompts describe ordinary scenes an
   also decide who records which real clip (D3).
 
 Maidul reviews the list before generation starts (his task M3b).
+
+Done: `docs/test_ai/prompts.csv` (100 prompts, 7 scenarios, interleaved), description in `docs/test_ai/README.md`, checker
+`tools/check_prompts.py` (prints OK), test `tests/test_check_prompts.py`. PR pending Maidul's review (M3b).
 
 Done when: `docs/test_ai/prompts.csv` has exactly 100 rows with ids 1-100 and no forbidden word, Maidul has approved the PR, and
 `tools/check_pr.py` passes.
