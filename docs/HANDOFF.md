@@ -1,4 +1,4 @@
-# Handoff: start here (updated 20 December 2026)
+# Handoff: start here (updated 21 December 2026)
 
 For **Aman, Gourob, Maidul and Dhrubo**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
