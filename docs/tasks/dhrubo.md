@@ -4,7 +4,6 @@ Read [../HANDOFF.md](../HANDOFF.md) first. Dhrubo owns the repository (GitHub ha
 reviewed and merged. From now on he also has the tasks below. Generator 3 is his only generator account.
 
 Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
-Another team member reviews it; do not merge your own PR without that review.
 
 ## D1. Prompt list (stage 1, do first, small PR)
 
