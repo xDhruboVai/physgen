@@ -33,28 +33,22 @@ python -m baseline.aggregate --out results/m2_sub_comparison.md "frozen=results/
 Put the table and a short reading into `docs/job7_m2_finetune.md`:
 mean ± std over 3 seeds per split, and whether unseen subtypes improve (with seed 0 they barely did).
 
-## G4a. Prompt list (do first, small PR)
+## G4a. Prompt list — moved to Dhrubo (21 December 2026)
 
-Write 100 natural prompts in `docs/test_ai/prompts.csv`, columns `prompt_id,scenario,prompt` (ids 1-100). Supervisor decision of
-20 December 2026: the prompts describe ordinary scenes and never ask for a violation.
+Now task D1 in [dhrubo.md](dhrubo.md). Maidul still reviews the list. You need it (and M3a) before G4.
 
-- Our scope only: rigid objects, static camera, 2-6 s, scenarios like ours: ball dropped or bouncing, block sliding down a ramp,
-  billiard or marble collisions, dominoes, a stack of blocks toppling, and a few other everyday rigid-object scenes.
-- A light source may be described so that shadows are visible.
-- Never use words like impossible, glitch, magic, wrong or floating.
-- The same 100 prompts are used for all three generators, so the generators can be compared on the same scenes.
+## G4. Generate AI test videos on generator 1
 
-Maidul reviews the list before generation starts.
-
-## G4. Generate AI test videos (with Maidul)
-
-Follow `docs/real_test_protocol.md`, section 1. Needs G4a (prompts) and, for ingest, M3a (tool). Generator 1 (proposal: Veo 3.1)
-makes 100 clips from all 100 prompts; generator 3 (proposal: Wan 2.2) makes prompts 1-50 (Maidul makes 51-100). For every clip record generator,
+Follow `docs/real_test_protocol.md`, section 1. Needs D1 (prompts) and, for ingest, M3a (tool). Generator 1 (proposal: Veo 3.1)
+makes 100 clips from all 100 prompts, so you only need one generator account. For every clip record generator,
 version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
 videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
 `tools/m3_ingest.py` (M3a).
 
-**Real clips (D6).** Also record real clips for prompts 1-50 (Maidul records 51-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
+**Real clips (D6).** Also record real clips for prompts 26-50 (25 clips; Dhrubo records 1-25, Maidul 51-75, Aman 76-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
+
+Done when: the 100 generator 1 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
+raw videos are kept.
 
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
 

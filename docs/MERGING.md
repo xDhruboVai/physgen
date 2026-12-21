@@ -73,4 +73,4 @@ git checkout main && git pull
 - A follow-up the review found that the author should fix: open a GitHub issue assigned to them
   (`gh issue create --assignee <github name> --title "..." --body "..."`) instead of fixing it yourself.
 
-GitHub names: Aman `fatinaman`, Gourob `gourobgupta-05`, Maidul `maidulislam2-arch`.
+GitHub names: Aman `fatinaman`, Gourob `gourobgupta-05`, Maidul `maidulislam2-arch`, Dhrubo `xDhruboVai`.
