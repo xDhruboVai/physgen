@@ -1,6 +1,6 @@
-# How to hand in work (for Aman, Gourob and Maidul)
+# How to hand in work (for Aman, Gourob, Maidul and Dhrubo)
 
-Dhrubo only reviews and merges. Every change reaches `main` through a pull request (PR) that can be checked without asking
+Dhrubo reviews and merges (his own PRs are reviewed by another team member). Every change reaches `main` through a pull request (PR) that can be checked without asking
 you anything. If a reviewer has to guess, the PR is sent back. Give this file to your Claude together with your task file.
 
 ## 1. The workflow

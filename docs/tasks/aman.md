@@ -144,6 +144,16 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 Code in its own module (proposal: `baseline/vlm.py`), tests, and results folders with `run.json` and `metrics.json` like the other
 runs. Fix the prompt wording on synthetic val before touching any AI clip.
 
+## A8r. Record 25 real clips (prompts 76-100)
+
+Part of the real half of the test set (D6): 100 real clips in total, 25 from each of the four team members (Dhrubo prompts 1-25, Gourob
+26-50, Maidul 51-75, you 76-100). Record one real clip per prompt in `docs/test_ai/prompts.csv` (Dhrubo writes it, task D1): phone on a
+tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible; own recordings only. Run them
+through `tools/m3_ingest.py` (M3a) with generator `real` and the device recorded, as in `docs/real_test_protocol.md`, section 1. This
+is a small task done on the side: it must not delay A8 (VLM baseline).
+
+Done when: 25 clips for prompts 76-100 are ingested, `sources.csv` has one row per clip, and the PR says where the raw videos are kept.
+
 ## A9. Final evaluation
 
 Every model (frozen, LoRA last 4, 4-block, LoRA + augmentation, VLM zero-shot, VLM fine-tuned) on all synthetic splits, the 295 held-out

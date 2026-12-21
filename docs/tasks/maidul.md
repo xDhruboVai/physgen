@@ -41,11 +41,22 @@ For seed 2 replace `s1` with `s2`.
 - writes `sources.csv` with columns `clip_file,generator,version,prompt_id,prompt,date,seed,original_name,terms`, and a private
   mapping file (random id to original name) that is never committed.
 
-## M3. Generate AI test videos (with Gourob)
+## M3b. Review Dhrubo's prompts (stage 1, small)
 
-Needs G4a (prompts). Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100 prompts; generator 3 (proposal: Wan 2.2) makes
-prompts 51-100 (Gourob makes 1-50). **Real clips (D6).** Also record real clips for prompts 51-100 (Gourob records 1-50): same setup as in G4 (phone on a tripod, static camera, 1080p, 2-6 s, a lamp, own recordings, generator `real`, device recorded). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the terms-of-use note
-for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
+When Dhrubo's D1 PR with `docs/test_ai/prompts.csv` is open, review it in the PR: 100 rows, ids 1-100, ordinary rigid-object scenes, static
+camera, nothing that asks for a violation (no impossible, glitch, magic, wrong, floating). Approve or request changes in the PR, so
+generation can start.
+
+## M3. Generate AI test videos on generator 2
+
+Needs D1 (prompts, written by Dhrubo; you review them first) and M3a. Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100
+prompts, so you only need one generator account. **Real clips (D6).** Also record real clips for prompts 51-75 (25 clips; Dhrubo records
+1-25, Gourob 26-50, Aman 76-100): same setup as in G4 (phone on a tripod, static camera, 1080p, 2-6 s, a lamp, own recordings,
+generator `real`, device recorded). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the
+terms-of-use note for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
+
+Done when: the 100 generator 2 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
+raw videos are kept.
 
 ## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
 

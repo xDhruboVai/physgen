@@ -1,17 +1,17 @@
 # Annotation protocol for the real / AI-generated test set (`test_real`)
 
-Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
+Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 (section 1 assignments 21 December 2026) after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
 
 ## 1. What goes in the set
 
 - **AI-generated clips, 300 in total:** three video generators, 100 clips each (proposal: Veo 3.1, Kling 2.5, Wan 2.2; not yet confirmed).
-  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (G4a).
+  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2). Updated 21 December 2026.
 - **Natural prompts.** The prompts describe ordinary scenes and never ask for a violation. Violations are whatever the generators produce.
   Class balance is not forced; we report the natural violation rate per generator.
 - Clips of 2-6 s with rigid objects and a static camera (no fluids, cloth, people or animals; same scope as the synthetic data).
 - Metadata for every clip: generator, version, `prompt_id`, prompt, date, seed or settings, and the generator's terms-of-use note
   (`sources.csv`, written by `tools/m3_ingest.py`).
-- **Real part (D6): 100 real clips**, recorded by the team (own recordings, so no licence issue; no internet clips unless the licence clearly allows research use): phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Where practical, one real recording per prompt of `prompts.csv`, so each prompt has a real version and three AI versions of the same scene. They are expected to be violation-free; in `sources.csv` use generator `real` and record the device. They measure false alarms on real video that is matched in content to the AI clips.
+- **Real part (D6): 100 real clips**, recorded by the team, 25 per person by prompt id (Dhrubo 1-25, Gourob 26-50, Maidul 51-75, Aman 76-100; own recordings, so no licence issue; no internet clips unless the licence clearly allows research use): phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Where practical, one real recording per prompt of `prompts.csv`, so each prompt has a real version and three AI versions of the same scene. They are expected to be violation-free; in `sources.csv` use generator `real` and record the device. They measure false alarms on real video that is matched in content to the AI clips.
 - The 295 held-out WISA real clips (A3) stay as the second real test. Own test set in total: 400 clips (300 AI + 100 real).
 - Store each clip as MP4 plus one row in `labels.csv` (below). Keep the original resolution;
   resizing to the model input happens at evaluation time. Videos stay out of git.

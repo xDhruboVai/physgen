@@ -1,6 +1,6 @@
 # Handoff: start here (updated 20 December 2026)
 
-For **Aman, Gourob and Maidul**, and for the Claude (or other assistant) each of you works with. This file and your task file
+For **Aman, Gourob, Maidul and Dhrubo**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
 
 | Person | Compute | Task file |
@@ -8,6 +8,7 @@ are all you need:
 | Aman | own RTX 5060 (main), Kaggle (spare) | [docs/tasks/aman.md](tasks/aman.md) |
 | Gourob | Kaggle | [docs/tasks/gourob.md](tasks/gourob.md) |
 | Maidul | Kaggle | [docs/tasks/maidul.md](tasks/maidul.md) |
+| Dhrubo | own computer, Kaggle (spare) | [docs/tasks/dhrubo.md](tasks/dhrubo.md) |
 
 Order, dependencies and shared decisions: [docs/tasks/README.md](tasks/README.md).
 
@@ -52,13 +53,13 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 
 | Item | Who | Blocked by |
 |---|---|---|
-| Prompt list (G4a, 100 natural prompts), ingest tool (M3a), annotation page (G6a) | Gourob, Maidul, Gourob | nothing; do first |
-| Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate and record (G4, M3) | Gourob, Maidul | G4a, M3a |
+| Prompt list (D1, 100 natural prompts; Maidul reviews), ingest tool (M3a), annotation page (G6a) | Dhrubo, Maidul, Gourob | nothing; do first |
+| Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate one generator each (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo, all 100 prompts) and record 25 real clips each (D3 prompts 1-25 Dhrubo, G4 26-50 Gourob, M3 51-75 Maidul, A8r 76-100 Aman) | Gourob, Maidul, Dhrubo, Aman (real clips) | D1, M3a |
 | Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
 | VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
-| Thesis writing | all three | results |
+| Thesis writing | all four | results |
 
 Open items assumed until the supervisor confirms them (generators, VLM scope and compute): [tasks/README.md](tasks/README.md).
 
