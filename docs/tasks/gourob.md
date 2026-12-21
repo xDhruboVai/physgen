@@ -35,7 +35,7 @@ mean ± std over 3 seeds per split, and whether unseen subtypes improve (with se
 
 ## G4a. Prompt list — moved to Dhrubo (21 December 2026)
 
-Now task D1 in [dhrubo.md](dhrubo.md). Maidul still reviews the list. You need it (and M3a) before G4.
+Now task D1 in [dhrubo.md](dhrubo.md). The list is done and reviewed. You need it (and M3a) before G4.
 
 ## G4. Generate AI test videos on generator 1
 

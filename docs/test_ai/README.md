@@ -30,4 +30,4 @@ the interleaving gives every block all 7 scenario types.
   floating (and the others listed in `tools/check_prompts.py`) are not allowed.
 - No duplicates, each under 400 characters.
 
-Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed in task M3b by an independent Claude Opus agent at Dhrubo's request, in place of Maidul, on 21 December 2026.
+Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed under D1 by an independent Claude Opus agent on 21 December 2026.
