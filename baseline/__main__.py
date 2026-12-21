@@ -46,6 +46,14 @@ s.add_argument("--out", required=True)
 s.add_argument("--labels", default=None, help="CSV with clip_file and class (docs/real_test_protocol.md)")
 s.add_argument("--all-clean", action="store_true", help="treat every video as violation-free (false alarms)")
 s.add_argument("--no-amp", action="store_true", help="full precision, if a GPU returns NaN")
+v = sub.add_parser("vlm-score", help="zero-shot vision-language model on ordinary video files (A8a)")
+v.add_argument("--videos", required=True)
+v.add_argument("--out", required=True)
+v.add_argument("--labels", default=None)
+v.add_argument("--all-clean", action="store_true")
+v.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
+v.add_argument("--frames", type=int, default=16, help="frames shown to the VLM")
+v.add_argument("--limit", type=int, default=None, help="only the first N videos (pilot)")
 a = p.parse_args()
 _cap = os.environ.get("PHYSGEN_VRAM_GB")  # optional hard cap on this process's PyTorch GPU memory (allocation fails instead)
 if _cap:
@@ -55,6 +63,9 @@ if _cap:
         torch.cuda.set_per_process_memory_fraction(min(1.0, float(_cap) / _total))
 if a.cmd == "score":
     from .score import main
+    main(a)
+elif a.cmd == "vlm-score":
+    from .vlm import main
     main(a)
 elif a.cmd == "finetune":
     from .finetune import main
