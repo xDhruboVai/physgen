@@ -24,8 +24,10 @@ the interleaving gives every block all 7 scenario types.
 - Recordable at home by one person with a phone on a tripod: tabletop or floor scale, action of 2-6 seconds.
 - 1-2 sentences naming the action, objects and surface, with "static camera" and a viewpoint, and a light that casts
   visible shadows.
+- Rigid objects only (no cloth, plush toys, bean bags or sock balls), matching docs/real_test_protocol.md section 1.
+- Rolling objects are balls or cylinders (cans, bottles, tubes), not wheeled toys, matching the synthetic rolling scenario.
 - Ordinary physical events only: no prompt asks for or hints at a violation. Words such as impossible, glitch, magic, wrong,
   floating (and the others listed in `tools/check_prompts.py`) are not allowed.
 - No duplicates, each under 400 characters.
 
-Check the file with `python tools/check_prompts.py` (prints OK or the problems). Maidul reviews the list (task M3b).
+Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed in task M3b by an independent Claude Opus agent at Dhrubo's request, in place of Maidul, on 21 December 2026.

@@ -48,6 +48,8 @@ def check(path=DEFAULT):
         low = prompt.lower()
         if "static camera" not in low:
             problems.append("id %d: missing 'static camera'" % n)
+        if "shadow" not in low:
+            problems.append("id %d: missing 'shadow'" % n)
         for w in FORBIDDEN:
             if w in low:
                 problems.append("id %d: forbidden word %r" % (n, w))

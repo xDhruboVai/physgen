@@ -41,7 +41,9 @@ For seed 2 replace `s1` with `s2`.
 - writes `sources.csv` with columns `clip_file,generator,version,prompt_id,prompt,date,seed,original_name,terms`, and a private
   mapping file (random id to original name) that is never committed.
 
-## M3b. Review Dhrubo's prompts (stage 1, small)
+## M3b. Review Dhrubo's prompts (stage 1, small) — DONE
+
+Done: reviewed by an independent Claude Opus agent at Dhrubo's request, in place of Maidul, on 21 December 2026 (review is a comment on PR #21; 23 prompts were replaced after it). Nothing left for Maidul here.
 
 When Dhrubo's D1 PR with `docs/test_ai/prompts.csv` is open, review it in the PR: 100 rows, ids 1-100, ordinary rigid-object scenes, static
 camera, nothing that asks for a violation (no impossible, glitch, magic, wrong, floating). Approve or request changes in the PR, so

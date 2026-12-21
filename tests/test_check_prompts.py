@@ -16,3 +16,9 @@ def test_bad_file_is_flagged(tmp_path):
     problems = check_prompts.check(p)
     assert any("expected 100 rows" in x for x in problems)
     assert any("forbidden word 'magic'" in x for x in problems)
+
+
+def test_prompt_without_shadow_is_flagged(tmp_path):
+    p = tmp_path / "p.csv"
+    p.write_text("prompt_id,scenario,prompt\n1,free_fall,A ball falls. Static camera.\n", encoding="utf-8")
+    assert any("missing 'shadow'" in x for x in check_prompts.check(p))

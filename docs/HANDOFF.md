@@ -53,7 +53,7 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 
 | Item | Who | Blocked by |
 |---|---|---|
-| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; PR pending Maidul's review (M3b). Ingest tool (M3a), annotation page (G6a) | Dhrubo, Maidul, Gourob | nothing; do first |
+| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed (M3b done, by an independent Claude Opus agent in place of Maidul, 21 December 2026). Ingest tool (M3a), annotation page (G6a) | Maidul, Gourob | nothing; do first |
 | Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate one generator each (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo, all 100 prompts) and record 25 real clips each (D3 prompts 1-25 Dhrubo, G4 26-50 Gourob, M3 51-75 Maidul, A8r 76-100 Aman) | Gourob, Maidul, Dhrubo, Aman (real clips) | D1, M3a |
 | Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
