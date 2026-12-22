@@ -40,20 +40,27 @@ For seed 2 replace `s1` with `s2`.
 - checks the length is 2-6 s: trims to the first 6 s if longer, rejects if shorter than 2 s;
 - converts to H.264 MP4 at the native frame rate;
 - renames to random ids `v0001.mp4` ... in shuffled order, so annotators do not see the generator;
-- flags near-duplicates by perceptual hash (protocol section 6);
+- flags near-duplicates by perceptual hash (protocol section 6); it only flags and never rejects them automatically, because flags are
+  expected between Physics-IQ views and takes of the same scenario;
 - writes `sources.csv` with columns `clip_file,generator,version,prompt_id,prompt,date,seed,original_name,terms`, and a private
   mapping file (random id to original name) that is never committed.
 
+For real clips (generator `real`, version `Physics-IQ`; D3) `prompt_id` and `prompt` may be empty; the tool must accept that.
+
 ## M3. Generate AI test videos on generator 2
 
-Needs D1 (prompts, written by Dhrubo; done) and M3a. Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100
-prompts, so you only need one generator account. **Real clips (D6).** Also record real clips for prompts 51-75 (25 clips; Dhrubo records
-1-25, Gourob 26-50, Aman 76-100): same setup as in G4 (phone on a tripod, static camera, 1080p, 2-6 s, a lamp, own recordings,
-generator `real`, device recorded). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the
-terms-of-use note for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
+Needs the supervisor's OK for the proposed generators; do not generate anything before it. Generator 2 (proposal): CogVideoX-5B, open
+weights, run on a free Kaggle GPU. Model version, pilot (7 clips first) and rules for the settings:
+[Generator choice](README.md#generator-choice-proposed-22-december-2026). It makes 100 clips from all 100 prompts, so you only need to run one
+generator. Same rules as G4: record generator, exact version, `prompt_id`, date, seed or settings and the
+terms-of-use note for every clip, do not force violations, keep videos out of git. Write a `metadata.csv` and run
+`python tools/m3_ingest.py check <folder>`. Nobody runs their own ingest: it is one common run, and not by you, because you are an annotator
+(see [Ingest and blinding](README.md#ingest-and-blinding)).
 
-Done when: the 100 generator 2 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
-raw videos are kept.
+No real clips to record any more (22 December 2026): the 100 real clips come from Physics-IQ (D3, Dhrubo).
+
+Done when: the 100 generator 2 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
+says where the raw videos are kept (no `sources.csv`).
 
 ## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
 
@@ -73,7 +80,7 @@ The commands above are kept for reference; the release is published (see above).
 
 ## M5. Annotate the test videos as annotator 2
 
-Annotate all 400 clips (300 AI + 100 real; same rules as G6), after they have been renamed and shuffled by M3a. `docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
+Annotate all 400 clips (300 AI + 100 real; same rules as G6), after they have been renamed and shuffled in the common ingest. Do not open `sources.csv` before both label files are in. `docs/real_test_protocol.md` sections 2-5. Label without seeing Gourob's labels or any model output. Send your file to Aman.
 
 ## Writing
 

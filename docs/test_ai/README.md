@@ -1,7 +1,8 @@
-# Prompts for the AI and real test set (D1)
+# Prompts for the AI test set (D1)
 
-`prompts.csv` holds 100 natural text-to-video prompts. The same 100 prompts go to all three generators (proposed: Veo 3.1,
-Kling 2.5, Wan 2.2) and are also filmed as real clips, so every scene has one real version and three AI versions.
+`prompts.csv` holds 100 natural text-to-video prompts. The same 100 prompts go to all three generators
+([proposed choice](../tasks/README.md#generator-choice-proposed-22-december-2026)), so every scene has three AI versions. The prompts are no longer filmed as real clips (22 December 2026): the 100
+real clips are selected from Physics-IQ (end of this file).
 
 Columns: `prompt_id` (1-100), `scenario`, `prompt`.
 
@@ -15,13 +16,14 @@ upright cards, books, blocks) that falls in a chain, and an object tossed in an 
 ## Interleaved order
 
 Scenarios cycle in the order above by id (1 free_fall, 2 ramp_slide, ... 7 projectile_bin, 8 free_fall, ...), then 99 is
-free_fall and 100 is ramp_slide. Each person films one block of ids (Dhrubo 1-25, Gourob 26-50, Maidul 51-75, Aman 76-100), so
-the interleaving gives every block all 7 scenario types.
+free_fall and 100 is ramp_slide. The order was chosen when each person was to film a block of 25 ids, so that
+every block has all 7 scenario types; nobody films them any more.
 
 ## Rules for the prompts
 
 - Everyday household objects only; nothing fragile or dangerous, no faces, no animals, no vehicles except toys.
 - Recordable at home by one person with a phone on a tripod: tabletop or floor scale, action of 2-6 seconds.
+  (The prompts were written under this rule; they are no longer filmed.)
 - 1-2 sentences naming the action, objects and surface, with "static camera" and a viewpoint, and a light that casts
   visible shadows.
 - Rigid objects only (no cloth, plush toys, bean bags or sock balls), matching docs/real_test_protocol.md section 1.
@@ -36,11 +38,11 @@ the interleaving gives every block all 7 scenario types.
 
    ```
    original_name,generator,version,prompt_id,date,seed,terms
-   kling_007.mp4,Kling,2.5,7,2026-12-28,1234,"paid plan, research use allowed (terms of 2026-12-01)"
+   cog_007.mp4,CogVideoX,5B,7,2026-12-28,"1234; <settings>","CogVideoX License, academic research"
    clip_0412.mp4,real,Physics-IQ,,2026-12-29,,"dataset licence, as stated by the authors"
    ```
 
-   `seed` may hold the settings if the generator shows no seed. For real clips the generator is `real`, `version`
+   For AI clips `seed` holds the seed and the settings, as in the example. For real clips the generator is `real`, `version`
    is the dataset, and `prompt_id` and `seed` may stay empty.
 2. **Everyone:** run `python tools/m3_ingest.py check <folder> ...` and fix what it reports (missing metadata, clips under 2 s, HDR or
    uneven frame times). It changes nothing. Then share the folder with the person who ingests.
@@ -54,3 +56,10 @@ Sound is removed as well, because not every generator makes sound.
 ## Checking the prompt list
 
 Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed under D1 by an independent Claude Opus agent on 21 December 2026.
+
+## Real clips (D3)
+
+The 100 real clips come from Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models understand physical
+principles?*), licence CC-BY 4.0, attribution required. They cover `free_fall`, `rolling`, `billiards` and `dominoes` only and are not
+matched to the prompts. The selection will be listed in `physics_iq_selection.csv` in this folder (proposal; original file name,
+Physics-IQ scenario, our scene type, view, take). The videos stay out of git. Task: [../tasks/dhrubo.md](../tasks/dhrubo.md), D3.

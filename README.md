@@ -201,7 +201,7 @@ Full technical reference: [docs/generator.md](docs/generator.md).
 
 Done: the generator, the M1 and M2 datasets (validated), frozen baselines, the three-seed comparison of LoRA, 4-block fine-tuning
 and appearance augmentation, and the "before" figures on real (WISA) and AI-generated (Physion-Eval) video. Next, after the supervisor meeting of 20 December 2026: 300
-AI-generated test clips from three generators (100 each, natural prompts) plus 100 real clips recorded by the team, all annotated blind by two people, a vision-language model baseline,
+AI-generated test clips from three generators (100 each, natural prompts; free open models proposed) plus 100 real clips selected from Physics-IQ, all annotated blind by two people, a vision-language model as an extra baseline,
 and a final evaluation that reports every metric per generator to test domain generalisation, including timestamps. Training stays
 synthetic only. Details: [docs/HANDOFF.md](docs/HANDOFF.md),
 [docs/tasks/README.md](docs/tasks/README.md).
@@ -222,3 +222,5 @@ Contribution workflow: [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 - Physion-Eval (`PhysionLabs/Physion-Eval`): AI-generated test clips, test only, research and non-commercial use; never used for training.
 - WISA-80K (`qihoo360/WISA-80K`): source of the real clips; the footage was crawled online and its licence is unclear, so research use only
   ([docs/a3/README.md](docs/a3/README.md)).
+- Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models understand physical principles?*): CC BY 4.0, attribution
+  required; source of the 100 real clips of our own test set (not selected yet), test only.

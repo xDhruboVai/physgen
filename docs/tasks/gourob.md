@@ -35,20 +35,23 @@ mean ± std over 3 seeds per split, and whether unseen subtypes improve (with se
 
 ## G4a. Prompt list — moved to Dhrubo (21 December 2026)
 
-Now task D1 in [dhrubo.md](dhrubo.md). The list is done and reviewed. You need it (and M3a) before G4.
+Now task D1 in [dhrubo.md](dhrubo.md). The list is done and reviewed. G4 uses it.
 
 ## G4. Generate AI test videos on generator 1
 
-Follow `docs/real_test_protocol.md`, section 1. Needs D1 (prompts) and, for ingest, M3a (tool). Generator 1 (proposal: Veo 3.1)
-makes 100 clips from all 100 prompts, so you only need one generator account. For every clip record generator,
-version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
-videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
-`tools/m3_ingest.py` (M3a).
+Follow `docs/real_test_protocol.md`, section 1. Needs the supervisor's OK for the proposed
+generators; do not generate anything before it. Generator 1 (proposal): LTX-Video 2B, open weights, run on a free Kaggle GPU. Model version,
+pilot (7 clips first) and rules for the settings: [Generator choice](README.md#generator-choice-proposed-22-december-2026). It makes 100 clips from all 100 prompts, so you
+only need to run one generator. For every clip record generator,
+exact version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
+videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Write a
+`metadata.csv` next to them (columns as in `tools/m3_ingest.py`) and run `python tools/m3_ingest.py check <folder>`. Do not run the ingest
+yourself: it is one common run, see [Ingest and blinding](README.md#ingest-and-blinding).
 
-**Real clips (D6).** Also record real clips for prompts 26-50 (25 clips; Dhrubo records 1-25, Maidul 51-75, Aman 76-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
+No real clips to record any more (22 December 2026): the 100 real clips come from Physics-IQ (D3, Dhrubo).
 
-Done when: the 100 generator 1 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
-raw videos are kept.
+Done when: the 100 generator 1 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
+says where the raw videos are kept (no `sources.csv`).
 
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
 
@@ -132,7 +135,7 @@ annotator's own file leaves `source`, `generator` and `annotator_b` empty as in 
 
 ## G6. Annotate the test videos as annotator 1
 
-Annotate all 400 clips (300 AI + 100 real), after they have been renamed and shuffled by M3a. Protocol sections 2-5. Label without seeing Maidul's labels or
+Annotate all 400 clips (300 AI + 100 real), after they have been renamed and shuffled in the common ingest. Do not open `sources.csv` before both label files are in. Protocol sections 2-5. Label without seeing Maidul's labels or
 any model output. Send your `labels` file to Aman.
 
 ## Writing

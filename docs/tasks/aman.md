@@ -132,7 +132,8 @@ python tools/a7_adjudicate.py finalize labels_gourob.csv labels_maidul.csv --res
 
 The old A8 (mixing real clips into training) was dropped by the supervisor on 20 December 2026; training stays synthetic only.
 The new A8 adds a vision-language model (VLM, a multimodal LLM) as another model next to the VideoMAE models.
-Model choice and output format are assumed until confirmed (see `docs/tasks/README.md`).
+It is an extra baseline next to them, not a replacement (confirmed by the supervisor on 22 December 2026). Model choice, output format
+and zero-shot before fine-tuning are assumed until confirmed (see `docs/tasks/README.md`).
 
 **A8a. Zero-shot.** Choose a small open VLM that fits the compute (Kaggle T4 x2, your RTX 5060; for example Qwen2.5-VL 3B or 7B).
 Give it the clip frames and ask for JSON `{violation, class, onset_frame, offset_frame}`. Evaluate on a fixed subset of the
@@ -144,15 +145,9 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 Code in its own module (proposal: `baseline/vlm.py`), tests, and results folders with `run.json` and `metrics.json` like the other
 runs. Fix the prompt wording on synthetic val before touching any AI clip.
 
-## A8r. Record 25 real clips (prompts 76-100)
+## A8r. Record 25 real clips — DROPPED (22 December 2026)
 
-Part of the real half of the test set (D6): 100 real clips in total, 25 from each of the four team members (Dhrubo prompts 1-25, Gourob
-26-50, Maidul 51-75, you 76-100). Record one real clip per prompt in `docs/test_ai/prompts.csv` (Dhrubo writes it, task D1): phone on a
-tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible; own recordings only. Run them
-through `tools/m3_ingest.py` (M3a) with generator `real` and the device recorded, as in `docs/real_test_protocol.md`, section 1. This
-is a small task done on the side: it must not delay A8 (VLM baseline).
-
-Done when: 25 clips for prompts 76-100 are ingested, `sources.csv` has one row per clip, and the PR says where the raw videos are kept.
+Nobody films real clips any more: the real part of the test set is selected from Physics-IQ (D3, Dhrubo).
 
 ## A9. Final evaluation
 
@@ -160,7 +155,14 @@ Every model (frozen, LoRA last 4, 4-block, LoRA + augmentation, VLM zero-shot, V
 WISA real clips, Physion-Eval, our 300 AI clips and our 100 real clips. Three seeds where a model is trained, one table. Full-M2 training only for the final
 model and its "before" version (roughly 4 times the subset's training time).
 
-Report our 100 real clips as their own group: false-alarm rate, plus a per-prompt comparison of the real clip against each generator where useful (a real clip labelled as violating by both annotators is a finding to note, not an error to fix). Domain generalisation (supervisor decision D5): report every metric per generator (the three generators), including timestamps
+Report our 100 real clips as their own group: false-alarm rate overall and per scene type (`free_fall`, `rolling`, `billiards`, `dominoes`; scene type and scenario are in Dhrubo's
+selection list, D3). They come from Physics-IQ and are not matched to our prompts, so there is no per-prompt comparison; compare them
+with AI clips of the same four types only. Report the number of scenarios (18 by the dataset's descriptions, before D3's checks) with the
+clip count, and treat the clips of one scenario as a cluster in any uncertainty estimate, because its views and takes are not
+independent. Limitations to state: `docs/real_test_protocol.md`, section 7. A real clip labelled as violating by both annotators is a
+finding to note, not an error to fix.
+
+Domain generalisation (supervisor decision D5): report every metric per generator (the three generators), including timestamps
 (onset and offset error, segment F1). Thresholds come from synthetic val only. If anything (a threshold, the VLM prompt wording) is
 ever tuned on AI clips, use leave-one-generator-out: tune on two generators, test on the third, for each of the three.
 
