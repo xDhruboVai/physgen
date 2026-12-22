@@ -1,15 +1,15 @@
-"""M3a: turn raw generator outputs and phone recordings into the blind test set (docs/real_test_protocol.md, sections 1, 2, 4, 6).
+"""M3a: turn raw generator outputs and real clips into the blind test set (docs/real_test_protocol.md, sections 1, 2, 4, 6).
 
 Each input folder holds the raw videos and one `metadata.csv` with a row per video:
 
     original_name,generator,version,prompt_id,date,seed,terms
     kling_007.mp4,Kling,2.5,7,2026-12-28,1234,"paid plan, research use allowed (terms of 2026-12-01)"
-    IMG_0412.MOV,real,"Pixel 8, 1080p30",51,2026-12-29,,own recording
+    clip_0412.mp4,real,Physics-IQ,,2026-12-29,,"dataset licence, as stated by the authors"
 
-`version` is the model version, or the recording device for generator `real`. `seed` may hold the settings instead; it may only be
-empty for `real`. `prompt` is filled in from docs/test_ai/prompts.csv.
+`version` is the model version, or the dataset (or recording device) for generator `real`. `seed` may hold the settings instead.
+`seed` and `prompt_id` may only be empty for `real`. `prompt` is filled in from docs/test_ai/prompts.csv.
 
-    python tools/m3_ingest.py check  raw/kling raw/real_51_75                       each person, on their own clips; writes nothing
+    python tools/m3_ingest.py check  raw/kling raw/real                             each person, on their own clips; writes nothing
     python tools/m3_ingest.py ingest raw/* --out datasets/own_test                  once, with the folders of ALL FOUR people
 
 Ingest all folders in ONE run: ids are shuffled within a run, so separate runs would repeat ids and their order would show the
@@ -93,7 +93,7 @@ def read_folder(folder, prompts):
             r["generator"] = "real"
         for c in ("generator", "version", "date", "terms") + (() if r["generator"] == "real" else ("seed",)):
             if not r[c]:
-                hint = " (the recording device)" if c == "version" and r["generator"] == "real" else ""
+                hint = " (the dataset or recording device)" if c == "version" and r["generator"] == "real" else ""
                 problems.append(f"{where}: {c} is empty{hint}")
         if r["date"]:
             try:
@@ -101,11 +101,13 @@ def read_folder(folder, prompts):
             except ValueError:
                 problems.append(f"{where}: date must be YYYY-MM-DD, got {r['date']!r}")
         pid = int(r["prompt_id"]) if r["prompt_id"].isdecimal() else None
-        if pid not in prompts:
+        if r["generator"] == "real" and not r["prompt_id"]:
+            pass  # clips from an existing dataset do not follow our prompts
+        elif pid not in prompts:
             problems.append(f"{where}: prompt_id {r['prompt_id']!r} is not in prompts.csv")
         elif r.get("prompt") and r["prompt"] != prompts[pid]:
             problems.append(f"{where}: prompt differs from prompts.csv id {pid}; all generators must use the same prompts")
-        rows.append({**{c: r[c] for c in META}, "prompt_id": pid, "prompt": prompts.get(pid, ""), "path": path})
+        rows.append({**{c: r[c] for c in META}, "prompt_id": "" if pid is None else pid, "prompt": prompts.get(pid, ""), "path": path})
     for p in sorted(folder.iterdir()):
         if p.suffix.lower() in VIDEO_EXT and p.name.lower() not in listed:
             problems.append(f"{folder}: {p.name} has no row in metadata.csv")
@@ -127,7 +129,7 @@ def collect(folders, prompts):
     seen = {}
     for r in rows:  # the design is one clip per generator and prompt
         key = (r["generator"].lower(), r["prompt_id"])
-        if r["prompt_id"] is not None and key in seen:
+        if r["prompt_id"] != "" and key in seen:
             problems.append(f"{r['path']}: generator {r['generator']} already has a clip for prompt {r['prompt_id']} "
                             f"({seen[key]})")
         seen.setdefault(key, r["path"])

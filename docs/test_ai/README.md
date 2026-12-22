@@ -32,17 +32,18 @@ the interleaving gives every block all 7 scenario types.
 
 ## From raw videos to the blind test set (M3a)
 
-1. **Everyone:** put your raw videos in one folder per generator (and one for your real clips) with a `metadata.csv`:
+1. **Everyone:** put your raw videos in one folder per generator (and one for real clips) with a `metadata.csv`:
 
    ```
    original_name,generator,version,prompt_id,date,seed,terms
    kling_007.mp4,Kling,2.5,7,2026-12-28,1234,"paid plan, research use allowed (terms of 2026-12-01)"
-   IMG_0412.MOV,real,"Pixel 8, 1080p30",51,2026-12-29,,own recording
+   clip_0412.mp4,real,Physics-IQ,,2026-12-29,,"dataset licence, as stated by the authors"
    ```
 
-   `seed` may hold the settings if the generator shows no seed. For real clips the generator is `real` and `version` is the device.
+   `seed` may hold the settings if the generator shows no seed. For real clips the generator is `real`, `version`
+   is the dataset, and `prompt_id` and `seed` may stay empty.
 2. **Everyone:** run `python tools/m3_ingest.py check <folder> ...` and fix what it reports (missing metadata, clips under 2 s, HDR or
-   uneven phone recordings). It changes nothing. Then share the folder with the person who ingests.
+   uneven frame times). It changes nothing. Then share the folder with the person who ingests.
 3. **One person, once, with the folders of all four:** `python tools/m3_ingest.py ingest <all folders> --out datasets/own_test`. Separate
    runs would repeat the ids `v0001`, ... and show the generator by their order.
 4. The annotators get `clips/` only. `private/` (`sources.csv`, the id mapping, near-duplicates, rejected videos) stays closed until

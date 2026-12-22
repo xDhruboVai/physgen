@@ -85,12 +85,19 @@ def test_good_metadata_gets_the_prompt_text(tmp_path):
     (dict(date="28/12/2026"), "YYYY-MM-DD"),
     (dict(terms=""), "terms is empty"),
     (dict(seed=""), "seed is empty"),
-    (dict(generator="real", version=""), "recording device"),
+    (dict(generator="real", version=""), "dataset or recording device"),
     (dict(prompt="another prompt"), "differs from prompts.csv"),
 ])
 def test_bad_metadata_is_reported(tmp_path, change, expected):
     _, problems = m3.collect([folder(tmp_path / "a", [row("x.mp4", **change)])], PROMPTS)
     assert len(problems) == 1 and expected in problems[0]
+
+
+def test_real_clips_from_a_dataset_need_no_prompt(tmp_path):
+    kw = dict(version="Physics-IQ", seed="", terms="dataset licence")
+    f = folder(tmp_path / "a", [row("x.mp4", "real", "", **kw), row("y.mp4", "real", "", **kw)])
+    rows, problems = m3.collect([f], PROMPTS)
+    assert problems == [] and [(r["prompt_id"], r["prompt"]) for r in rows] == [("", ""), ("", "")]
 
 
 def test_files_and_rows_must_match(tmp_path):
