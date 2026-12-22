@@ -123,7 +123,8 @@ Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, 
 An offline HTML page, `tools/annotate.html`: one file, no internet, no libraries. It opens a local clip, steps frame by frame,
 lets the annotator pick class 0-3 and `artefact`, mark the onset and offset frames, write notes, and saves or appends rows in the
 `labels.csv` format of `docs/real_test_protocol.md`, section 5. Describe how you checked it (open it in a browser, label two clips)
-in the PR.
+in the PR. Label-format rules (22 December 2026): frames are converted to 24 fps units as in protocol section 4, and each
+annotator's own file leaves `source`, `generator` and `annotator_b` empty as in protocol section 5.
 
 ## G6. Annotate the test videos as annotator 1
 

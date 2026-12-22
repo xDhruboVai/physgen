@@ -1,6 +1,6 @@
 # Annotation protocol for the real / AI-generated test set (`test_real`)
 
-Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 (section 1 assignments 21 December 2026) after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
+Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 (section 1 assignments 21 December 2026; label-format rules 22 December 2026) after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
 
 ## 1. What goes in the set
 
@@ -40,7 +40,11 @@ Rendering artefacts (texture flicker, morphing shapes, objects appearing from no
 
 ## 4. How onset and offset are marked
 
-- Work frame by frame at the clip's native frame rate (convert timestamps to frames at 24 fps for the file).
+- Ingest keeps each clip's native frame rate (no resampling). Work frame by frame on the clip's native frames.
+- **Frame units in the file.** `onset_frame` and `offset_frame` are stored in frames at 24 fps, converted from the native frame
+  number as `floor(native_frame * 24 / fps + 0.5)` (halves round up, the same half-up rule as A7 finalize; in JavaScript
+  `Math.floor(native_frame * 24 / fps + 0.5)`). `offset_frame` stays exclusive and is converted the same way. The `fps` column
+  holds the clip's native fps. Example: a 30 fps clip with native onset 25 and offset 45 is stored as 20 and 36.
 - `onset_frame`: first frame in which the violation is visible. For class 3, the first frame in which the
   effect moves.
 - `offset_frame`: first frame after which the violation is no longer visible (exclusive, like the synthetic
@@ -53,7 +57,18 @@ Rendering artefacts (texture flicker, morphing shapes, objects appearing from no
 ```
 clip_file,source,generator,class,onset_frame,offset_frame,fps,artefact,annotator_a,annotator_b,notes
 v0001.mp4,ai,ModelX v2 (2026-09),2,31,52,24,0,ab,cd,"ball rises without contact"
-v0002.mp4,real,own recording,0,,,30,0,ab,cd,
+v0002.mp4,real,real,0,,,30,0,ab,cd,
+```
+
+The merged, adjudicated `labels.csv` (A7) has both annotator ids and `source` / `generator` filled.
+
+**Each annotator's own labels file** has the same columns in the same order, with `source` and `generator` left empty
+(annotation is blind; A7 fills them from `sources.csv` when merging), the annotator's own id in `annotator_a` and `annotator_b`
+empty. Example row (a 30 fps clip, native frames 25 and 45, stored at 24 fps as in section 4):
+
+```
+clip_file,source,generator,class,onset_frame,offset_frame,fps,artefact,annotator_a,annotator_b,notes
+v0003.mp4,,,2,20,36,30,0,ab,,"box slides on after it stops"
 ```
 
 ## 6. Checks before use
