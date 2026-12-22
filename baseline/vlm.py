@@ -181,7 +181,7 @@ def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FR
     os.makedirs(out, exist_ok=True)
     if m2:
         sub = m2_subset(m2, split, per_class, seed)
-        sub[["clip_id", "class", "scenario", "shard"]].to_csv(os.path.join(out, "subset.csv"), index=False)
+        sub[["clip_id", "class", "scenario", "shard"]].to_csv(os.path.join(out, "subset.csv"), index=False, lineterminator="\n")
         items, total = iter_m2(m2, sub), len(sub)
     else:
         total = limit or len(S.find_videos(videos))
@@ -202,17 +202,19 @@ def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FR
     if not rows:
         raise SystemExit("no video could be read")
     P = pd.DataFrame(rows)
-    P.to_csv(os.path.join(out, "scores.csv"), index=False)
+    P.to_csv(os.path.join(out, "scores.csv"), index=False, lineterminator="\n")
     settings = dict(model=model_id, prompt_version=prompt, n_frames=n_frames, yes_no_prompt=PROMPTS[prompt][0], json_prompt=PROMPTS[prompt][1],
                     peak_gpu_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None)
-    with open(os.path.join(out, "run.json"), "w") as f:
+    with open(os.path.join(out, "run.json"), "w", newline="\n") as f:
         json.dump(settings, f, indent=1)
     summary = dict(videos=len(P), failed=failed, flagged=float(P["pred_violation"].mean()),
                    unreadable_replies=int((~P["reply_ok"]).sum()), **{k: v for k, v in settings.items() if "prompt" not in k})
     if "class" in P.columns:
         summary["metrics"] = S.summarize(P)
-    with open(os.path.join(out, "summary.json"), "w") as f:
+    with open(os.path.join(out, "summary.json"), "w", newline="\n") as f:
         json.dump(summary, f, indent=1)
+    with open(os.path.join(out, "metrics.json"), "w", newline="\n") as f:
+        json.dump(summary.get("metrics", {}), f, indent=1)
     print(json.dumps(summary, indent=1))
     return summary
 

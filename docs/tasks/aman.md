@@ -135,7 +135,9 @@ The new A8 adds a vision-language model (VLM, a multimodal LLM) as another model
 It is an extra baseline next to them, not a replacement (confirmed by the supervisor on 22 December 2026). Model choice, output format
 and zero-shot before fine-tuning are assumed until confirmed (see `docs/tasks/README.md`).
 
-**A8a. Zero-shot.** Choose a small open VLM that fits the compute (Kaggle T4 x2, your RTX 5060; for example Qwen2.5-VL 3B or 7B).
+**A8a. Zero-shot — DONE (23 December 2026).** Result: `results/a8a_vlm_zero_shot_summary.md`; Qwen3-VL-2B-Instruct, 16 frames, prompt v1 (v2 tried on synthetic val, same AUROC). Physion-Eval AUROC 0.655, synthetic test_id subset 0.545, real WISA false alarms 0 of 295; the model's own flag almost never fires. Folders `results/vlm0_v1_*`, `results/vlm_tune_val_v{1,2}`. A8b not started.
+
+**A8a (task text).** Choose a small open VLM that fits the compute (Kaggle T4 x2, your RTX 5060; for example Qwen2.5-VL 3B or 7B).
 Give it the clip frames and ask for JSON `{violation, class, onset_frame, offset_frame}`. Evaluate on a fixed subset of the
 synthetic test splits (write the subset down), the 295 held-out WISA real clips and Physion-Eval, with the same metrics as
 `baseline/`: AUROC where a score exists, class F1, onset and offset error, segment F1.

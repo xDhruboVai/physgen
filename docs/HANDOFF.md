@@ -60,7 +60,7 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | One common ingest of everyone's folders (`tools/m3_ingest.py ingest`). `sources.csv` shows the generators, so it is committed only after both label files are in; the private mapping never | one person who is not an annotator (proposal: Dhrubo, not decided) | the 300 AI clips and the 100 real clips, each folder checked with `m3_ingest.py check` |
 | Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | the common ingest |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
-| VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
+| VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | A8a zero-shot done: `results/a8a_vlm_zero_shot_summary.md`, `baseline/vlm.py`; A8b not started |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
 | Thesis writing | all four | results |
 
