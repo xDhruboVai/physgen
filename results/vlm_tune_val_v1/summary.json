@@ -1,0 +1,81 @@
+{
+ "videos": 40,
+ "failed": [],
+ "flagged": 0.05,
+ "unreadable_replies": 0,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "n_frames": 16,
+ "peak_gpu_gb": 4.51,
+ "metrics": {
+  "all": {
+   "videos": 40,
+   "clean": 10,
+   "violating": 30,
+   "false_alarm_rate": 0.0,
+   "detection_rate": 0.06666666666666667,
+   "class_accuracy": 0.0,
+   "auroc": 0.49000000000000005,
+   "mean_tiou": 0.0062834224598930484
+  },
+  "by_source": {
+   "billiards": {
+    "videos": 5,
+    "clean": 0,
+    "violating": 5,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "mean_tiou": 0.0
+   },
+   "dominoes": {
+    "videos": 9,
+    "clean": 3,
+    "violating": 6,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.3333333333333333,
+    "class_accuracy": 0.0,
+    "auroc": 0.4444444444444444,
+    "mean_tiou": 0.03141711229946524
+   },
+   "free_fall": {
+    "videos": 3,
+    "clean": 1,
+    "violating": 2,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "auroc": 0.0,
+    "mean_tiou": 0.0
+   },
+   "ramp_slide": {
+    "videos": 12,
+    "clean": 2,
+    "violating": 10,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "auroc": 0.65,
+    "mean_tiou": 0.0
+   },
+   "rolling": {
+    "videos": 4,
+    "clean": 2,
+    "violating": 2,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "auroc": 1.0,
+    "mean_tiou": 0.0
+   },
+   "stack": {
+    "videos": 7,
+    "clean": 2,
+    "violating": 5,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "auroc": 0.8,
+    "mean_tiou": 0.0
+   }
+  }
+ }
+}

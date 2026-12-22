@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "prompt_version": "v1",
+ "n_frames": 16,
+ "yes_no_prompt": "These are {n} frames, in time order, from one short video of everyday rigid objects (a ball, box, cup, dominoes or similar) filmed by a static camera. Each frame is preceded by its number. Does the video show anything that physics does not allow? Examples: an object passing through another, moving or stopping with nothing touching it, floating or falling upwards, a shadow that points the wrong way or does not follow its object, or an effect that happens before its cause. Answer with one word: yes or no.",
+ "json_prompt": "These are {n} frames, in time order, from one short video of everyday rigid objects (a ball, box, cup, dominoes or similar) filmed by a static camera. Each frame is preceded by its number. Decide whether the video breaks physics. Classes: 1 = shadow or lighting is inconsistent, 2 = mechanics (passing through objects, motion without contact, floating, impossible bounce), 3 = causality (an effect before its cause). Reply with only JSON: {{\"violation\": true or false, \"class\": 0 to 3 (0 if none), \"onset_frame\": frame number where it first appears or null, \"offset_frame\": frame number after which it is no longer visible or null}}. Frame numbers are those printed before the frames.",
+ "peak_gpu_gb": 4.51
+}
