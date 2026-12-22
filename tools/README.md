@@ -18,6 +18,7 @@ Run from the repository root.
 | `a5_aug_probes.py` | A5: shortcut probes on original and augmented frames, writes `results/m2_aug_probes.csv`. |
 | `a6b_summary.py` | A6b: compares plain and augmented runs on real and AI video, writes `results/a6b_aug_summary.md`. |
 | `compare_packs.py` | Compares two `m2_pack` archives member by member (name, size, CRC-32). |
+| `m3_ingest.py` | M3a: checks raw test videos (`check`) and turns them into the blind, shuffled test set with `sources.csv` (`ingest`). See [../docs/test_ai/README.md](../docs/test_ai/README.md). |
 | `make_figures.py` | Draws `docs/figures/m2_auroc_by_split.png` from the metrics files (needs matplotlib). |
 | `verify_pack.py` | Checks that a `m2_pack` archive decompresses to exactly the files of the source tree. |
 

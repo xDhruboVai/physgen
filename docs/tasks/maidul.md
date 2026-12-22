@@ -30,7 +30,10 @@ python kaggle/push.py --account ~/.kaggle-maidul --user maidul619 --slug physgen
 
 For seed 2 replace `s1` with `s2`.
 
-## M3a. Ingest tool (do first)
+## M3a. Ingest tool — DONE (22 December 2026)
+
+`tools/m3_ingest.py`, tests in `tests/test_m3_ingest.py`. How to use it: [../test_ai/README.md](../test_ai/README.md). Each person runs
+`check` on their own clips; `ingest` runs once, on the folders of all four. The task as it was set:
 
 `tools/m3_ingest.py` with tests in `tests/`. Input: raw generator outputs and their metadata. It:
 
