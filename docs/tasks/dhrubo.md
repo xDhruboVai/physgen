@@ -27,9 +27,9 @@ Done when: `docs/test_ai/prompts.csv` has exactly 100 rows with ids 1-100 and no
 
 ## D2. Generate AI test videos on generator 3 (stage 2)
 
-Follow `docs/real_test_protocol.md`, section 1. Needs the supervisor's OK for the proposed
-generators; do not generate anything before it. Generator 3 (proposal): Wan 2.2 TI2V-5B, open weights, run on a free Kaggle GPU. Model version,
-pilot (7 clips first) and rules for the settings: [Generator choice](README.md#generator-choice-proposed-22-december-2026). It makes 100 clips from all 100 prompts, so you
+Follow `docs/real_test_protocol.md`, section 1. Can start now, with the
+pilot. Generator 3: Wan 2.2 TI2V-5B, open weights, run on a free Kaggle GPU. Model version,
+pilot (7 clips first) and rules for the settings: [Generator choice](README.md#generator-choice-final-23-december-2026). It makes 100 clips from all 100 prompts, so you
 only need to run one generator. For every clip record generator,
 exact version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
 videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Write a

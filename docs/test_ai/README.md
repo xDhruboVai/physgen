@@ -1,7 +1,7 @@
 # Prompts for the AI test set (D1)
 
 `prompts.csv` holds 100 natural text-to-video prompts. The same 100 prompts go to all three generators
-([proposed choice](../tasks/README.md#generator-choice-proposed-22-december-2026)), so every scene has three AI versions. The prompts are no longer filmed as real clips (22 December 2026): the 100
+([final choice](../tasks/README.md#generator-choice-final-23-december-2026)), so every scene has three AI versions. The prompts are no longer filmed as real clips (22 December 2026): the 100
 real clips are selected from Physics-IQ (end of this file).
 
 Columns: `prompt_id` (1-100), `scenario`, `prompt`.
