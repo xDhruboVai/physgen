@@ -256,7 +256,7 @@ def phase_denoise(job, ids, device):
         save_atomic(paths(job, pid)["denoise"], lambda p: p.write_text(json.dumps(record)))
         save_atomic(paths(job, pid)["latents"], lambda p: torch.save(latents, p))
         print(f"prompt {pid}: denoised in {seconds:.0f} s")
-        if first:
+        if first and job["steps"] >= 10:  # with very few steps (the self-test) it would mislead
             first = False
             hours = seconds * 100 / job["workers"] / 3600
             print(f"PROJECTION: {seconds / 60:.1f} min per clip; 100 clips on {job['workers']} GPU(s) take about "
@@ -339,6 +339,15 @@ def each_clip(ids, one):
 
 
 PHASES = {"encode": phase_encode, "denoise": phase_denoise, "decode": phase_decode}
+
+
+def print_peak_memory():
+    """Shows how close this process came to the limit of its GPU."""
+    import torch
+    gib = 2 ** 30
+    print(f"peak GPU memory: {torch.cuda.max_memory_allocated() / gib:.1f} GiB allocated, "
+          f"{torch.cuda.max_memory_reserved() / gib:.1f} GiB reserved, of "
+          f"{torch.cuda.get_device_properties(0).total_memory / gib:.1f} GiB on the card", flush=True)
 
 
 # ---- parent ----
@@ -503,7 +512,11 @@ def main(argv=None):
         import transformers.utils.logging
         diffusers.utils.logging.disable_progress_bar()  # they would fill the notebook with thousands of lines
         transformers.utils.logging.disable_progress_bar()
-        return 1 if PHASES[a.phase](job, parse_ids(a.ids), job["device"]) else 0
+        try:
+            return 1 if PHASES[a.phase](job, parse_ids(a.ids), job["device"]) else 0
+        finally:  # also after a crash, such as running out of memory while loading
+            if job["device"] == "cuda":
+                print_peak_memory()
     try:
         return generate(a)
     except ValueError as e:

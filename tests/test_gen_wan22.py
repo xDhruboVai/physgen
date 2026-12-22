@@ -82,6 +82,15 @@ def test_decode_retries_with_tiling():
         assert tiled and out.sum() == 2
 
 
+def test_peak_memory_line(monkeypatch, capsys):
+    torch = pytest.importorskip("torch")
+    monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 10 * 2 ** 30)
+    monkeypatch.setattr(torch.cuda, "max_memory_reserved", lambda: 12 * 2 ** 30)
+    monkeypatch.setattr(torch.cuda, "get_device_properties", lambda i: type("P", (), {"total_memory": 15 * 2 ** 30})())
+    g.print_peak_memory()
+    assert "10.0 GiB allocated, 12.0 GiB reserved, of 15.0 GiB" in capsys.readouterr().out
+
+
 def test_outputs_pass_m3_check(tmp_path):
     pytest.importorskip("cv2")
     pytest.importorskip("imageio_ffmpeg")
@@ -120,3 +129,7 @@ def test_notebook():
         ast.parse(c)
     assert all(not c["outputs"] for c in nb["cells"] if c["cell_type"] == "code")
     assert 'PROMPT_IDS = "1-7"' in code[0]
+    test, real = code[2], code[3]  # the self-test runs before the real run, at the same size
+    assert '"--steps", "2"' in test and "/tmp/wan22_selftest" in test and "raise SystemExit" in test
+    for name in ("str(WIDTH)", "str(HEIGHT)", "str(FRAMES)"):
+        assert name in test and name in real
