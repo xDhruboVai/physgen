@@ -103,4 +103,5 @@ the prompts, so there is no per-prompt comparison; compare them with AI clips of
 - Our set has no real clips of ramp sliding, stacks or throwing.
 - Views and takes of one scenario are not independent. Report the number of scenarios (18 by the dataset's descriptions, before the D3
   checks) with the clip count, and treat the clips of a scenario as a cluster in any uncertainty estimate.
-- Annotators may recognise real clips by their look, which limits the blinding.
+- Annotators may recognise real clips by their look, which limits the blinding. The frame rate and resolution can also hint at the
+  generator, because ingest keeps both native (CogVideoX-5B, if used, makes 8 fps clips).

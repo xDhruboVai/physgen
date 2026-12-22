@@ -38,11 +38,11 @@ every block has all 7 scenario types; nobody films them any more.
 
    ```
    original_name,generator,version,prompt_id,date,seed,terms
-   kling_007.mp4,Kling,2.5,7,2026-12-28,1234,"paid plan, research use allowed (terms of 2026-12-01)"
+   cog_007.mp4,CogVideoX,5B,7,2026-12-28,"1234; <settings>","CogVideoX License, academic research"
    clip_0412.mp4,real,Physics-IQ,,2026-12-29,,"dataset licence, as stated by the authors"
    ```
 
-   `seed` may hold the settings if the generator shows no seed. For real clips the generator is `real`, `version`
+   For AI clips `seed` holds the seed and the settings, as in the example. For real clips the generator is `real`, `version`
    is the dataset, and `prompt_id` and `seed` may stay empty.
 2. **Everyone:** run `python tools/m3_ingest.py check <folder> ...` and fix what it reports (missing metadata, clips under 2 s, HDR or
    uneven frame times). It changes nothing. Then share the folder with the person who ingests.
