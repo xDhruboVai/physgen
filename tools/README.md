@@ -22,6 +22,12 @@ Run from the repository root.
 | `make_figures.py` | Draws `docs/figures/m2_auroc_by_split.png` from the metrics files (needs matplotlib). |
 | `verify_pack.py` | Checks that a `m2_pack` archive decompresses to exactly the files of the source tree. |
 
+## Annotation
+
+| File | What it does |
+|---|---|
+| `annotate.html` | G6a: offline page for labelling test clips. Open it in a browser (double-click), type your annotator id, open the clips, label, save `labels.csv`. Native frames are converted to 24 fps on saving, see [../docs/real_test_protocol.md](../docs/real_test_protocol.md) sections 4 and 5. Checked by `tests/test_annotate_html.py`. |
+
 ## Machine guards for long jobs
 
 | File | What it does |
