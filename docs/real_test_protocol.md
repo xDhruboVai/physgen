@@ -1,24 +1,32 @@
 # Annotation protocol for the real / AI-generated test set (`test_real`)
 
-Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 (section 1 assignments 21 December 2026; label-format rules 22 December 2026) after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
+Draft for doc section 10 ("The real set needs a written annotation protocol"). Updated 20 December 2026 (section 1 assignments 21 December 2026; label-format rules, supervisor's answers on the generators and Physics-IQ as the real part 22 December 2026) after the supervisor meeting ([supervisor/11_meeting_2026-12-20.md](supervisor/11_meeting_2026-12-20.md)).
 
 ## 1. What goes in the set
 
-- **AI-generated clips, 300 in total:** three video generators, 100 clips each (proposal: Veo 3.1, Kling 2.5, Wan 2.2; not yet confirmed).
-  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2). Updated 21 December 2026.
+- **AI-generated clips, 300 in total:** three video generators, 100 clips each. The supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2 on
+  22 December 2026; the team wants to generate for free, so the final choice is under review ([tasks/README.md](tasks/README.md#generator-choice-under-review)).
+  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2).
 - **Natural prompts.** The prompts describe ordinary scenes and never ask for a violation. Violations are whatever the generators produce.
   Class balance is not forced; we report the natural violation rate per generator.
 - Clips of 2-6 s with rigid objects and a static camera (no fluids, cloth, people or animals; same scope as the synthetic data).
-- Metadata for every clip: generator, version, `prompt_id`, prompt, date, seed or settings, and the generator's terms-of-use note
+- Metadata for every AI clip: generator, exact version, `prompt_id`, prompt, date, seed or settings, and the generator's terms-of-use note
   (`sources.csv`, written by `tools/m3_ingest.py`).
-- **Real part (D6): 100 real clips**, recorded by the team, 25 per person by prompt id (Dhrubo 1-25, Gourob 26-50, Maidul 51-75, Aman 76-100; own recordings, so no licence issue; no internet clips unless the licence clearly allows research use): phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Where practical, one real recording per prompt of `prompts.csv`, so each prompt has a real version and three AI versions of the same scene. They are expected to be violation-free; in `sources.csv` use generator `real` and record the device. They measure false alarms on real video that is matched in content to the AI clips.
+- **Real part (D6): 100 real clips selected from Physics-IQ** (D3, Dhrubo; Google DeepMind, 2025, licence CC-BY 4.0, attribution required,
+  static cameras). Accepted by the supervisor on 22 December 2026 instead of filming our own clips. By the dataset's descriptions 18 of its
+  66 scenarios match our scene types (`free_fall` 4, `rolling` 6, `billiards` 5, `dominoes` 3; none for `ramp_slide`, `stack` or
+  `projectile_bin`), each with 3 views and 2 takes, about 108 clips. Each selected clip is watched and checked: rigid objects, static
+  camera, event matches the scene type, no people or hands in the scenario. The clips are 8 s long and ingest keeps the first 6 s, so a
+  2-6 s window is cut beforehand if the event is not in that part. The selection is committed as a text list, never the videos.
+  In `sources.csv`: generator `real`, version `Physics-IQ`, `prompt_id` and `prompt` empty, `original_name` the dataset file name, `terms`
+  CC-BY 4.0 with the attribution. The clips are expected to be violation-free and measure false alarms on real video.
 - The 295 held-out WISA real clips (A3) stay as the second real test. Own test set in total: 400 clips (300 AI + 100 real).
 - Store each clip as MP4 plus one row in `labels.csv` (below). Keep the original resolution;
   resizing to the model input happens at evaluation time. Videos stay out of git.
 
 ## 2. Who labels
 
-- All 400 clips (real ones included) are renamed to random ids and shuffled before annotation (`tools/m3_ingest.py`, M3a), so the annotators do not know the generator or which clips are real. A real clip labelled as violating by both annotators is a finding to note, not an error to fix.
+- All 400 clips (real ones included) are renamed to random ids and shuffled before annotation (`tools/m3_ingest.py`, M3a), so the annotators are not told the generator or which clips are real (they may still recognise real clips by their look, section 7). A real clip labelled as violating by both annotators is a finding to note, not an error to fix.
 - Two annotators label every clip independently, without seeing each other's labels or any model output.
 - A third person resolves disagreements (class differs, or onset/offset differ by more than 6 frames at 24 fps).
 - Where the two agree, the final onset and offset are the mean of their two frames, rounded half up (`tools/a7_adjudicate.py`, compare/finalize).
@@ -73,13 +81,23 @@ v0003.mp4,,,2,20,36,30,0,ab,,"box slides on after it stops"
 
 ## 6. Checks before use
 
-- No clip appears in two splits or twice in the set (check by perceptual hash).
+- No clip appears in two splits or twice in the set (check by perceptual hash). Flags between Physics-IQ views
+  or takes of the same scenario are expected: look at them, do not reject them automatically.
 - Class balance and source balance are reported with the results.
 - Keep the raw annotations of both annotators alongside the resolved labels.
 
 ## 7. Domain-generalisation evaluation
 
 Supervisor decision D5 (20 December 2026): test whether a model detects the violations, and their timestamps, in videos from a generator
-it has not seen. The 100 real clips are reported as their own group (false-alarm rate, and per prompt against each generator where useful). Every metric (violation detection, class, onset and offset error, segment F1) is reported per generator. Thresholds
+it has not seen. Every metric (violation detection, class, onset and offset error, segment F1) is reported per generator. Thresholds
 come from synthetic validation data only. If anything (a threshold, the prompt wording of the VLM) is ever tuned on AI clips, use
 leave-one-generator-out: tune on two generators, test on the third, for each of the three, and report the third generator only.
+
+**Real clips.** The 100 real clips are reported as their own group: false-alarm rate overall and per scene type. They are not matched to
+the prompts, so there is no per-prompt comparison; compare them with AI clips of the same four scene types only (`free_fall`, `rolling`,
+`billiards`, `dominoes`). Limitations to state with the results:
+
+- Our set has no real clips of ramp sliding, stacks or throwing.
+- Views and takes of one scenario are not independent. Report the number of scenarios (18 by the dataset's descriptions, before the D3
+  checks) with the clip count, and treat the clips of a scenario as a cluster in any uncertainty estimate.
+- Annotators may recognise real clips by their look, which limits the blinding.

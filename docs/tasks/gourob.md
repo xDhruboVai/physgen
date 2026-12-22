@@ -39,15 +39,16 @@ Now task D1 in [dhrubo.md](dhrubo.md). The list is done and reviewed. You need i
 
 ## G4. Generate AI test videos on generator 1
 
-Follow `docs/real_test_protocol.md`, section 1. Needs D1 (prompts) and, for ingest, M3a (tool). Generator 1 (proposal: Veo 3.1)
-makes 100 clips from all 100 prompts, so you only need one generator account. For every clip record generator,
+Follow `docs/real_test_protocol.md`, section 1. Needs D1 (prompts) and, for ingest, M3a (tool). Generator 1 was approved as Veo 3.1 by the supervisor on
+22 December 2026, but the team wants to generate for free, so the final choice is under review: do not start generating and do not pay
+for a plan before it is made, see [Generator choice](README.md#generator-choice-under-review). The generator makes 100 clips from all 100 prompts, so you only need one generator account. For every clip record generator,
 version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
 videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
 `tools/m3_ingest.py` (M3a).
 
-**Real clips (D6).** Also record real clips for prompts 26-50 (25 clips; Dhrubo records 1-25, Maidul 51-75, Aman 76-100), one real recording per prompt where practical, so each prompt has a real version and three AI versions of the same scene. Phone on a tripod, static camera, 1080p at 24 or 30 fps, 2-6 s, rigid objects, a lamp so shadows are visible. Own recordings only (no internet clips unless the licence clearly allows research use). In `sources.csv` use generator `real` and record the device. Real clips are expected to be violation-free but are annotated like every other clip.
+No real clips to record any more (22 December 2026): the 100 real clips come from Physics-IQ (D3, Dhrubo).
 
-Done when: the 100 generator 1 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
+Done when: the 100 generator 1 clips are ingested, `sources.csv` has one row per clip, and the PR says where the
 raw videos are kept.
 
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)

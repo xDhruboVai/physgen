@@ -46,7 +46,7 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | "Before" figures (A4): `results/a4_before_summary.md`, `results/score_{real,ai}_*` | done (frozen heads 3 seeds, LoRA seed 0, 4-block seed 0) | real clean-clip false alarms 0.27-0.49 (4-block seed 0 is the highest: 0.492); AI AUROC 0.556-0.579 (frozen heads 0.565 +- 0.012, LoRA seed 0 0.570, 4-block 0.571); frames.json not in git |
 | Augmentation on real and AI video (A6b): `results/a6b_aug_summary.md`, `results/score_{real,ai}_*` | done | 3 seeds each, plain LoRA vs LoRA + augmentation: real clean clips flagged 0.412 vs 0.364, AI AUROC 0.574 vs 0.570, both within the seed spread (sample sd, n-1); AI false alarms and detection both drop (0.439 to 0.311, 0.545 to 0.409), which looks like a threshold shift |
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
-| Real / AI test set annotation protocol | updated 20 December for the 400-clip set (300 AI from three generators, 100 real) | `docs/real_test_protocol.md`; meeting record `docs/supervisor/11_meeting_2026-12-20.md` |
+| Real / AI test set annotation protocol | updated 22 December for the 400-clip set (300 AI from three generators, 100 real from Physics-IQ) | `docs/real_test_protocol.md`; meeting record and the email answers of 22 December: `docs/supervisor/11_meeting_2026-12-20.md` |
 | Label agreement and adjudication tool (A7) | done (tool only; no labels yet) | `tools/a7_adjudicate.py`, `tests/test_a7_adjudicate.py`; needs Gourob's and Maidul's `labels.csv` |
 | Annotation page (G6a) | done | `tools/annotate.html`, `tests/test_annotate_html.py`; writes each annotator's `labels.csv` as in protocol sections 4 and 5 |
 
@@ -55,14 +55,16 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Item | Who | Blocked by |
 |---|---|---|
 | ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026. Ingest tool (M3a) | Maidul | nothing; do first |
-| Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate one generator each (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo, all 100 prompts) and record 25 real clips each (D3 prompts 1-25 Dhrubo, G4 26-50 Gourob, M3 51-75 Maidul, A8r 76-100 Aman) | Gourob, Maidul, Dhrubo, Aman (real clips) | D1, M3a |
-| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested |
+| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo) | Gourob, Maidul, Dhrubo | final choice of free generators, see [tasks/README.md](tasks/README.md#generator-choice-under-review); M3a |
+| Our own test set, real part: 100 real violation-free clips selected from the existing dataset Physics-IQ (D3); nobody films real clips any more | Dhrubo | selection: nothing, can start now; ingest: M3a |
+| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated or selected, and ingested |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
 | VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
 | Thesis writing | all four | results |
 
-Open items assumed until the supervisor confirms them (generators, VLM scope and compute): [tasks/README.md](tasks/README.md).
+On 22 December 2026 the supervisor approved the generators, Physics-IQ as the real part and the VLM as an extra baseline. Still open or
+assumed (final generator choice, because the team wants to generate for free; VLM output format and order of work, compute, deadline): [tasks/README.md](tasks/README.md).
 
 ## 4. Where everything is
 

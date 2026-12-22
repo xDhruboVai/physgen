@@ -37,19 +37,24 @@ For seed 2 replace `s1` with `s2`.
 - checks the length is 2-6 s: trims to the first 6 s if longer, rejects if shorter than 2 s;
 - converts to H.264 MP4 at the native frame rate;
 - renames to random ids `v0001.mp4` ... in shuffled order, so annotators do not see the generator;
-- flags near-duplicates by perceptual hash (protocol section 6);
+- flags near-duplicates by perceptual hash (protocol section 6); it only flags and never rejects them automatically, because flags are
+  expected between Physics-IQ views and takes of the same scenario;
 - writes `sources.csv` with columns `clip_file,generator,version,prompt_id,prompt,date,seed,original_name,terms`, and a private
   mapping file (random id to original name) that is never committed.
 
+For real clips (generator `real`, version `Physics-IQ`; D3) `prompt_id` and `prompt` may be empty; the tool must accept that.
+
 ## M3. Generate AI test videos on generator 2
 
-Needs D1 (prompts, written by Dhrubo; done) and M3a. Generator 2 (proposal: Kling 2.5) makes 100 clips from all 100
-prompts, so you only need one generator account. **Real clips (D6).** Also record real clips for prompts 51-75 (25 clips; Dhrubo records
-1-25, Gourob 26-50, Aman 76-100): same setup as in G4 (phone on a tripod, static camera, 1080p, 2-6 s, a lamp, own recordings,
-generator `real`, device recorded). Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the
+Needs D1 (prompts, written by Dhrubo; done) and M3a. Generator 2 was approved as Kling 2.5 by the supervisor on
+22 December 2026, but the team wants to generate for free, so the final choice is under review: do not start generating and do not pay
+for a plan before it is made, see [Generator choice](README.md#generator-choice-under-review). The generator makes 100 clips from all 100
+prompts, so you only need one generator account. Same rules as G4: record generator, version, `prompt_id`, date, seed or settings and the
 terms-of-use note for every clip, do not force violations, keep videos out of git. Run the clips through `tools/m3_ingest.py` (M3a).
 
-Done when: the 100 generator 2 clips and your 25 real clips are ingested, `sources.csv` has one row per clip, and the PR says where the
+No real clips to record any more (22 December 2026): the 100 real clips come from Physics-IQ (D3, Dhrubo).
+
+Done when: the 100 generator 2 clips are ingested, `sources.csv` has one row per clip, and the PR says where the
 raw videos are kept.
 
 ## M4. Augmented LoRA run, seed 1 (job 9) — DONE (15 December, test_id AUROC 0.784)
