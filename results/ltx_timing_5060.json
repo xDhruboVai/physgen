@@ -1,0 +1,35 @@
+{
+ "model": "ltxv-2b-0.9.6-distilled-04-25",
+ "width": 704,
+ "height": 480,
+ "frames": 97,
+ "steps": 8,
+ "seed": 0,
+ "load_seconds": {
+  "text_encoder_load": 7.2,
+  "encode_prompts": 2.6,
+  "transformer_vae_load": 10.6
+ },
+ "clips": [
+  {
+   "prompt_id": 1,
+   "seconds": 13.7,
+   "frames": 97,
+   "file": "prompt001_seed0.mp4"
+  },
+  {
+   "prompt_id": 2,
+   "seconds": 165.2,
+   "frames": 97,
+   "file": "prompt002_seed0.mp4"
+  },
+  {
+   "prompt_id": 3,
+   "seconds": 10.0,
+   "frames": 97,
+   "file": "prompt003_seed0.mp4"
+  }
+ ],
+ "peak_gpu_gb": 5.96,
+ "note": "prompt 2 (165.2 s) includes a pause by tools/guarded.py for system RAM at 92 percent; its true time is not known. Use prompts 1 and 3. Produced by: HF_HOME=<cache> PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PHYSGEN_VRAM_GB=7 python tools/guarded.py --name ltx_timing --gpu-pause 70 --gpu-resume 62 --gpu-only --cores 6 -- python -X faulthandler -u tools/gen_timing_ltx.py --out <folder> --prompts 1,2,3"
+}
