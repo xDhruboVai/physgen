@@ -1,7 +1,7 @@
 # Prompts for the AI test set (D1)
 
-`prompts.csv` holds 100 natural text-to-video prompts. The same 100 prompts go to all three generators (Veo 3.1,
-Kling 2.5 and Wan 2.2 are approved; the final choice is under review, see [../tasks/README.md](../tasks/README.md)), so every scene has three AI versions. The prompts are no longer filmed as real clips (22 December 2026): the 100
+`prompts.csv` holds 100 natural text-to-video prompts. The same 100 prompts go to all three generators
+([proposed choice](../tasks/README.md#generator-choice-proposed-22-december-2026)), so every scene has three AI versions. The prompts are no longer filmed as real clips (22 December 2026): the 100
 real clips are selected from Physics-IQ (end of this file).
 
 Columns: `prompt_id` (1-100), `scenario`, `prompt`.
@@ -31,6 +31,29 @@ every block has all 7 scenario types; nobody films them any more.
 - Ordinary physical events only: no prompt asks for or hints at a violation. Words such as impossible, glitch, magic, wrong,
   floating (and the others listed in `tools/check_prompts.py`) are not allowed.
 - No duplicates, each under 400 characters.
+
+## From raw videos to the blind test set (M3a)
+
+1. **Everyone:** put your raw videos in one folder per generator (and one for real clips) with a `metadata.csv`:
+
+   ```
+   original_name,generator,version,prompt_id,date,seed,terms
+   kling_007.mp4,Kling,2.5,7,2026-12-28,1234,"paid plan, research use allowed (terms of 2026-12-01)"
+   clip_0412.mp4,real,Physics-IQ,,2026-12-29,,"dataset licence, as stated by the authors"
+   ```
+
+   `seed` may hold the settings if the generator shows no seed. For real clips the generator is `real`, `version`
+   is the dataset, and `prompt_id` and `seed` may stay empty.
+2. **Everyone:** run `python tools/m3_ingest.py check <folder> ...` and fix what it reports (missing metadata, clips under 2 s, HDR or
+   uneven frame times). It changes nothing. Then share the folder with the person who ingests.
+3. **One person, once, with the folders of all four:** `python tools/m3_ingest.py ingest <all folders> --out datasets/own_test`. Separate
+   runs would repeat the ids `v0001`, ... and show the generator by their order.
+4. The annotators get `clips/` only. `private/` (`sources.csv`, the id mapping, near-duplicates, rejected videos) stays closed until
+   both label files are in; `sources.csv` is committed after that, the mapping never.
+
+Sound is removed as well, because not every generator makes sound.
+
+## Checking the prompt list
 
 Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed under D1 by an independent Claude Opus agent on 21 December 2026.
 

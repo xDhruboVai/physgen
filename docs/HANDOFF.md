@@ -54,17 +54,18 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 
 | Item | Who | Blocked by |
 |---|---|---|
-| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026. Ingest tool (M3a) | Maidul | nothing; do first |
-| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo) | Gourob, Maidul, Dhrubo | final choice of free generators, see [tasks/README.md](tasks/README.md#generator-choice-under-review); M3a |
-| Our own test set, real part: 100 real violation-free clips selected from the existing dataset Physics-IQ (D3); nobody films real clips any more | Dhrubo | selection: nothing, can start now; ingest: M3a |
-| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated or selected, and ingested |
+| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Ingest tool (M3a)~~ done, `tools/m3_ingest.py`, how to use it in `docs/test_ai/README.md`. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026 | Maidul, Gourob | done |
+| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo) | Gourob, Maidul, Dhrubo | the supervisor's OK for the proposed free generators, then a pilot: [tasks/README.md](tasks/README.md#generator-choice-proposed-22-december-2026) |
+| Our own test set, real part: 100 real violation-free clips selected from the existing dataset Physics-IQ (D3); nobody films real clips any more | Dhrubo | nothing; can start now |
+| One common ingest of everyone's folders (`tools/m3_ingest.py ingest`). `sources.csv` shows the generators, so it is committed only after both label files are in; the private mapping never | one person who is not an annotator (proposal: Dhrubo, not decided) | the 300 AI clips and the 100 real clips, each folder checked with `m3_ingest.py check` |
+| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | the common ingest |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
 | VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
 | Thesis writing | all four | results |
 
 On 22 December 2026 the supervisor approved the generators, Physics-IQ as the real part and the VLM as an extra baseline. Still open or
-assumed (final generator choice, because the team wants to generate for free; VLM output format and order of work, compute, deadline): [tasks/README.md](tasks/README.md).
+assumed (the free generators proposed instead of the approved ones, who runs the common ingest, VLM output format and order of work, compute, deadline): [tasks/README.md](tasks/README.md).
 
 ## 4. Where everything is
 

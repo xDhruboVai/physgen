@@ -18,12 +18,12 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       # Minimal set for the tests. Left out of requirements.txt on purpose:
-      # moderngl (needs GL, used only by tests/test_pipeline.py which CI skips),
-      # imageio-ffmpeg, zstandard, tabulate if unused by the tests.
+      # moderngl (needs GL, used only by tests/test_pipeline.py which CI skips).
+      # imageio-ffmpeg is needed: it brings the ffmpeg for tests/test_m3_ingest.py.
       - name: Install dependencies
         run: |
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          pip install numpy scipy pandas pyarrow pillow PyYAML opencv-python-headless imageio \
+          pip install numpy scipy pandas pyarrow pillow PyYAML opencv-python-headless imageio imageio-ffmpeg \
             trimesh scikit-learn tabulate "transformers>=4.53" safetensors zstandard pytest
       - name: Check PR
         run: python tools/check_pr.py --base origin/${{ github.base_ref || 'main' }} --tests

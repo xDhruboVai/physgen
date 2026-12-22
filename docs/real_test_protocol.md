@@ -5,21 +5,22 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). U
 ## 1. What goes in the set
 
 - **AI-generated clips, 300 in total:** three video generators, 100 clips each. The supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2 on
-  22 December 2026; the team wants to generate for free, so the final choice is under review ([tasks/README.md](tasks/README.md#generator-choice-under-review)).
+  22 December 2026; the team proposes free open models instead (LTX-Video 2B, CogVideoX-5B, Wan 2.2 TI2V-5B), which
+  need the supervisor's OK before anyone generates ([tasks/README.md](tasks/README.md#generator-choice-proposed-22-december-2026)).
   All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2).
 - **Natural prompts.** The prompts describe ordinary scenes and never ask for a violation. Violations are whatever the generators produce.
   Class balance is not forced; we report the natural violation rate per generator.
 - Clips of 2-6 s with rigid objects and a static camera (no fluids, cloth, people or animals; same scope as the synthetic data).
 - Metadata for every AI clip: generator, exact version, `prompt_id`, prompt, date, seed or settings, and the generator's terms-of-use note
-  (`sources.csv`, written by `tools/m3_ingest.py`).
+  (each person's `metadata.csv`; the common ingest with `tools/m3_ingest.py` turns them into `sources.csv`).
 - **Real part (D6): 100 real clips selected from Physics-IQ** (D3, Dhrubo; Google DeepMind, 2025, licence CC-BY 4.0, attribution required,
   static cameras). Accepted by the supervisor on 22 December 2026 instead of filming our own clips. By the dataset's descriptions 18 of its
   66 scenarios match our scene types (`free_fall` 4, `rolling` 6, `billiards` 5, `dominoes` 3; none for `ramp_slide`, `stack` or
   `projectile_bin`), each with 3 views and 2 takes, about 108 clips. Each selected clip is watched and checked: rigid objects, static
   camera, event matches the scene type, no people or hands in the scenario. The clips are 8 s long and ingest keeps the first 6 s, so a
   2-6 s window is cut beforehand if the event is not in that part. The selection is committed as a text list, never the videos.
-  In `sources.csv`: generator `real`, version `Physics-IQ`, `prompt_id` and `prompt` empty, `original_name` the dataset file name, `terms`
-  CC-BY 4.0 with the attribution. The clips are expected to be violation-free and measure false alarms on real video.
+  In `metadata.csv`: generator `real`, version `Physics-IQ`, `prompt_id` empty, `original_name` the dataset file name, `date` the download
+  date, `terms` CC-BY 4.0 with the attribution. The clips are expected to be violation-free and measure false alarms on real video.
 - The 295 held-out WISA real clips (A3) stay as the second real test. Own test set in total: 400 clips (300 AI + 100 real).
 - Store each clip as MP4 plus one row in `labels.csv` (below). Keep the original resolution;
   resizing to the model input happens at evaluation time. Videos stay out of git.
@@ -27,6 +28,7 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). U
 ## 2. Who labels
 
 - All 400 clips (real ones included) are renamed to random ids and shuffled before annotation (`tools/m3_ingest.py`, M3a), so the annotators are not told the generator or which clips are real (they may still recognise real clips by their look, section 7). A real clip labelled as violating by both annotators is a finding to note, not an error to fix.
+- The ingest is one common run over everyone's folders, by a person who is not an annotator. `sources.csv` shows the generator of each clip: it is not committed or shown to the annotators before both label files are in; the private mapping is never committed ([tasks/README.md](tasks/README.md#ingest-and-blinding)).
 - Two annotators label every clip independently, without seeing each other's labels or any model output.
 - A third person resolves disagreements (class differs, or onset/offset differ by more than 6 frames at 24 fps).
 - Where the two agree, the final onset and offset are the mean of their two frames, rounded half up (`tools/a7_adjudicate.py`, compare/finalize).
@@ -52,7 +54,8 @@ Rendering artefacts (texture flicker, morphing shapes, objects appearing from no
 - **Frame units in the file.** `onset_frame` and `offset_frame` are stored in frames at 24 fps, converted from the native frame
   number as `floor(native_frame * 24 / fps + 0.5)` (halves round up, the same half-up rule as A7 finalize; in JavaScript
   `Math.floor(native_frame * 24 / fps + 0.5)`). `offset_frame` stays exclusive and is converted the same way. The `fps` column
-  holds the clip's native fps. Example: a 30 fps clip with native onset 25 and offset 45 is stored as 20 and 36.
+  holds the clip's native fps. An 8 fps clip (CogVideoX-5B, proposed) has 3 stored frames per native frame, so its onsets are coarser but
+  still inside the 6-frame tolerance of section 2; state this as a limitation. Example: a 30 fps clip with native onset 25 and offset 45 is stored as 20 and 36.
 - `onset_frame`: first frame in which the violation is visible. For class 3, the first frame in which the
   effect moves.
 - `offset_frame`: first frame after which the violation is no longer visible (exclusive, like the synthetic

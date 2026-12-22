@@ -1,7 +1,7 @@
 # Dhrubo's tasks
 
 Read [../HANDOFF.md](../HANDOFF.md) first. Dhrubo owns the repository (GitHub handle `xDhruboVai`) and, until 21 December 2026, only
-reviewed and merged. From now on he also has the tasks below. Generator 3 is his only generator account.
+reviewed and merged. From now on he also has the tasks below. Generator 3 is his only generator.
 
 Hand in every task as a pull request: follow [../CONTRIBUTING.md](../CONTRIBUTING.md) (branch, `tools/check_pr.py`, PR template).
 
@@ -27,21 +27,24 @@ Done when: `docs/test_ai/prompts.csv` has exactly 100 rows with ids 1-100 and no
 
 ## D2. Generate AI test videos on generator 3 (stage 2)
 
-Follow `docs/real_test_protocol.md`, section 1. Needs D1 (prompts) and, for ingest, M3a (tool). Generator 3 was approved as Wan 2.2 by the supervisor on
-22 December 2026, but the team wants to generate for free, so the final choice is under review: do not start generating and do not pay
-for a plan before it is made, see [Generator choice](README.md#generator-choice-under-review). The generator makes 100 clips from all 100 prompts, so you only need one generator account. For every clip record generator,
-version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
-videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Then run the clips through
-`tools/m3_ingest.py` (M3a).
+Follow `docs/real_test_protocol.md`, section 1. Needs the supervisor's OK for the proposed
+generators; do not generate anything before it. Generator 3 (proposal): Wan 2.2 TI2V-5B, open weights, run on a free Kaggle GPU. Model version,
+pilot (7 clips first) and rules for the settings: [Generator choice](README.md#generator-choice-proposed-22-december-2026). It makes 100 clips from all 100 prompts, so you
+only need to run one generator. For every clip record generator,
+exact version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
+videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Write a
+`metadata.csv` next to them (columns as in `tools/m3_ingest.py`) and run `python tools/m3_ingest.py check <folder>`. Do not run the ingest
+yourself: it is one common run, see [Ingest and blinding](README.md#ingest-and-blinding).
 
-Done when: the 100 generator 3 clips are ingested, `sources.csv` has one row per clip, and the PR says where the raw videos are kept.
+Done when: the 100 generator 3 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
+says where the raw videos are kept (no `sources.csv`).
 
 ## D3. Select 100 real clips from Physics-IQ (stage 2; selection can start now)
 
 The real half of the test set (D6). Changed on 22 December 2026: the supervisor accepted the existing dataset Physics-IQ as our real
 violation-free set, so nobody films real clips any more. Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models
 understand physical principles?*) is licensed CC-BY 4.0 (attribution required) and filmed with static cameras. The selection does not
-depend on the generators; the ingest needs M3a.
+depend on the generators.
 
 By the dataset's text descriptions, 18 of its 66 scenarios match our scene types. With 3 views and 2 takes each that is about 108 clips:
 
@@ -56,19 +59,21 @@ By the dataset's text descriptions, 18 of its 66 scenarios match our scene types
 1. **Watch every matching clip.** The count comes from descriptions, not from watching. Keep a clip only if the objects are rigid, the
    camera is static, the event matches the scene type and no people or hands are in the scenario. The about 8 spare clips allow for
    rejections; if fewer than 100 pass, say so in the PR.
-2. **Check the length.** The clips are 8 s long and M3a keeps only the first 6 s of a longer clip. Check that the event is inside the
+2. **Check the length.** The clips are 8 s long and the ingest keeps only the first 6 s of a longer clip. Check that the event is inside the
    kept part; if it is not, cut a 2-6 s window around it before ingest.
 3. **Commit the selection as a text list**, never the videos: `docs/test_ai/physics_iq_selection.csv` (proposal) with the original file
    name, Physics-IQ scenario, our scene type, view and take. Keep the dataset source and the CC-BY 4.0 attribution in
    `docs/test_ai/README.md`.
-4. **Ingest** the 100 clips with `tools/m3_ingest.py` (M3a). In `sources.csv`: generator `real`, version `Physics-IQ`, `prompt_id` and
-   `prompt` empty, `original_name` the dataset file name, `terms` CC-BY 4.0 with the attribution. Near-duplicate flags between views or
+4. **Write `metadata.csv`** for the 100 clips (columns as in `tools/m3_ingest.py`): `original_name` the dataset file name, generator `real`,
+   version `Physics-IQ`, `prompt_id` empty, `date` the download date, `terms` CC-BY 4.0 with the attribution. Run
+   `python tools/m3_ingest.py check <folder>`. The ingest itself is one common run, see
+   [Ingest and blinding](README.md#ingest-and-blinding). Near-duplicate flags between views or
    takes of one scenario are expected; do not reject a clip for that alone.
 
 The clips are expected to be violation-free but are annotated like every other clip.
 
-Done when: the selection list is committed, the 100 clips are ingested, `sources.csv` has one row per clip, and the PR says where the
-videos are kept.
+Done when: the selection list is committed, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
+says where the raw videos are kept (no `sources.csv`).
 
 ## Review and merge
 
