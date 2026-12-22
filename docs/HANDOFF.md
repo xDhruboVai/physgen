@@ -1,4 +1,4 @@
-# Handoff: start here (updated 21 December 2026)
+# Handoff: start here (updated 22 December 2026)
 
 For **Aman, Gourob, Maidul and Dhrubo**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -48,14 +48,15 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | updated 20 December for the 400-clip set (300 AI from three generators, 100 real) | `docs/real_test_protocol.md`; meeting record `docs/supervisor/11_meeting_2026-12-20.md` |
 | Label agreement and adjudication tool (A7) | done (tool only; no labels yet) | `tools/a7_adjudicate.py`, `tests/test_a7_adjudicate.py`; needs Gourob's and Maidul's `labels.csv` |
+| Annotation page (G6a) | done | `tools/annotate.html`, `tests/test_annotate_html.py`; writes each annotator's `labels.csv` as in protocol sections 4 and 5 |
 
 ## 3. What is left
 
 | Item | Who | Blocked by |
 |---|---|---|
-| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. Ingest tool (M3a), annotation page (G6a) | Maidul, Gourob | nothing; do first |
+| ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026. Ingest tool (M3a) | Maidul | nothing; do first |
 | Our own test set: 300 AI clips from three generators, 100 each, plus 100 real violation-free clips recorded by the team, one per prompt (D6): generate one generator each (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo, all 100 prompts) and record 25 real clips each (D3 prompts 1-25 Dhrubo, G4 26-50 Gourob, M3 51-75 Maidul, A8r 76-100 Aman) | Gourob, Maidul, Dhrubo, Aman (real clips) | D1, M3a |
-| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested; G6a |
+| Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | clips generated and ingested |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
 | VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py` proposed) | Aman | nothing; can start now |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |

@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>physgen annotation (G6a)</title>
+<!--
+  Offline annotation page for the real / AI test set (docs/real_test_protocol.md, sections 2-5).
+  One file, no internet, no libraries: open it in a browser (double-click), pick the clips, label, save labels.csv.
+  Work is also kept in the browser's local storage, so a closed tab loses nothing; "Save labels.csv" writes the file.
+-->
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1b1b1a;--mute:#6d6c66;--line:#e3e1da;--acc:#2a62d9;--ok:#1f8a4c;--warn:#b86e00;--bad:#c62828}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecebe6;--mute:#9a988f;--line:#32312d;--acc:#6c9bff;--ok:#4cc27d;--warn:#f0a93a;--bad:#ff6b66}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+header h1{font-size:15px;margin:0 8px 0 0}
+main{display:grid;grid-template-columns:220px minmax(0,1fr) 300px;gap:12px;padding:12px 14px}
+@media (max-width:1000px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:7px;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+input[type=text],input[type=number],textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+label.file{display:inline-block}
+label.file input{display:none}
+.mute{color:var(--mute)}
+.small{font-size:12px}
+#clips{list-style:none;margin:0;padding:0;max-height:70vh;overflow:auto}
+#clips li{padding:4px 6px;border-radius:6px;cursor:pointer;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+#clips li.cur{background:var(--bg);outline:1px solid var(--acc)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--line)}
+.dot.done{background:var(--ok)}.dot.bad{background:var(--bad)}
+video{width:100%;max-height:62vh;background:#000;border-radius:8px;display:block}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#scrub{flex:1;min-width:160px}
+.readout{font-variant-numeric:tabular-nums;font-size:16px;font-weight:600}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px}
+legend{color:var(--mute);font-size:12px;padding:0 4px}
+.cls label{display:block;padding:2px 0}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.row b{min-width:58px;display:inline-block}
+.val{font-variant-numeric:tabular-nums;min-width:110px}
+textarea{width:100%;min-height:54px;resize:vertical}
+#msg{min-height:18px;font-size:12px}
+#msg.bad{color:var(--bad)}#msg.ok{color:var(--ok)}#msg.warn{color:var(--warn)}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;font-size:11px}
+.keys{columns:2;font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>physgen annotation</h1>
+  <span class="small mute">Annotator id</span>
+  <input id="annot" type="text" size="6" placeholder="e.g. gg" autocomplete="off">
+  <label class="file"><input id="pickClips" type="file" accept="video/*,.mp4,.mov" multiple><button type="button" onclick="this.previousElementSibling.click()">Open clips…</button></label>
+  <label class="file"><input id="pickCsv" type="file" accept=".csv,text/csv"><button type="button" onclick="this.previousElementSibling.click()">Load labels.csv…</button></label>
+  <button id="save" class="primary" type="button">Save labels.csv</button>
+  <span id="count" class="small mute"></span>
+</header>
+<main>
+  <section class="card">
+    <div class="small mute" style="margin-bottom:6px">Clips (green: labelled, red: incomplete)</div>
+    <ul id="clips"></ul>
+  </section>
+
+  <section class="card">
+    <video id="vid" playsinline muted preload="auto"></video>
+    <div class="bar">
+      <span class="readout" id="frameOut">no clip</span>
+      <span class="small mute" id="fpsOut"></span>
+    </div>
+    <div class="bar">
+      <button id="bStart" title="first frame (Home)">|◀</button>
+      <button id="bM10" title="back 10 frames (Shift+←)">−10</button>
+      <button id="bM1" title="back 1 frame (←)">−1</button>
+      <button id="bPlay" title="play / pause (Space)">▶</button>
+      <button id="bP1" title="forward 1 frame (→)">+1</button>
+      <button id="bP10" title="forward 10 frames (Shift+→)">+10</button>
+      <button id="bEnd" title="last frame (End)">▶|</button>
+      <select id="rate" title="playback speed"><option>0.25</option><option>0.5</option><option selected>1</option></select>
+      <input id="scrub" type="range" min="0" max="0" value="0">
+    </div>
+    <div class="bar small mute">
+      Frame rate <input id="fpsIn" type="number" step="0.001" min="1" style="width:80px">
+      <span id="fpsSrc"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <fieldset class="cls"><legend>Class (protocol section 3)</legend>
+      <label><input type="radio" name="cls" value="0"> 0 no violation</label>
+      <label><input type="radio" name="cls" value="1"> 1 shadow / lighting</label>
+      <label><input type="radio" name="cls" value="2"> 2 mechanics</label>
+      <label><input type="radio" name="cls" value="3"> 3 causality</label>
+    </fieldset>
+    <fieldset><legend>Rendering artefact (flicker, morphing, objects appearing)</legend>
+      <label><input type="checkbox" id="art"> artefact = 1</label>
+    </fieldset>
+    <fieldset><legend>Violation frames (section 4; offset is exclusive)</legend>
+      <div class="row"><b>Onset</b><span class="val" id="onOut">–</span>
+        <button id="mOn" title="first frame in which the violation is visible (I)">mark</button><button id="cOn">clear</button><button id="gOn" title="go to onset">go</button></div>
+      <div class="row"><b>Offset</b><span class="val" id="offOut">–</span>
+        <button id="mOff" title="first frame after which it is no longer visible (O)">mark</button><button id="eOff" title="lasts to the end: last frame + 1 (E)">to end</button><button id="cOff">clear</button><button id="gOff" title="go to offset">go</button></div>
+      <div class="small mute">Mark onset on the first frame where the violation is visible. Mark offset on the first frame where it is no longer visible (exclusive). If it lasts to the end, use "to end". For class 3, onset is the first frame in which the effect moves, and offset is the frame of the true contact + 1.</div>
+    </fieldset>
+    <fieldset><legend>Notes (other violations, doubts)</legend>
+      <textarea id="notes"></textarea>
+    </fieldset>
+    <div id="msg"></div>
+    <div class="bar"><button id="prev">◀ previous clip</button><button id="next">next clip ▶</button></div>
+    <fieldset style="margin-top:10px"><legend>Keys</legend>
+      <div class="keys"><div><kbd>←</kbd><kbd>→</kbd> ±1 frame</div><div><kbd>Shift</kbd>+arrows ±10</div><div><kbd>Space</kbd> play/pause</div>
+      <div><kbd>0</kbd>–<kbd>3</kbd> class</div><div><kbd>A</kbd> artefact</div><div><kbd>I</kbd> onset, <kbd>O</kbd> offset</div>
+      <div><kbd>E</kbd> offset to end</div><div><kbd>N</kbd>/<kbd>P</kbd> next/prev clip</div><div><kbd>⌘/Ctrl</kbd>+<kbd>S</kbd> save</div></div>
+    </fieldset>
+  </section>
+</main>
+<script>
+"use strict";
+// Output format (docs/real_test_protocol.md, sections 4 and 5): onset/offset are written in frames at 24 fps, halves rounded up;
+// fps is the clip's native rate; source, generator and annotator_b stay empty (blind annotation), annotator_a is the own id.
+// PURE-BEGIN  (no page access up to PURE-END; tests/test_annotate_html.py runs this part)
+const COLS = ["clip_file","source","generator","class","onset_frame","offset_frame","fps","artefact","annotator_a","annotator_b","notes"];
+
+// ---- MP4 / MOV: presentation time of every frame, from the video track's stts, ctts and edit list --------------------------
+function mp4Info(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  const type = o => String.fromCharCode(u8[o], u8[o+1], u8[o+2], u8[o+3]);
+  const CONT = new Set(["moov","mdia","minf","stbl","edts"]);
+  const tracks = [];
+  const pairs = b => Array.from({ length: dv.getUint32(b + 4) }, (_, i) => [dv.getUint32(b + 8 + 8*i), dv.getInt32(b + 12 + 8*i)]);
+  function walk(o, end, trak) {
+    while (o + 8 <= end) {
+      let size = dv.getUint32(o), hdr = 8; const t = type(o + 4);
+      if (size === 1) { size = Number(dv.getBigUint64(o + 8)); hdr = 16; }
+      else if (size === 0) size = end - o;
+      if (size < hdr || o + size > end) break;
+      const b = o + hdr, e = o + size;
+      if (t === "trak") { const tr = { start: 0 }; tracks.push(tr); walk(b, e, tr); }
+      else if (CONT.has(t)) walk(b, e, trak);
+      else if (trak && t === "hdlr") { if (!trak.handler) trak.handler = type(b + 8); }
+      else if (trak && t === "mdhd") trak.timescale = dv.getUint32(b + (u8[b] === 1 ? 20 : 12));
+      else if (trak && t === "stts") trak.stts = pairs(b);
+      else if (trak && t === "ctts") trak.ctts = pairs(b);
+      else if (trak && t === "elst") {
+        const v1 = u8[b] === 1, n = dv.getUint32(b + 4);
+        for (let i = 0; i < n; i++) {
+          const m = v1 ? Number(dv.getBigInt64(b + 16 + 20*i)) : dv.getInt32(b + 12 + 12*i);
+          if (m >= 0) { trak.start = m; break; }
+        }
+      }
+      o += size;
+    }
+  }
+  walk(0, buf.byteLength, null);
+  const v = tracks.find(t => t.handler === "vide" && t.timescale && t.stts && t.stts.length);
+  if (!v) return null;
+  const pts = []; let dts = 0;
+  for (const [n, d] of v.stts) for (let i = 0; i < n; i++) { pts.push(dts); dts += d; }
+  if (v.ctts) { let k = 0; for (const [n, d] of v.ctts) for (let i = 0; i < n && k < pts.length; i++) pts[k++] += d; }
+  const ticks = pts.sort((a, b) => a - b).map(x => x - v.start).filter(x => x >= 0);
+  if (ticks.length < 2) return null;
+  const mean = (ticks[ticks.length-1] - ticks[0]) / (ticks.length - 1);
+  if (!(mean > 0)) return null;
+  const even = ticks.every((x, i) => Math.abs(x - ticks[0] - i * mean) < mean / 2);
+  return { frames: ticks.length, fps: v.timescale / mean, times: ticks.map(x => x / v.timescale), even };
+}
+// Frame on screen at time t: the last one that has started (the small margin covers rounded media times).
+function frameAt(times, t) {
+  let lo = 0, hi = times.length - 1;
+  while (lo < hi) { const m = (lo + hi + 1) >> 1; if (times[m] <= t + 0.001) lo = m; else hi = m - 1; }
+  return lo;
+}
+// A time in the middle of frame n, so that seeking there shows exactly that frame.
+function midTime(times, n) {
+  const last = times.length - 1;
+  return n < last ? (times[n] + times[n+1]) / 2 : times[last] + (times[last] - times[last-1]) / 2;
+}
+
+// ---- CSV ---------------------------------------------------------------------------------------------------------------
+function csvCell(x) { x = x == null ? "" : String(x); return /[",\n\r]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x; }
+function parseCsv(text) {
+  const rows = []; let row = [], f = "", q = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i+1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i+1] === "\n") i++; row.push(f); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f !== "" || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift() || [];
+  return rows.filter(r => r.some(x => x !== "")).map(r => Object.fromEntries(head.map((h, i) => [h.trim(), r[i] ?? ""])));
+}
+
+// ---- frame units ------------------------------------------------------------------------------------------------------
+const toFile = (n, fps) => Math.floor(n * 24 / fps + 0.5);     // native frame -> frame at 24 fps
+const fromFile = (v, fps) => Math.floor(v * fps / 24 + 0.5);   // back to a native frame that converts to the same v
+
+function problems(l) {
+  if (!l || l.cls == null) return "no class yet";
+  if (!(l.fps > 0)) return "the clip's frame rate is unknown";
+  if (l.cls > 0) {
+    if (l.on == null || l.off == null) return "a violation needs an onset and an offset";
+    if (l.off <= l.on) return "offset must be after onset (offset is exclusive)";
+    if (l.frames && l.off > l.frames) return `offset is past the end (last frame + 1 = ${l.frames})`;
+    if (toFile(l.off, l.fps) <= toFile(l.on, l.fps)) return "onset and offset fall on the same 24-fps frame";
+  }
+  return "";
+}
+function csvRow(name, l, id) {
+  const v = l.cls > 0;
+  return [name, "", "", l.cls, v ? toFile(l.on, l.fps) : "", v ? toFile(l.off, l.fps) : "", +l.fps.toFixed(3), l.art ? 1 : 0, id, "", l.notes]
+    .map(csvCell).join(",");
+}
+function buildCsv(labels, id) {
+  const lines = [COLS.join(",")], skipped = [];
+  for (const name of Object.keys(labels).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) {
+    const l = labels[name], p = problems(l);
+    if (l.cls == null) continue;
+    if (p) skipped.push(`${name}: ${p}`); else lines.push(csvRow(name, l, id));
+  }
+  return { text: lines.join("\n") + "\n", rows: lines.length - 1, skipped };
+}
+// Rows of a saved file -> labels. `old` keeps the exact native frames where they agree with the file.
+function readCsv(text, id, old) {
+  const out = {};
+  for (const r of parseCsv(text)) {
+    const name = r.clip_file, fps = Number(r.fps), cls = Number(r.class), o = old[name];
+    if (!name) continue;
+    if (r.annotator_a !== id) throw new Error(`${name} was labelled by "${r.annotator_a || ""}", not by you ("${id}"): nothing loaded, annotation is blind`);
+    if (r.class === "" || ![0, 1, 2, 3].includes(cls) || !(fps > 0)) throw new Error(`${name}: bad class or fps, nothing loaded`);
+    const native = (v, k) => v === "" || v == null ? null : o && o[k] != null && o.fps && toFile(o[k], o.fps) === Number(v) ? o[k] : fromFile(Number(v), fps);
+    out[name] = { cls, on: native(r.onset_frame, "on"), off: native(r.offset_frame, "off"), art: Number(r.artefact) ? 1 : 0,
+                  notes: r.notes || "", fps: o && o.fps || fps, frames: o && o.frames || null };
+    if (out[name].frames && out[name].off > out[name].frames) out[name].off = out[name].frames;
+  }
+  return out;
+}
+// PURE-END
+
+const $ = id => document.getElementById(id);
+const vid = $("vid");
+const S = { clips: [], cur: -1, frame: 0, labels: {}, playing: false, id: "" };
+// labels[clip_file] = {cls, on, off, art, notes, fps, frames}; on/off are the clip's NATIVE frame numbers.
+
+// ---- state helpers ---------------------------------------------------------------------------------------------------
+const store = () => "physgen-annotate:" + (S.id || "_");
+function persist() {
+  try { localStorage.setItem(store(), JSON.stringify(S.labels)); }
+  catch (e) { msg("The browser cannot keep a backup here: save labels.csv often.", "warn"); }
+}
+function stored() { try { return JSON.parse(localStorage.getItem(store()) || "{}"); } catch (e) { return {}; } }
+const curClip = () => S.clips[S.cur];
+const curLab = () => { const c = curClip(); if (!c) return null; return S.labels[c.name] ||= { cls: null, on: null, off: null, art: 0, notes: "", fps: c.fps, frames: c.frames }; };
+
+function msg(text, kind) { const m = $("msg"); m.textContent = text; m.className = kind || ""; }
+
+// ---- clip loading ----------------------------------------------------------------------------------------------------
+$("pickClips").addEventListener("change", async e => {
+  const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+  for (const f of files) {
+    if (S.clips.some(c => c.name === f.name)) continue;
+    let info = null; try { info = mp4Info(await f.arrayBuffer()); } catch (err) {}
+    S.clips.push({ name: f.name, url: URL.createObjectURL(f), fps: info && info.fps, frames: info && info.frames,
+                   times: info && info.times, even: !info || info.even, fromFile: !!info });
+  }
+  e.target.value = "";
+  renderList();
+  if (S.cur < 0 && S.clips.length) openClip(0);
+});
+
+function setClipInfo(c, l) {
+  l.fps = c.fps || l.fps; l.frames = c.frames || l.frames;
+  // an offset read back from a 24-fps file can land one frame past the end
+  if (l.frames && l.off > l.frames && toFile(l.off, l.fps) === toFile(l.frames, l.fps)) l.off = l.frames;
+}
+function openClip(i) {
+  if (i < 0 || i >= S.clips.length) return;
+  S.playing = false; vid.pause(); S.cur = i; const c = curClip();
+  vid.src = c.url; vid.playbackRate = Number($("rate").value);
+  const l = curLab(); setClipInfo(c, l);
+  vid.onloadedmetadata = () => {
+    if (!c.times && l.fps) setFps(c, l.fps);
+    seek(0); renderAll();
+  };
+  renderAll();
+}
+
+// ---- frame stepping: seek to the middle of frame n, so the browser shows exactly that frame ---------------------------
+function setFps(c, fps) {  // only for files whose frame times cannot be read
+  c.fps = fps; c.frames = Math.max(2, Math.round(vid.duration * fps));
+  c.times = Array.from({ length: c.frames }, (_, i) => i / fps);
+  const l = curLab(); l.fps = c.fps; l.frames = c.frames;
+}
+function seek(n) {
+  const c = curClip(); if (!c || !c.times) return;
+  S.frame = Math.max(0, Math.min(c.frames - 1, n));
+  vid.currentTime = midTime(c.times, S.frame);
+  renderFrame();
+}
+function frameFromTime(t) { const c = curClip(); return c && c.times ? frameAt(c.times, t) : 0; }
+function onPlayFrame(now, meta) {
+  if (!S.playing) return;
+  S.frame = frameFromTime(meta ? meta.mediaTime : vid.currentTime); renderFrame();
+  if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(onPlayFrame);
+}
+function play() {
+  if (!curClip()) return;
+  if (vid.paused) { S.playing = true; vid.play(); if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(onPlayFrame); }
+  else pause();
+}
+function pause() { S.playing = false; vid.pause(); seek(frameFromTime(vid.currentTime)); }
+vid.addEventListener("ended", () => { S.playing = false; seek(Infinity); });
+vid.addEventListener("timeupdate", () => { if (S.playing && !vid.requestVideoFrameCallback) { S.frame = frameFromTime(vid.currentTime); renderFrame(); } });
+
+// ---- rendering -------------------------------------------------------------------------------------------------------
+function fmtFrame(n, fps) {
+  if (n == null) return "–";
+  return fps && Math.abs(fps - 24) > 1e-3 ? `${n} (in file: ${toFile(n, fps)})` : String(n);
+}
+function renderFrame() {
+  const c = curClip(); if (!c) { $("frameOut").textContent = "no clip"; return; }
+  const last = c.frames ? c.frames - 1 : "?";
+  $("frameOut").textContent = c.fps ? `frame ${S.frame} / ${last}` : "frame rate unknown: type it below";
+  $("scrub").max = c.frames ? c.frames - 1 : 0; $("scrub").value = S.frame;
+  $("bPlay").textContent = S.playing ? "❚❚" : "▶";
+}
+function renderLabel() {
+  const l = curLab(), c = curClip();
+  document.querySelectorAll("input[name=cls]").forEach(r => r.checked = l && l.cls === Number(r.value));
+  $("art").checked = !!(l && l.art); $("notes").value = l ? l.notes : "";
+  $("onOut").textContent = l ? fmtFrame(l.on, l.fps) : "–"; $("offOut").textContent = l ? fmtFrame(l.off, l.fps) : "–";
+  const p = problems(l);
+  if (!c) msg(""); else if (p) msg(p, l && l.cls == null ? "" : "bad");
+  else msg(l.cls > 0 ? "complete" : "complete (no violation: onset/offset are not written)", "ok");
+}
+function renderList() {
+  const ul = $("clips"); ul.innerHTML = "";
+  S.clips.forEach((c, i) => {
+    const li = document.createElement("li"), l = S.labels[c.name], d = document.createElement("span");
+    d.className = "dot" + (l && l.cls != null ? (problems(l) ? " bad" : " done") : "");
+    li.append(d, document.createTextNode(c.name)); if (i === S.cur) li.className = "cur";
+    li.onclick = () => openClip(i); ul.append(li);
+  });
+  const done = Object.values(S.labels).filter(l => l.cls != null && !problems(l)).length;
+  $("count").textContent = `${S.clips.length} clips open, ${done} labelled`;
+}
+function renderAll() {
+  const c = curClip();
+  $("fpsIn").value = c && c.fps ? +c.fps.toFixed(3) : "";
+  $("fpsOut").textContent = c ? `${c.name} · ${c.fps ? c.fps.toFixed(3) + " fps" : "fps ?"} · ${c.frames || "?"} frames` : "";
+  $("fpsIn").disabled = !c || c.fromFile;
+  $("fpsSrc").textContent = !c ? "" : !c.fromFile ? "could not be read: type the clip's frame rate" :
+    c.even ? "read from the file" : "read from the file; WARNING: uneven frame rate, the 24-fps frames are approximate";
+  renderFrame(); renderLabel(); renderList();
+}
+function changed() { persist(); renderLabel(); renderList(); }
+
+// ---- controls --------------------------------------------------------------------------------------------------------
+const step = d => { if (S.playing) pause(); seek(S.frame + d); };
+$("bStart").onclick = () => seek(0); $("bEnd").onclick = () => seek(Infinity);
+$("bM10").onclick = () => step(-10); $("bM1").onclick = () => step(-1); $("bP1").onclick = () => step(1); $("bP10").onclick = () => step(10);
+$("bPlay").onclick = play;
+$("rate").onchange = () => vid.playbackRate = Number($("rate").value);
+$("scrub").oninput = e => { if (S.playing) pause(); seek(Number(e.target.value)); };
+$("fpsIn").onchange = e => {
+  const c = curClip(), v = Number(e.target.value); if (!c || c.fromFile || !(v > 0) || !vid.duration) return;
+  setFps(c, v); persist(); seek(S.frame); renderAll();
+};
+document.querySelectorAll("input[name=cls]").forEach(r => r.onchange = () => setClass(Number(r.value)));
+function setClass(k) { const l = curLab(); if (!l) return; l.cls = k; changed(); }
+$("art").onchange = e => { const l = curLab(); if (l) { l.art = e.target.checked ? 1 : 0; changed(); } };
+$("notes").oninput = e => { const l = curLab(); if (l) { l.notes = e.target.value; persist(); } };
+const mark = (k, v) => { const l = curLab(); if (!l) return; l[k] = v; changed(); };
+$("mOn").onclick = () => mark("on", S.frame); $("cOn").onclick = () => mark("on", null);
+$("mOff").onclick = () => mark("off", S.frame); $("cOff").onclick = () => mark("off", null);
+$("eOff").onclick = () => { const c = curClip(); if (c && c.frames) mark("off", c.frames); };
+$("gOn").onclick = () => { const l = curLab(); if (l && l.on != null) seek(l.on); };
+$("gOff").onclick = () => { const l = curLab(); if (l && l.off != null) seek(l.off); };
+$("prev").onclick = () => openClip(S.cur - 1); $("next").onclick = () => openClip(S.cur + 1);
+$("annot").onchange = () => {
+  const typed = S.id ? {} : S.labels;                       // labels made before an id was typed move to that id
+  if (!S.id) try { localStorage.removeItem(store()); } catch (e) {}
+  S.id = $("annot").value.trim();
+  S.labels = { ...stored(), ...Object.fromEntries(Object.entries(typed).filter(([, l]) => l.cls != null || l.on != null || l.off != null || l.notes)) };
+  try { localStorage.setItem("physgen-annotate:id", S.id); } catch (e) {}
+  const c = curClip(); if (c) setClipInfo(c, curLab());
+  persist(); renderAll();
+};
+// a clicked button or option must not keep the focus, or Space would press it again
+document.addEventListener("click", e => { if (e.target.closest("button,input[type=radio],input[type=checkbox],input[type=range]")) document.activeElement.blur(); });
+
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); return; }
+  if (e.target.matches("input[type=text],input[type=number],textarea,select")) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === "ArrowLeft") step(e.shiftKey ? -10 : -1);
+  else if (k === "ArrowRight") step(e.shiftKey ? 10 : 1);
+  else if (k === " ") play();
+  else if (k === "Home") seek(0); else if (k === "End") seek(Infinity);
+  else if ("0123".includes(k) && k.length === 1) setClass(Number(k));
+  else if (k === "a" || k === "A") { const l = curLab(); if (l) { l.art = l.art ? 0 : 1; changed(); } }
+  else if (k === "i" || k === "I") $("mOn").click();
+  else if (k === "o" || k === "O") $("mOff").click();
+  else if (k === "e" || k === "E") $("eOff").click();
+  else if (k === "n" || k === "N") openClip(S.cur + 1);
+  else if (k === "p" || k === "P") openClip(S.cur - 1);
+  else return;
+  e.preventDefault();
+});
+
+// ---- load / save labels.csv --------------------------------------------------------------------------------------------
+$("pickCsv").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!S.id) { msg("Type your annotator id first.", "bad"); $("annot").focus(); return; }
+  try {
+    const rows = readCsv(await f.text(), S.id, S.labels), n = Object.keys(rows).length;
+    Object.assign(S.labels, rows); persist(); renderAll();
+    msg(`loaded ${n} rows from ${f.name}; saving writes them together with the new ones`, "ok");
+  } catch (err) { msg(err.message, "bad"); }
+});
+
+function save() {
+  if (document.activeElement === $("annot")) $("annot").blur();   // take over an id that is still being typed
+  if (!S.id) { msg("Type your annotator id first.", "bad"); $("annot").focus(); return; }
+  const r = buildCsv(S.labels, S.id), open = S.clips.filter(c => (S.labels[c.name] || {}).cls == null).length;
+  if (r.skipped.length && !confirm(`${r.skipped.length} clip(s) are incomplete and will not be written:\n\n` + r.skipped.slice(0, 15).join("\n") + "\n\nSave the complete ones anyway?")) return;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([r.text], { type: "text/csv;charset=utf-8" }));
+  a.download = "labels.csv"; document.body.append(a); a.click(); a.remove();
+  msg(`saved ${r.rows} rows to labels.csv` + (r.skipped.length ? ` (${r.skipped.length} incomplete not written)` : "") + (open ? `; ${open} open clip(s) have no class yet` : ""), "ok");
+}
+$("save").onclick = save;
+
+// ---- start -----------------------------------------------------------------------------------------------------------
+try { S.id = localStorage.getItem("physgen-annotate:id") || ""; } catch (e) {}
+$("annot").value = S.id; S.labels = stored(); renderAll();
+</script>
+</body>
+</html>

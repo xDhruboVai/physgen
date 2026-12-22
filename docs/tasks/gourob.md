@@ -118,7 +118,11 @@ Report mean ± population std, as `baseline.aggregate` does (same as `results/m2
 caption. A6b (`results/a6b_aug_summary.md`) uses the sample sd (n-1), so do not compare its ± with G7's directly.
 Seed 2 (`results/m2_lora_aug_s2`) used `--aug-strength` 1.0 (the default; Aman, PR for A5/A6), the same as seeds 0 and 1, so all three augmented seeds are comparable.
 
-## G6a. Annotation page (before annotation starts)
+## G6a. Annotation page (before annotation starts) — DONE (22 December 2026)
+
+`tools/annotate.html`, tests in `tests/test_annotate_html.py`. How to use it: open the file in a browser, type your annotator id,
+open the clips, label them, save `labels.csv`. The browser also keeps a backup of unsaved labels per annotator id. To continue on
+another day, load your own `labels.csv` first; the page refuses a file with another annotator's id. The task as it was set:
 
 An offline HTML page, `tools/annotate.html`: one file, no internet, no libraries. It opens a local clip, steps frame by frame,
 lets the annotator pick class 0-3 and `artefact`, mark the onset and offset frames, write notes, and saves or appends rows in the
