@@ -1,8 +1,8 @@
 # Who does what, and in which order
 
-Status on 22 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our own test set is 300 AI clips from three generators (100 each, natural prompts) plus 100 real violation-free clips (D6), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next (stages split across all four members on 21 December): D1 (Dhrubo, reviewed by an independent Claude Opus agent) is done; G6a (Gourob) and M3a (Maidul) are done; remaining stage 1: A8 (Aman). Stage 2 generation waits for the supervisor's OK on the proposed generators (below). All work comes in as PRs.
+Status on 23 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our own test set is 300 AI clips from three generators (100 each, natural prompts) plus 100 real violation-free clips (D6), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next (stages split across all four members on 21 December): D1 (Dhrubo, reviewed by an independent Claude Opus agent) is done; G6a (Gourob) and M3a (Maidul) are done; remaining stage 1: A8 (Aman). Stage 2 generation can start with the pilot of 7 clips per generator (below). All work comes in as PRs.
 
-Updated 22 December 2026, after the supervisor's email answers ([record](../supervisor/11_meeting_2026-12-20.md#email-answers-22-december-2026)): Veo 3.1, Kling 2.5 and Wan 2.2 are approved, 100 clips each, but the team wants to generate for free and [proposes three open models](#generator-choice-proposed-22-december-2026), which need the supervisor's OK. The 100 real clips come from the existing dataset Physics-IQ, so nobody films real clips any more. Dhrubo selects them (D3); this can start now and does not depend on the generators.
+Updated 22 December 2026, after the supervisor's email answers ([record](../supervisor/11_meeting_2026-12-20.md#email-answers-22-december-2026)): Veo 3.1, Kling 2.5 and Wan 2.2 are approved, 100 clips each, but the team wants to generate for free. The supervisor left the choice to the team, which uses [three open models](#generator-choice-final-23-december-2026) (final, 23 December 2026). The 100 real clips come from the existing dataset Physics-IQ, so nobody films real clips any more. Dhrubo selects them (D3); this can start now and does not depend on the generators.
 
 Updated 21 December 2026: stages 1 and 2 split across all four members (table rows 4 and 5; Dhrubo now has tasks: [dhrubo.md](dhrubo.md)).
 
@@ -14,7 +14,7 @@ Task files: [aman.md](aman.md), [gourob.md](gourob.md), [maidul.md](maidul.md), 
 | 2. Done | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo) | ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | | |
 | 3. Done | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | | job 9 files are on `main` |
 | 4. Now (in parallel; "stage 1" of the four-way split) | A8 VLM baseline (A8a zero-shot, A8b LoRA fine-tune) | ~~G6a annotation page~~ done | ~~M3a ingest tool~~ done | ~~D1 prompt list~~ done, reviewed by an independent Claude Opus agent | nothing |
-| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | A7 adjudicate labels (400 clips) | G4 generate all 100 prompts on generator 1, then G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | D2 generate all 100 prompts on generator 3; D3 select 100 real clips from Physics-IQ (can start now); one common ingest (proposal: Dhrubo, not decided) | the supervisor's OK for the proposed generators, then a pilot (generation only); order: generation and selection, one common ingest, annotation, adjudication |
+| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | A7 adjudicate labels (400 clips) | G4 generate all 100 prompts on generator 1, then G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | D2 generate all 100 prompts on generator 3; D3 select 100 real clips from Physics-IQ (can start now); one common ingest (proposal: Dhrubo, not decided) | pilot of 7 clips before each generator's 100; order: generation and selection, one common ingest, annotation, adjudication |
 | 6 | A9 final evaluation (every model, per generator) | writing | writing | | A7 final labels, A8 results |
 | 7 | writing | writing | writing | writing | results |
 
@@ -24,11 +24,11 @@ Writing split (proposal, change it if you agree on another; Dhrubo has none assi
 fine-tuning experiments. Aman: generalisation, real/AI evaluation and discussion. Everyone checks the others' numbers against
 the `metrics.json` files. The older report describes a previous generator, so method and results need rewriting.
 
-## Generator choice (proposed, 22 December 2026)
+## Generator choice (final, 23 December 2026)
 
-On 22 December 2026 the supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2, 100 clips each. The team wants to generate for free, so it
-proposes three models with open weights, run on free Kaggle GPUs. Nobody pays for a plan. LTX-Video and CogVideoX replace approved
-generators, and Wan 2.2 is used in its small open version, so **nobody generates, not even the pilot, before the supervisor's OK.**
+On 22 December 2026 the supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2, 100 clips each. The team wants to generate for free, and the
+supervisor then left the choice to the team (23 December 2026). We use three models with open weights, run on free Kaggle GPUs. Nobody
+pays for a plan. LTX-Video and CogVideoX replace Veo and Kling, and Wan 2.2 is used in its small open version. **The pilot can start now.**
 
 | Generator | Who | Model | Hugging Face | Licence |
 |---|---|---|---|---|

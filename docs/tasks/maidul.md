@@ -49,9 +49,9 @@ For real clips (generator `real`, version `Physics-IQ`; D3) `prompt_id` and `pro
 
 ## M3. Generate AI test videos on generator 2
 
-Needs the supervisor's OK for the proposed generators; do not generate anything before it. Generator 2 (proposal): CogVideoX-5B, open
+Can start now, with the pilot. Generator 2: CogVideoX-5B, open
 weights, run on a free Kaggle GPU. Model version, pilot (7 clips first) and rules for the settings:
-[Generator choice](README.md#generator-choice-proposed-22-december-2026). It makes 100 clips from all 100 prompts, so you only need to run one
+[Generator choice](README.md#generator-choice-final-23-december-2026). It makes 100 clips from all 100 prompts, so you only need to run one
 generator. Same rules as G4: record generator, exact version, `prompt_id`, date, seed or settings and the
 terms-of-use note for every clip, do not force violations, keep videos out of git. Write a `metadata.csv` and run
 `python tools/m3_ingest.py check <folder>`. Nobody runs their own ingest: it is one common run, and not by you, because you are an annotator

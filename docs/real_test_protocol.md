@@ -5,8 +5,8 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). U
 ## 1. What goes in the set
 
 - **AI-generated clips, 300 in total:** three video generators, 100 clips each. The supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2 on
-  22 December 2026; the team proposes free open models instead (LTX-Video 2B, CogVideoX-5B, Wan 2.2 TI2V-5B), which
-  need the supervisor's OK before anyone generates ([tasks/README.md](tasks/README.md#generator-choice-proposed-22-december-2026)).
+  22 December 2026; the supervisor then left the choice to the team, which uses free open models: LTX-Video 2B, CogVideoX-5B and
+  Wan 2.2 TI2V-5B (final, 23 December 2026; [tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026)).
   All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2).
 - **Natural prompts.** The prompts describe ordinary scenes and never ask for a violation. Violations are whatever the generators produce.
   Class balance is not forced; we report the natural violation rate per generator.
@@ -54,7 +54,7 @@ Rendering artefacts (texture flicker, morphing shapes, objects appearing from no
 - **Frame units in the file.** `onset_frame` and `offset_frame` are stored in frames at 24 fps, converted from the native frame
   number as `floor(native_frame * 24 / fps + 0.5)` (halves round up, the same half-up rule as A7 finalize; in JavaScript
   `Math.floor(native_frame * 24 / fps + 0.5)`). `offset_frame` stays exclusive and is converted the same way. The `fps` column
-  holds the clip's native fps. An 8 fps clip (CogVideoX-5B, proposed) has 3 stored frames per native frame, so its onsets are coarser but
+  holds the clip's native fps. An 8 fps clip (CogVideoX-5B) has 3 stored frames per native frame, so its onsets are coarser but
   still inside the 6-frame tolerance of section 2; state this as a limitation. Example: a 30 fps clip with native onset 25 and offset 45 is stored as 20 and 36.
 - `onset_frame`: first frame in which the violation is visible. For class 3, the first frame in which the
   effect moves.
@@ -104,4 +104,4 @@ the prompts, so there is no per-prompt comparison; compare them with AI clips of
 - Views and takes of one scenario are not independent. Report the number of scenarios (18 by the dataset's descriptions, before the D3
   checks) with the clip count, and treat the clips of a scenario as a cluster in any uncertainty estimate.
 - Annotators may recognise real clips by their look, which limits the blinding. The frame rate and resolution can also hint at the
-  generator, because ingest keeps both native (CogVideoX-5B, if used, makes 8 fps clips).
+  generator, because ingest keeps both native (CogVideoX-5B makes 8 fps clips).
