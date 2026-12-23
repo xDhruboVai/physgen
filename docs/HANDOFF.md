@@ -55,7 +55,7 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Item | Who | Blocked by |
 |---|---|---|
 | ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Ingest tool (M3a)~~ done, `tools/m3_ingest.py`, how to use it in `docs/test_ai/README.md`. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026 | Maidul, Gourob | done |
-| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 Gourob, M3 generator 2 Maidul, D2 generator 3 Dhrubo) | Gourob, Maidul, Dhrubo | nothing; pilot of 7 clips first: [tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026) |
+| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 Aman, M3 generator 2 Maidul, D2 generator 3 Dhrubo) | Aman, Maidul, Dhrubo | nothing; pilot of 7 clips first: [tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026) |
 | Our own test set, real part: 100 real violation-free clips selected from the existing dataset Physics-IQ (D3); nobody films real clips any more | Dhrubo | nothing; can start now |
 | One common ingest of everyone's folders (`tools/m3_ingest.py ingest`). `sources.csv` shows the generators, so it is committed only after both label files are in; the private mapping never | one person who is not an annotator (proposal: Dhrubo, not decided) | the 300 AI clips and the 100 real clips, each folder checked with `m3_ingest.py check` |
 | Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | the common ingest |

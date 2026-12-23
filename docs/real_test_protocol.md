@@ -7,7 +7,7 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). U
 - **AI-generated clips, 300 in total:** three video generators, 100 clips each. The supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2 on
   22 December 2026; the supervisor then left the choice to the team, which uses free open models: LTX-Video 2B, CogVideoX-5B and
   Wan 2.2 TI2V-5B (final, 23 December 2026; [tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026)).
-  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Gourob generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2).
+  All three use the same 100 prompts, so the generators can be compared on the same scenes. Prompt list: `docs/test_ai/prompts.csv` (D1, Dhrubo). Each person uses one generator for all 100 prompts: Aman generator 1 (G4), Maidul generator 2 (M3), Dhrubo generator 3 (D2).
 - **Natural prompts.** The prompts describe ordinary scenes and never ask for a violation. Violations are whatever the generators produce.
   Class balance is not forced; we report the natural violation rate per generator.
 - Clips of 2-6 s with rigid objects and a static camera (no fluids, cloth, people or animals; same scope as the synthetic data).

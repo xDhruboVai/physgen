@@ -147,6 +147,20 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 Code in its own module (proposal: `baseline/vlm.py`), tests, and results folders with `run.json` and `metrics.json` like the other
 runs. Fix the prompt wording on synthetic val before touching any AI clip.
 
+## G4. Generate AI test videos on generator 1 (moved from Gourob, 23 December 2026)
+
+Follow `docs/real_test_protocol.md`, section 1. Can start now, with the pilot. Generator 1: LTX-Video 2B, version
+`2b-0.9.6-distilled` (the one timed in `results/ltx_timing_5060.json`), open weights, run on your RTX 5060. Pilot (7 clips first) and rules for the
+settings: [Generator choice](README.md#generator-choice-final-23-december-2026). It makes 100 clips from all 100 prompts. For every clip
+record generator, exact version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select
+violations. The three clips of the timing test are not part of the test set. Keep the videos out of git, on a private Kaggle dataset or
+a shared drive, and say which in the PR. Do not show them to Gourob or Maidul: they annotate. Write a `metadata.csv` next to them (columns as in
+`tools/m3_ingest.py`) and run `python tools/m3_ingest.py check <folder>`. Do not run the ingest yourself: it is one common run, see
+[Ingest and blinding](README.md#ingest-and-blinding).
+
+Done when: the 100 generator 1 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
+says where the raw videos are kept (no `sources.csv`).
+
 ## A8r. Record 25 real clips — DROPPED (22 December 2026)
 
 Nobody films real clips any more: the real part of the test set is selected from Physics-IQ (D3, Dhrubo).

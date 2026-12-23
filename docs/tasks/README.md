@@ -14,7 +14,7 @@ Task files: [aman.md](aman.md), [gourob.md](gourob.md), [maidul.md](maidul.md), 
 | 2. Done | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo) | ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | | |
 | 3. Done | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | | job 9 files are on `main` |
 | 4. Now (in parallel; "stage 1" of the four-way split) | A8 VLM baseline (~~A8a zero-shot~~ done, A8b LoRA fine-tune) | ~~G6a annotation page~~ done | ~~M3a ingest tool~~ done | ~~D1 prompt list~~ done, reviewed by an independent Claude Opus agent | nothing |
-| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | A7 adjudicate labels (400 clips) | G4 generate all 100 prompts on generator 1, then G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | D2 generate all 100 prompts on generator 3; D3 select 100 real clips from Physics-IQ (can start now); one common ingest (proposal: Dhrubo, not decided) | pilot of 7 clips before each generator's 100; order: generation and selection, one common ingest, annotation, adjudication |
+| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | G4 generate all 100 prompts on generator 1 (moved from Gourob, 23 December); A7 adjudicate labels (400 clips) | G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | D2 generate all 100 prompts on generator 3; D3 select 100 real clips from Physics-IQ (can start now); one common ingest (proposal: Dhrubo, not decided) | pilot of 7 clips before each generator's 100; order: generation and selection, one common ingest, annotation, adjudication |
 | 6 | A9 final evaluation (every model, per generator) | writing | writing | | A7 final labels, A8 results |
 | 7 | writing | writing | writing | writing | results |
 
@@ -27,12 +27,12 @@ the `metrics.json` files. The older report describes a previous generator, so me
 ## Generator choice (final, 23 December 2026)
 
 On 22 December 2026 the supervisor approved Veo 3.1, Kling 2.5 and Wan 2.2, 100 clips each. The team wants to generate for free, and the
-supervisor then left the choice to the team (23 December 2026). We use three models with open weights, run on free Kaggle GPUs. Nobody
+supervisor then left the choice to the team (23 December 2026). We use three models with open weights, run on free Kaggle GPUs or our own RTX 5060. Nobody
 pays for a plan. LTX-Video and CogVideoX replace Veo and Kling, and Wan 2.2 is used in its small open version. **The pilot can start now.**
 
 | Generator | Who | Model | Hugging Face | Licence |
 |---|---|---|---|---|
-| 1 | Gourob (G4) | LTX-Video 2B (Lightricks), version `2b-0.9.8-distilled` | `Lightricks/LTX-Video` | LTX-Video Open Weights License |
+| 1 | Aman (G4, on the RTX 5060) | LTX-Video 2B (Lightricks), version `2b-0.9.6-distilled` | `Lightricks/LTX-Video` | LTX-Video Open Weights License |
 | 2 | Maidul (M3) | CogVideoX-5B (Zhipu AI) | `zai-org/CogVideoX-5b` | CogVideoX License, free for academic research |
 | 3 | Dhrubo (D2) | Wan 2.2 TI2V-5B (Alibaba) | `Wan-AI/Wan2.2-TI2V-5B-Diffusers` | Apache 2.0 |
 | Backup, if one fails the pilot | | Kandinsky 5.0 T2V Lite | | MIT |
@@ -57,6 +57,9 @@ those of the other generators, but still inside the 6-frame tolerance of the pro
 - The ingest is one common run over everyone's folders ([how to](../test_ai/README.md#from-raw-videos-to-the-blind-test-set-m3a)). Whoever
   runs it must not be an annotator, so not Gourob or Maidul. Proposal: Dhrubo; not decided yet.
 - `sources.csv` is committed after both label files are in, the private mapping never.
+- Generator 1 moved from Gourob to Aman on 23 December 2026, so Gourob has seen none of the clips before annotating. Limitations that
+  remain: Maidul makes the generator 2 clips and also annotates them, and Aman, who resolves disagreements, makes the generator 1 clips.
+  State both in the thesis.
 
 ## Questions for the supervisor (team, ask early)
 
