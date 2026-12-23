@@ -37,21 +37,10 @@ mean ± std over 3 seeds per split, and whether unseen subtypes improve (with se
 
 Now task D1 in [dhrubo.md](dhrubo.md). The list is done and reviewed. G4 uses it.
 
-## G4. Generate AI test videos on generator 1
+## G4. Generate AI test videos on generator 1 — moved to Aman (23 December 2026)
 
-Follow `docs/real_test_protocol.md`, section 1. Can start now, with the
-pilot. Generator 1: LTX-Video 2B, open weights, run on a free Kaggle GPU. Model version,
-pilot (7 clips first) and rules for the settings: [Generator choice](README.md#generator-choice-final-23-december-2026). It makes 100 clips from all 100 prompts, so you
-only need to run one generator. For every clip record generator,
-exact version, `prompt_id`, date, seed or settings and the generator's terms-of-use note. Do not force or select violations. Keep the
-videos out of git: use a private Kaggle dataset or a shared drive, and say which in the PR. Write a
-`metadata.csv` next to them (columns as in `tools/m3_ingest.py`) and run `python tools/m3_ingest.py check <folder>`. Do not run the ingest
-yourself: it is one common run, see [Ingest and blinding](README.md#ingest-and-blinding).
-
-No real clips to record any more (22 December 2026): the 100 real clips come from Physics-IQ (D3, Dhrubo).
-
-Done when: the 100 generator 1 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
-says where the raw videos are kept (no `sources.csv`).
+Now in [aman.md](aman.md), same id. Aman measured about 10 s per clip on the RTX 5060, and you annotate all 400 clips (G6), so it is
+better that you have not seen which clips a generator made. If you already made pilot clips, stop there and do not use them.
 
 ## G5. Augmented LoRA run, seed 0 (job 9) — DONE (15 December)
 

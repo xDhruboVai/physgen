@@ -2,8 +2,8 @@
 
 Written after the first measured generation test on the RTX 5060. **Measured** means I ran it and the number is in a file or log named
 below. **Estimate** means I computed it from a measured number or a published figure, and it has to be checked by a short pilot
-before anyone plans around it. This is a proposal for the team: the generator assignment in `docs/tasks/README.md` stays as it is
-until Gourob, Maidul and Dhrubo agree to a change.
+before anyone plans around it. This is a proposal for the team. Of the generator assignment, only generator 1 has changed
+(LTX-Video, from Gourob to Aman, 23 December 2026).
 
 ## 1. What was measured
 
@@ -19,15 +19,14 @@ Two limits of this machine decide a lot: **8 GB of GPU memory** (the guard caps 
 Discord and a game launcher open, RAM sits at 90 percent and the guard pauses every job (it did, many times, on 23 December).
 Closing them brought it to 35 to 47 percent. Plan local jobs for a clean machine.
 
-LTX was run with `ltxv-2b-0.9.6-distilled-04-25`, not `2b-0.9.8-distilled` as `docs/tasks/README.md` names it. The 0.9.8 file in the
-8 GB format is a ComfyUI file that diffusers cannot load; the 0.9.8 bf16 file is 6.3 GB and was not tried. If the team keeps 0.9.8, the
-speed has to be measured again.
+LTX was run with `ltxv-2b-0.9.6-distilled-04-25`, not `2b-0.9.8-distilled` as `docs/tasks/README.md` first named it (changed to 0.9.6 on 23 December 2026). The 0.9.8 file in the
+8 GB format is a ComfyUI file that diffusers cannot load; the 0.9.8 bf16 file is 6.3 GB and was not tried.
 
 ## 2. Time still to spend
 
 | Task | Who | Local 5060 | Kaggle T4 | Basis |
 |---|---|---|---|---|
-| Generator 1: 100 LTX clips (plus 7 pilot clips) | Gourob (G4) | **about 20 min** (107 x 10 s, plus load) | not needed | measured |
+| Generator 1: 100 LTX clips (plus 7 pilot clips) | Aman (G4) | **about 20 min** (107 x 10 s, plus load) | not needed | measured |
 | Generator 2: 100 CogVideoX-5B clips | Maidul (M3) | not realistic: 31 GB of weights, 8 GB card, 16 GB RAM | **about 25 to 50 h** for 100 clips (15 to 30 min each) | estimate: no CogVideoX run exists yet |
 | Generator 3: 100 Wan 2.2 TI2V-5B clips | Dhrubo (D2) | about 15 to 25 h (8 to 15 min each) | **about 10 to 40 h** | estimate from the model card's 9 min for a 5 s 720p clip on an RTX 4090; not measured |
 | Repeating clips after a technical failure (crash, unreadable or blank file) | all | small | same | never remake or drop a clip because it looks bad, is warped or shows a violation: that would bias the test set |
@@ -52,7 +51,7 @@ bf16, so expect it to be about two to three times slower there). Drop A8b first 
 
 **Run locally on the 5060** (one person, GPU guard on, other programs closed):
 
-- LTX-Video generation (measured: about 20 min for generator 1). If Gourob agrees, this is a reason not to spend Kaggle quota on it.
+- LTX-Video generation (measured: about 20 min for generator 1). Decided on 23 December 2026: G4 moved from Gourob to Aman.
 - All VLM inference (A8a leftovers, A9): 4.4 s per clip, about 5.5 h in total over the whole project.
 - A8b, if the pilot fits in 7 GB; run it overnight in chunks.
 - Scoring in A9, adjudication in A7, everything interactive.
@@ -78,5 +77,5 @@ and the full-M2 trainings, so start those first.
 
 - No CogVideoX or Wan 2.2 run has been timed on a T4. The pilot of seven clips per generator (`docs/tasks/README.md`) gives the real
   numbers; replace the estimates above with them.
-- LTX version: 0.9.6 was tested, 0.9.8 is in the plan (section 1).
+- LTX version: settled, 0.9.6 (section 1).
 - Estimates of A8b and A9 depend on the VLM prompt and on how many synthetic clips the team wants scored; both are decisions for A9.
