@@ -13,8 +13,10 @@ No threshold is trained: the flag is the model's own answer.
 
 Physion-Eval per generator (AUROC): Veo 3.1 Fast 0.693, Wan 2.2 0.687, Kling 2.5 0.659, Hailuo 2.3 0.651, Sora 2 0.592.
 
-Reading: the VLM's own flag almost never fires (class accuracy 0), so only the ranking score is informative. It ranks AI-video
+Reading: the VLM's own flag almost never fires, so only the ranking score is informative. For the same reason 0 false alarms on real
+video is not a strength: it answers "no violation" to almost everything. Class accuracy means nothing on Physion-Eval, whose labels only
+say glitch or no glitch. It ranks AI-video
 violations above clean clips (0.655, above the VideoMAE models' 0.56-0.58) but not the synthetic ones (0.49 on val, 0.545 on test_id).
 Prompt v2 flags more clips but not more selectively (same AUROC), so v1 was kept; wording was tuned on 40 synthetic val clips only.
-The subsets are listed in each folder's `subset.csv` (synthetic) or `scores.csv`. Uncertainty is not yet estimated (single run,
-no bootstrap). Segment F1 and onset/offset error are near zero because the flag almost never fires.
+The subsets are listed in each folder's `subset.csv` (synthetic) or `scores.csv`. Physion-Eval AUROC, 95% bootstrap interval over clips: 0.621 to 0.688
+(1,000 resamples of `scores.csv`, seed 0); no interval for the smaller synthetic subsets yet. Segment F1 and onset/offset error are near zero because the flag almost never fires.

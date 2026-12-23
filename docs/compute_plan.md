@@ -30,7 +30,7 @@ speed has to be measured again.
 | Generator 1: 100 LTX clips (plus 7 pilot clips) | Gourob (G4) | **about 20 min** (107 x 10 s, plus load) | not needed | measured |
 | Generator 2: 100 CogVideoX-5B clips | Maidul (M3) | not realistic: 31 GB of weights, 8 GB card, 16 GB RAM | **about 25 to 50 h** for 100 clips (15 to 30 min each) | estimate: no CogVideoX run exists yet |
 | Generator 3: 100 Wan 2.2 TI2V-5B clips | Dhrubo (D2) | about 15 to 25 h (8 to 15 min each) | **about 10 to 40 h** | estimate from the model card's 9 min for a 5 s 720p clip on an RTX 4090; not measured |
-| Screening and regenerating bad clips | all | +20 to 30 percent of the generation time | same | estimate; never choose clips by whether they show a violation |
+| Repeating clips after a technical failure (crash, unreadable or blank file) | all | small | same | never remake or drop a clip because it looks bad, is warped or shows a violation: that would bias the test set |
 | Annotation of 400 clips | Gourob, Maidul | human time | none | not computed |
 | A7 adjudication | Aman | 1 to 2 h by hand | none | estimate: 40 to 80 disagreements at 1 to 2 min each; the tool is ready |
 | A8a leftovers: VLM on our 400 clips | Aman | **about 30 min** (400 x 4.4 s) | not needed | measured speed |
