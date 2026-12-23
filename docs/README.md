@@ -9,6 +9,7 @@ Start with [HANDOFF.md](HANDOFF.md) for the current project status. The project 
 | [generator.md](generator.md) | Technical reference: setup, commands, configuration switches, splits, output format, violations, validation, measured performance, baseline, known limits. |
 | [real_test_protocol.md](real_test_protocol.md) | Annotation protocol for the real / AI-generated test set (300 AI clips from three generators, 100 real clips from Physics-IQ) and the domain-generalisation evaluation (`test_real`). |
 | [execution_plan.md](execution_plan.md) | Plan for the domain-generalisation work on M2 (5 December 2026): what to repeat and in which order. |
+| [compute_plan.md](compute_plan.md) | Time left per task and what runs on Kaggle or locally (Aman, 23 December 2026); a proposal, with measured and estimated times marked. |
 | [m2_baselines.md](m2_baselines.md) | Frozen-encoder baselines on M2 (job 6): data checks, headline numbers, caveats. |
 | [job7_m2_finetune.md](job7_m2_finetune.md) | Fine-tuning on M2 (job 7): setup, runs and the three-seed comparison of frozen, LoRA and 4-block fine-tuning. |
 | [pilot/](pilot/) | M1 pilot dataset: card ([dataset_card.md](pilot/dataset_card.md)), balance report, probes, config and held-out asset list. |

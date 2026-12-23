@@ -19,6 +19,8 @@ thresholds). Summary tables are made with `python -m baseline.aggregate` (mean Â
 | `m2_aug_probes_check.csv` | Re-run of those probes by `tools/a5_aug_probes.py`, to check the committed values. |
 | `a4_before_summary.md`, `a4_before.csv` | "Before" figures on real (WISA) and AI-generated (Physion-Eval) video (A4); the CSV has the same numbers. |
 | `a6b_aug_summary.md`, `a6b_aug.csv` | Plain vs augmented LoRA runs scored on real and AI video (A6b); the CSV has the same numbers. |
+| `a8a_vlm_zero_shot_summary.md` | Zero-shot VLM baseline (Qwen3-VL-2B) on synthetic subsets, real and AI video (A8a); runs in `vlm0_v1_*`, prompt choice in `vlm_tune_val_*`. |
+| `ltx_timing_5060.json` | Measured LTX-Video 2B generation time on the RTX 5060 (used in `docs/compute_plan.md`). |
 
 ## Run folders
 

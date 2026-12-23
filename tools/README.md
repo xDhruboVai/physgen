@@ -19,6 +19,7 @@ Run from the repository root.
 | `a6b_summary.py` | A6b: compares plain and augmented runs on real and AI video, writes `results/a6b_aug_summary.md`. |
 | `compare_packs.py` | Compares two `m2_pack` archives member by member (name, size, CRC-32). |
 | `m3_ingest.py` | M3a: checks raw test videos (`check`) and turns them into the blind, shuffled test set with `sources.csv` (`ingest`). See [../docs/test_ai/README.md](../docs/test_ai/README.md). |
+| `gen_timing_ltx.py` | Times LTX-Video 2B on an 8 GB GPU, result in `results/ltx_timing_5060.json`; its clips are not part of the test set. |
 | `make_figures.py` | Draws `docs/figures/m2_auroc_by_split.png` from the metrics files (needs matplotlib). |
 | `verify_pack.py` | Checks that a `m2_pack` archive decompresses to exactly the files of the source tree. |
 
@@ -34,6 +35,7 @@ Run from the repository root.
 |---|---|
 | `guarded.py` | Runs a command under a thermal, power and RAM guard; suspends and resumes the process tree. |
 | `monitor.py` | Serves a live dashboard on localhost (uses `dashboard.html` and `jobs.json`). |
+| `dashboard.py` | Local page (127.0.0.1, Windows) with GPU, RAM, disk and job progress for watching a guarded job (needs psutil). |
 | `sensors.py` | CPU and GPU temperature, load and AC state, used by the guard and the dashboard. |
 | `wait_cool.py` | Blocks until CPU and GPU are cool. |
 | `dashboard.html`, `jobs.json` | Page and job list for the dashboard. |
