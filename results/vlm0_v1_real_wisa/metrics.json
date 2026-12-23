@@ -1,0 +1,8 @@
+{
+ "all": {
+  "videos": 295,
+  "clean": 295,
+  "violating": 0,
+  "false_alarm_rate": 0.0
+ }
+}

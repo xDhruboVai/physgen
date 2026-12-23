@@ -1,0 +1,101 @@
+clip_file,source_fps,frames,score,reply_ok,pred_violation,pred_class,pred_onset,pred_offset,padded,reply,class,onset_frame,offset_frame,source
+s200000009_c3,24.0,64,0.7504226565361023,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,30.0,39.0,dominoes
+s200000013_c2,24.0,64,0.7503291368484497,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,46.0,64.0,stack
+s200000015_c0,24.0,64,0.5007389187812805,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",0,,,ramp_slide
+s200000015_c1,24.0,64,0.6256814002990723,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,22.0,43.0,ramp_slide
+s200000015_c2,24.0,64,0.8756160736083984,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,30.0,33.0,ramp_slide
+s200000015_c3,24.0,64,0.6259483098983765,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,27.0,35.0,ramp_slide
+s200000028_c2,24.0,64,0.7505079507827759,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 1,   ""offset_frame"": 15 } ```",2,33.0,48.0,billiards
+s200000027_c3,24.0,64,1.6253952980041504,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,30.0,45.0,dominoes
+s200000036_c3,24.0,64,1.001150131225586,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 12, ""offset_frame"": 15} ```",3,42.0,49.0,ramp_slide
+s200000037_c0,24.0,64,1.0009911060333252,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 12, ""offset_frame"": 15} ```",0,,,ramp_slide
+s200000037_c1,24.0,64,1.0007717609405518,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 12, ""offset_frame"": 15} ```",1,25.0,64.0,ramp_slide
+s200000045_c0,24.0,64,0.7517706155776978,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 9, ""offset_frame"": 15} ```",0,,,ramp_slide
+s200000045_c1,24.0,64,0.8762173056602478,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,17.0,47.0,ramp_slide
+s200000047_c2,24.0,64,0.5005753040313721,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,20.0,64.0,billiards
+s200000082_c2,24.0,64,1.750329852104187,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 13} ```",2,47.0,52.0,dominoes
+s200000090_c0,24.0,64,0.5005756616592407,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,rolling
+s200000090_c1,24.0,64,0.500508189201355,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,28.0,55.0,rolling
+s200000098_c2,24.0,64,0.7506160736083984,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 11, ""offset_frame"": 15} ```",2,49.0,52.0,ramp_slide
+s200000104_c3,24.0,64,0.8755753040313721,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": null,   ""offset_frame"": null } ```",3,19.0,30.0,ramp_slide
+s200000097_c3,24.0,64,1.5002565383911133,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,28.0,39.0,dominoes
+s200000108_c0,24.0,64,1.5003739595413208,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",0,,,stack
+s200000108_c1,24.0,64,1.7505440711975098,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,19.0,64.0,stack
+s200000114_c3,24.0,64,1.0006983280181885,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,16.0,24.0,ramp_slide
+s200000150_c3,24.0,64,1.125698208808899,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,24.0,35.0,dominoes
+s200000155_c1,24.0,64,0.5003955364227295,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 0,   ""offset_frame"": 15 } ```",1,40.0,64.0,rolling
+s200000153_c0,24.0,64,1.6256147623062134,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",0,,,dominoes
+s200000154_c0,24.0,64,0.3758748769760132,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,free_fall
+s200000154_c1,24.0,64,0.25107496976852417,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,26.0,42.0,free_fall
+s200000160_c1,24.0,64,-0.24910515546798706,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,32.0,64.0,rolling
+s200000159_c0,24.0,64,1.000542402267456,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,ramp_slide
+s200000172_c1,24.0,64,0.0008946061134338379,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,14.0,34.0,billiards
+s200000172_c2,24.0,64,0.0008372664451599121,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,42.0,46.0,billiards
+s200000166_c3,24.0,64,1.5002838373184204,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 0,   ""offset_frame"": 15 } ```",3,32.0,39.0,dominoes
+s200000171_c0,24.0,64,0.5004484057426453,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 6, ""offset_frame"": 15} ```",0,,,stack
+s200000182_c3,24.0,64,0.751015841960907,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,37.0,52.0,ramp_slide
+s200000181_c2,24.0,64,0.6258747577667236,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,15.0,21.0,free_fall
+s200000188_c2,24.0,64,0.3758372664451599,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,20.0,23.0,free_fall
+s200000193_c3,24.0,64,0.0004481673240661621,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,27.0,33.0,ramp_slide
+s200000203_c2,24.0,64,0.500575065612793,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 13, ""offset_frame"": 15} ```",2,48.0,64.0,ramp_slide
+s200000203_c3,24.0,64,0.25039535760879517,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,25.0,32.0,ramp_slide
+s200000205_c0,24.0,64,0.7509913444519043,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,stack
+s200000206_c1,24.0,64,-0.24922871589660645,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 0,   ""offset_frame"": 15 } ```",1,26.0,52.0,rolling
+s200000212_c2,24.0,64,0.6256815195083618,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,36.0,64.0,free_fall
+s200000228_c2,24.0,64,1.2509911060333252,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,40.0,43.0,stack
+s200000229_c2,24.0,64,0.5017712116241455,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 4, ""offset_frame"": 15} ```",2,43.0,47.0,billiards
+s200000241_c0,24.0,64,0.37573862075805664,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,ramp_slide
+s200000241_c1,24.0,64,0.5007385015487671,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,25.0,64.0,ramp_slide
+s200000240_c0,24.0,64,2.5003738403320312,True,True,2,46.0,64.0,False,"```json {""violation"": true, ""class"": 2, ""onset_frame"": 11, ""offset_frame"": 15} ```",0,,,dominoes
+s200000242_c1,24.0,64,0.5009486675262451,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,37.0,64.0,ramp_slide
+s200000245_c3,24.0,64,0.2502116560935974,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,24.0,39.0,ramp_slide
+s200000251_c1,24.0,64,0.00044661760330200195,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 13, ""offset_frame"": 15} ```",1,43.0,64.0,ramp_slide
+s200000254_c0,24.0,64,0.5006519556045532,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,ramp_slide
+s200000254_c3,24.0,64,0.7507388591766357,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,15.0,23.0,ramp_slide
+s200000250_c0,24.0,64,0.5005427002906799,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,free_fall
+s200000255_c1,24.0,64,0.8757385015487671,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 12, ""offset_frame"": 15} ```",1,31.0,64.0,ramp_slide
+s200000275_c2,24.0,64,0.8756814002990723,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,46.0,49.0,rolling
+s200000283_c0,24.0,64,0.25083738565444946,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,rolling
+s200000289_c0,24.0,64,0.2506152391433716,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,free_fall
+s200000289_c2,24.0,64,0.5006968975067139,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,16.0,26.0,free_fall
+s200000284_c1,24.0,64,1.1257386207580566,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,36.0,64.0,dominoes
+s200000284_c3,24.0,64,0.8756148815155029,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,18.0,32.0,dominoes
+s200000290_c1,24.0,64,0.7507719993591309,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,23.0,45.0,free_fall
+s200000293_c2,24.0,64,1.2506163120269775,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,40.0,45.0,dominoes
+s200000299_c2,24.0,64,0.8756015300750732,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,25.0,28.0,billiards
+s200000299_c3,24.0,64,1.0006814002990723,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,37.0,42.0,billiards
+s200000310_c2,24.0,64,0.37594878673553467,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,13.0,64.0,free_fall
+s200000316_c0,24.0,64,0.751217782497406,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,free_fall
+s200000317_c1,24.0,64,1.1256811618804932,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 0,   ""offset_frame"": 15 } ```",1,24.0,42.0,billiards
+s200000323_c2,24.0,64,1.7502261400222778,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,35.0,40.0,dominoes
+s200000329_c0,24.0,64,0.5004227161407471,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 4,   ""offset_frame"": 15 } ```",0,,,billiards
+s200000329_c1,24.0,64,1.0006015300750732,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 4,   ""offset_frame"": 15 } ```",1,30.0,64.0,billiards
+s200000334_c3,24.0,64,-0.7491655349731445,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,13.0,20.0,ramp_slide
+s200000340_c3,24.0,64,0.6254686117172241,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,14.0,25.0,ramp_slide
+s200000346_c3,24.0,64,0.251217782497406,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,18.0,28.0,ramp_slide
+s200000355_c0,24.0,64,0.7505427598953247,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 5,   ""offset_frame"": 15 } ```",0,,,billiards
+s200000355_c1,24.0,64,1.3756521940231323,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 5,   ""offset_frame"": 15 } ```",1,37.0,64.0,billiards
+s200000366_c0,24.0,64,0.5004482269287109,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,rolling
+s200000366_c1,24.0,64,0.5003648996353149,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,44.0,59.0,rolling
+s200000374_c3,24.0,64,0.2505427598953247,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 12, ""offset_frame"": 15} ```",3,32.0,42.0,ramp_slide
+s200000390_c0,24.0,64,0.0003730654716491699,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",0,,,rolling
+s200000397_c3,24.0,64,0.5015628337860107,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",3,28.0,37.0,ramp_slide
+s200000406_c2,24.0,64,1.250321865081787,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,32.0,39.0,rolling
+s200000407_c2,24.0,64,1.0006012916564941,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,33.0,37.0,dominoes
+s200000414_c2,24.0,64,1.0002262592315674,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",2,43.0,57.0,billiards
+s200000414_c3,24.0,64,0.7502905130386353,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,34.0,45.0,billiards
+s200000417_c3,24.0,64,1.5002262592315674,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,44.0,59.0,billiards
+s200000423_c2,24.0,64,0.7508372664451599,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,26.0,41.0,rolling
+s200000422_c2,24.0,64,1.2502508163452148,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 11, ""offset_frame"": 15} ```",2,41.0,47.0,dominoes
+s200000433_c1,24.0,64,0.7507721185684204,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,21.0,64.0,billiards
+s200000444_c3,24.0,64,1.500448226928711,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 0,   ""offset_frame"": 15 } ```",3,15.0,30.0,dominoes
+s200000445_c0,24.0,64,1.250530481338501,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",0,,,dominoes
+s200000445_c1,24.0,64,1.500413179397583,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,16.0,64.0,dominoes
+s200000461_c0,24.0,64,1.7501132488250732,True,False,0,,,False,"```json {   ""violation"": false,   ""class"": 0,   ""onset_frame"": 6,   ""offset_frame"": 15 } ```",0,,,billiards
+s200000468_c0,24.0,64,0.5003221035003662,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",0,,,ramp_slide
+s200000468_c1,24.0,64,0.7503300905227661,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",1,41.0,58.0,ramp_slide
+s200000472_c3,24.0,64,1.0008947849273682,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": null, ""offset_frame"": null} ```",3,18.0,34.0,dominoes
+s200000475_c1,24.0,64,2.1256964206695557,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",1,13.0,64.0,dominoes
+s200000480_c2,24.0,64,1.2507719993591309,True,False,0,,,False,"```json {""violation"": false, ""class"": 0, ""onset_frame"": 0, ""offset_frame"": 15} ```",2,25.0,37.0,rolling
+s200000489_c0,24.0,64,1.7502902746200562,True,True,2,50.0,64.0,False,"```json {""violation"": true, ""class"": 2, ""onset_frame"": 12, ""offset_frame"": 15} ```",0,,,stack
+s200000489_c1,24.0,64,1.7505078315734863,True,True,2,55.0,64.0,False,"```json {""violation"": true, ""class"": 2, ""onset_frame"": 13, ""offset_frame"": 15} ```",1,34.0,64.0,stack

@@ -1,0 +1,8 @@
+{
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "prompt_version": "v2",
+ "n_frames": 16,
+ "yes_no_prompt": "These are {n} frames, in time order, from one short video of a few simple objects on a table, filmed by a static camera. Each frame is preceded by its number. In an ordinary video every change between frames is caused by gravity, contact between objects, or the camera. In some videos one object suddenly does something nothing explains for a few frames: it jumps, stops, changes direction or speed with no contact, a shadow changes direction or disappears, or something reacts before it is touched. Compare each frame with the one before it. Is there such a sudden unexplained change? Answer yes or no.",
+ "json_prompt": "These are {n} frames, in time order, from one short video of a few simple objects on a table, filmed by a static camera. Each frame is preceded by its number. In an ordinary video every change between frames is caused by gravity, contact between objects, or the camera. In some videos one object suddenly does something nothing explains for a few frames: it jumps, stops, changes direction or speed with no contact, a shadow changes direction or disappears, or something reacts before it is touched. Reply with only JSON: {{\"violation\": true or false, \"class\": 0 if none, 1 if a shadow or light is wrong, 2 if an object moves wrongly (no contact, wrong bounce, passes through another), 3 if an effect comes before its cause, \"onset_frame\": first frame number of the change or null, \"offset_frame\": last frame number of the change or null}}.",
+ "peak_gpu_gb": 4.52
+}
