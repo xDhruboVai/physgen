@@ -1,0 +1,17 @@
+{
+ "videos": 295,
+ "failed": [],
+ "flagged": 0.0,
+ "unreadable_replies": 0,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "n_frames": 16,
+ "peak_gpu_gb": 4.51,
+ "metrics": {
+  "all": {
+   "videos": 295,
+   "clean": 295,
+   "violating": 0,
+   "false_alarm_rate": 0.0
+  }
+ }
+}

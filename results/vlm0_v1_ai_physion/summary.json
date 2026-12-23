@@ -1,0 +1,67 @@
+{
+ "videos": 1000,
+ "failed": [],
+ "flagged": 0.013,
+ "unreadable_replies": 0,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "n_frames": 16,
+ "peak_gpu_gb": 4.51,
+ "metrics": {
+  "all": {
+   "videos": 1000,
+   "clean": 500,
+   "violating": 500,
+   "false_alarm_rate": 0.008,
+   "detection_rate": 0.018,
+   "class_accuracy": 0.0,
+   "auroc": 0.655254
+  },
+  "by_source": {
+   "Hailuo 2.3": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.01,
+    "detection_rate": 0.05,
+    "class_accuracy": 0.0,
+    "auroc": 0.6507000000000001
+   },
+   "Kling 2.5": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.01,
+    "detection_rate": 0.02,
+    "class_accuracy": 0.0,
+    "auroc": 0.6594500000000001
+   },
+   "Sora 2": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.01,
+    "detection_rate": 0.01,
+    "class_accuracy": 0.0,
+    "auroc": 0.5916999999999999
+   },
+   "Veo 3.1 Fast": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.01,
+    "detection_rate": 0.0,
+    "class_accuracy": 0.0,
+    "auroc": 0.6925
+   },
+   "Wan 2.2": {
+    "videos": 200,
+    "clean": 100,
+    "violating": 100,
+    "false_alarm_rate": 0.0,
+    "detection_rate": 0.01,
+    "class_accuracy": 0.0,
+    "auroc": 0.6872499999999999
+   }
+  }
+ }
+}

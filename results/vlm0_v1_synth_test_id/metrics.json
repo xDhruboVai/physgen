@@ -1,0 +1,74 @@
+{
+ "all": {
+  "videos": 100,
+  "clean": 25,
+  "violating": 75,
+  "false_alarm_rate": 0.08,
+  "detection_rate": 0.013333333333333334,
+  "class_accuracy": 0.0,
+  "auroc": 0.5445333333333333,
+  "mean_tiou": 0.004
+ },
+ "by_source": {
+  "billiards": {
+   "videos": 17,
+   "clean": 3,
+   "violating": 14,
+   "false_alarm_rate": 0.0,
+   "detection_rate": 0.0,
+   "class_accuracy": 0.0,
+   "auroc": 0.4761904761904762,
+   "mean_tiou": 0.0
+  },
+  "dominoes": {
+   "videos": 19,
+   "clean": 3,
+   "violating": 16,
+   "false_alarm_rate": 0.3333333333333333,
+   "detection_rate": 0.0,
+   "class_accuracy": 0.0,
+   "auroc": 0.25,
+   "mean_tiou": 0.0
+  },
+  "free_fall": {
+   "videos": 11,
+   "clean": 4,
+   "violating": 7,
+   "false_alarm_rate": 0.0,
+   "detection_rate": 0.0,
+   "class_accuracy": 0.0,
+   "auroc": 0.5714285714285714,
+   "mean_tiou": 0.0
+  },
+  "ramp_slide": {
+   "videos": 32,
+   "clean": 7,
+   "violating": 25,
+   "false_alarm_rate": 0.0,
+   "detection_rate": 0.0,
+   "class_accuracy": 0.0,
+   "auroc": 0.45714285714285713,
+   "mean_tiou": 0.0
+  },
+  "rolling": {
+   "videos": 13,
+   "clean": 4,
+   "violating": 9,
+   "false_alarm_rate": 0.0,
+   "detection_rate": 0.0,
+   "class_accuracy": 0.0,
+   "auroc": 0.6388888888888888,
+   "mean_tiou": 0.0
+  },
+  "stack": {
+   "videos": 8,
+   "clean": 4,
+   "violating": 4,
+   "false_alarm_rate": 0.25,
+   "detection_rate": 0.25,
+   "class_accuracy": 0.0,
+   "auroc": 0.6875,
+   "mean_tiou": 0.075
+  }
+ }
+}
