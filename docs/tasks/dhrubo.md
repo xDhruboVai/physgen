@@ -42,7 +42,11 @@ It starts with the pilot (prompts 1-7). Not yet run on Kaggle.
 Done when: the 100 generator 3 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
 says where the raw videos are kept (no `sources.csv`).
 
-## D3. Select 100 real clips from Physics-IQ (stage 2; selection can start now)
+## D3. Select 100 real clips from Physics-IQ — DONE (28 December 2026)
+
+Result: `docs/test_ai/physics_iq_selection.csv` and `docs/test_ai/metadata_real.csv`; counts and exclusions in
+[../test_ai/README.md](../test_ai/README.md). 17 scenarios, 100 clips, including one `stack` scenario that the descriptions had not shown. The videos are on
+Dhrubo's computer in `datasets/physics_iq/raw` (not in git) and can be downloaded again from the public bucket. The task as it was set:
 
 The real half of the test set (D6). Changed on 22 December 2026: the supervisor accepted the existing dataset Physics-IQ as our real
 violation-free set, so nobody films real clips any more. Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models
