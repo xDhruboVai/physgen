@@ -14,11 +14,11 @@ Draft for doc section 10 ("The real set needs a written annotation protocol"). U
 - Metadata for every AI clip: generator, exact version, `prompt_id`, prompt, date, seed or settings, and the generator's terms-of-use note
   (each person's `metadata.csv`; the common ingest with `tools/m3_ingest.py` turns them into `sources.csv`).
 - **Real part (D6): 100 real clips selected from Physics-IQ** (D3, Dhrubo; Google DeepMind, 2025, licence CC-BY 4.0, attribution required,
-  static cameras). Accepted by the supervisor on 22 December 2026 instead of filming our own clips. By the dataset's descriptions 18 of its
-  66 scenarios match our scene types (`free_fall` 4, `rolling` 6, `billiards` 5, `dominoes` 3; none for `ramp_slide`, `stack` or
-  `projectile_bin`), each with 3 views and 2 takes, about 108 clips. Each selected clip is watched and checked: rigid objects, static
-  camera, event matches the scene type, no people or hands in the scenario. The clips are 8 s long and ingest keeps the first 6 s, so a
-  2-6 s window is cut beforehand if the event is not in that part. The selection is committed as a text list, never the videos.
+  static cameras). Accepted by the supervisor on 22 December 2026 instead of filming our own clips. The 100 clips come from 17 of its
+  66 scenarios (`rolling` 6 scenarios, 36 clips; `billiards` 4, 23; `dominoes` 3, 18; `free_fall` 3, 17; `stack` 1, 6; none for `ramp_slide` or
+  `projectile_bin`), up to 3 views and 2 takes each. Checked on preview frames: the objects that move are rigid, the camera is static, the event
+  matches the scene type, no people or hands, and the event is inside the first 6 s that ingest keeps. List:
+  [test_ai/physics_iq_selection.csv](test_ai/physics_iq_selection.csv); exclusions: [test_ai/README.md](test_ai/README.md). The videos are never committed.
   In `metadata.csv`: generator `real`, version `Physics-IQ`, `prompt_id` empty, `original_name` the dataset file name, `date` the download
   date, `terms` CC-BY 4.0 with the attribution. The clips are expected to be violation-free and measure false alarms on real video.
 - The 295 held-out WISA real clips (A3) stay as the second real test. Own test set in total: 400 clips (300 AI + 100 real).
@@ -97,11 +97,10 @@ come from synthetic validation data only. If anything (a threshold, the prompt w
 leave-one-generator-out: tune on two generators, test on the third, for each of the three, and report the third generator only.
 
 **Real clips.** The 100 real clips are reported as their own group: false-alarm rate overall and per scene type. They are not matched to
-the prompts, so there is no per-prompt comparison; compare them with AI clips of the same four scene types only (`free_fall`, `rolling`,
-`billiards`, `dominoes`). Limitations to state with the results:
+the prompts, so there is no per-prompt comparison; compare them with AI clips of the same five scene types only (`free_fall`, `rolling`,
+`billiards`, `dominoes`, `stack`). Limitations to state with the results:
 
-- Our set has no real clips of ramp sliding, stacks or throwing.
-- Views and takes of one scenario are not independent. Report the number of scenarios (18 by the dataset's descriptions, before the D3
-  checks) with the clip count, and treat the clips of a scenario as a cluster in any uncertainty estimate.
+- Our set has no real clips of ramp sliding or throwing, and only one stack scenario (6 clips).
+- Views and takes of one scenario are not independent. Report the number of scenarios (17) with the clip count, and treat the clips of a scenario as a cluster in any uncertainty estimate.
 - Annotators may recognise real clips by their look, which limits the blinding. The frame rate and resolution can also hint at the
   generator, because ingest keeps both native (CogVideoX-5B makes 8 fps clips).

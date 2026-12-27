@@ -60,6 +60,29 @@ Check the file with `python tools/check_prompts.py` (prints OK or the problems);
 ## Real clips (D3)
 
 The 100 real clips come from Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models understand physical
-principles?*), licence CC-BY 4.0, attribution required. They cover `free_fall`, `rolling`, `billiards` and `dominoes` only and are not
-matched to the prompts. The selection will be listed in `physics_iq_selection.csv` in this folder (proposal; original file name,
-Physics-IQ scenario, our scene type, view, take). The videos stay out of git. Task: [../tasks/dhrubo.md](../tasks/dhrubo.md), D3.
+principles?*), licence CC-BY 4.0, attribution required. They are not matched to the prompts. The videos stay out of git.
+
+- `physics_iq_selection.csv`: the 100 clips with scenario, our scene type, view, take, MD5 and path. Download one from
+  `https://storage.googleapis.com/physics-iq-benchmark/<bucket_path>` (30 fps files, 8 s, 3840x2160; about 0.7 GB in all) and compare the MD5.
+- `metadata_real.csv`: the `metadata.csv` for the ingest; copy it next to the videos under that name.
+
+| Scene type | Scenarios | Clips |
+|---|---|---|
+| `rolling` | ball-hits-nothing, ball-rolls-off, roll-behind-box, roll-front-box, roll-in-box, two-balls-pass | 36 |
+| `billiards` | ball-train, balls-collide, ball-hits-duck, weight-protects-duck | 23 |
+| `dominoes` | block-domino, dominos-with-space, duck-and-dominos | 18 |
+| `free_fall` | ball-and-block-fall, ball-in-basket, duck-falls-in-box | 17 |
+| `stack` | unstable-block-stack | 6 |
+
+27 scenarios were looked at in preview frames (one per second over the whole clip; for the selected ones also five per second from 2.8 s to
+4.4 s). Left out, by scene and not by any model output:
+
+- two exact copies (same MD5 as another clip): ball-hits-duck right take 2, duck-falls-in-box center take 2;
+- mug-breaks (the mug shatters), ball-in-sand (the sand deforms);
+- ball-rolls-on-glass (a clear sheet, so the ball seems to roll on air), rolling-reflection (a mirror shows everything twice);
+- ball-ramp (rolls past or against a cardboard ramp, fits no type), stable-blocks (a gripper places a block, nothing falls),
+  single-cradle and double-cradle (balls on strings), marble-run-x and marble-run-y (marble hardly visible).
+
+In ball-and-block-fall the objects land on soft cushions, and the ducks are rubber.
+
+Task: [../tasks/dhrubo.md](../tasks/dhrubo.md), D3.

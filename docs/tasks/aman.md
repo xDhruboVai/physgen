@@ -171,9 +171,9 @@ Every model (frozen, LoRA last 4, 4-block, LoRA + augmentation, VLM zero-shot, V
 WISA real clips, Physion-Eval, our 300 AI clips and our 100 real clips. Three seeds where a model is trained, one table. Full-M2 training only for the final
 model and its "before" version (roughly 4 times the subset's training time).
 
-Report our 100 real clips as their own group: false-alarm rate overall and per scene type (`free_fall`, `rolling`, `billiards`, `dominoes`; scene type and scenario are in Dhrubo's
+Report our 100 real clips as their own group: false-alarm rate overall and per scene type (`free_fall`, `rolling`, `billiards`, `dominoes`, `stack`; scene type and scenario are in Dhrubo's
 selection list, D3). They come from Physics-IQ and are not matched to our prompts, so there is no per-prompt comparison; compare them
-with AI clips of the same four types only. Report the number of scenarios (18 by the dataset's descriptions, before D3's checks) with the
+with AI clips of the same five types only. Report the number of scenarios (17) with the
 clip count, and treat the clips of one scenario as a cluster in any uncertainty estimate, because its views and takes are not
 independent. Limitations to state: `docs/real_test_protocol.md`, section 7. A real clip labelled as violating by both annotators is a
 finding to note, not an error to fix.
