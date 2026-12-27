@@ -75,7 +75,7 @@ principles?*), licence CC-BY 4.0, attribution required. They are not matched to 
 | `stack` | unstable-block-stack | 6 |
 
 27 scenarios were looked at in preview frames (one per second over the whole clip; for the selected ones also five per second from 2.8 s to
-4.4 s). Left out, by scene and not by any model output:
+4.2 s). Left out, by scene and not by any model output:
 
 - two exact copies (same MD5 as another clip): ball-hits-duck right take 2, duck-falls-in-box center take 2;
 - mug-breaks (the mug shatters), ball-in-sand (the sand deforms);
