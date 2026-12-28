@@ -38,6 +38,7 @@ from torch.utils.checkpoint import checkpoint
 
 from . import metrics
 from .augment import augment_scene, sample_params
+from .data import first_train_scenes
 from .model import TemporalHead, clip_scores
 from .train import report, tune_thresholds, _val_metric
 
@@ -282,10 +283,7 @@ def finetune(root, out, model_id=MODEL, unfreeze=4, window=16, stride=8, epochs=
     T = int(clips["num_frames"].iloc[0])
     fps_slot = tubelet
     head = TemporalHead(model.config.hidden_size, T // fps_slot).to(device)
-    train_clips = clips[clips["split"] == "train"]
-    if max_train_scenes:
-        keep = sorted(train_clips["scene_seed"].unique())[:max_train_scenes]
-        train_clips = train_clips[train_clips["scene_seed"].isin(keep)]
+    train_clips = first_train_scenes(clips, max_train_scenes)
     freq = np.ones(4)
     for _, r in train_clips.iterrows():
         freq += np.bincount(slot_labels(r, fps_slot), minlength=4)

@@ -6,6 +6,15 @@ import numpy as np
 import pandas as pd
 
 
+def first_train_scenes(clips, n=None):
+    """The train clips every run uses: the clips of the first `n` train scenes by scene seed (all of them if n is
+    None). `kaggle/m2_pack.py --train-scenes` packs the same scenes."""
+    train = clips[clips["split"] == "train"]
+    if not n:
+        return train
+    return train[train["scene_seed"].isin(sorted(train["scene_seed"].unique())[:n])]
+
+
 def load(root, features, splits=None):
     """Returns (X float16 (N, slots, D), Y slot classes (N, slots), meta DataFrame, frames_per_slot).
     Overlapping windows are averaged per time slot, so every clip becomes one sequence of slots."""

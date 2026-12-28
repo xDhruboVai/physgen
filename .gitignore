@@ -21,6 +21,7 @@ datasets/
 downloads/
 results/_smoke*/
 *.pt
+*.safetensors
 results/*/predictions-*.parquet
 deliverables/
 

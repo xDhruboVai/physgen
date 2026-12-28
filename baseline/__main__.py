@@ -59,6 +59,24 @@ v.add_argument("--per-class", type=int, default=25)
 v.add_argument("--prompt", default="v1", help="prompt wording version (see baseline/vlm.py)")
 v.add_argument("--seed", type=int, default=0)
 v.add_argument("--limit", type=int, default=None, help="only the first N videos (pilot)")
+v.add_argument("--adapter", default=None, help="LoRA adapter folder written by vlm-finetune (needs peft)")
+w = sub.add_parser("vlm-finetune", help="LoRA fine-tuning of the vision-language model (A8b)")
+w.add_argument("--root", required=True)
+w.add_argument("--out", required=True)
+w.add_argument("--seed", type=int, default=0)
+w.add_argument("--epochs", type=int, default=3)
+w.add_argument("--max-train-scenes", type=int, default=2000)
+w.add_argument("--max-minutes", type=float, default=None, help="pause (exit code 3) after this many minutes")
+w.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
+w.add_argument("--rank", type=int, default=8)
+w.add_argument("--alpha", type=int, default=16)
+w.add_argument("--lr", type=float, default=1e-4)
+w.add_argument("--accum", type=int, default=8, help="clips per optimizer step (effective batch), over all GPUs")
+w.add_argument("--warmup", type=int, default=50, help="optimizer steps (at most a tenth of the run)")
+w.add_argument("--per-class", type=int, default=25, help="clips per class in the val and test subsets")
+w.add_argument("--test-reference", default="results/vlm0_v1_synth_test_id/subset.csv",
+               help="A8a's test_id subset, checked when --per-class is 25 ('none' to skip)")
+w.add_argument("--check-reload", action="store_true", help="reload the saved adapter and compare one score")
 a = p.parse_args()
 _cap = os.environ.get("PHYSGEN_VRAM_GB")  # optional hard cap on this process's PyTorch GPU memory (allocation fails instead)
 if _cap:
@@ -71,6 +89,9 @@ if a.cmd == "score":
     main(a)
 elif a.cmd == "vlm-score":
     from .vlm import main
+    main(a)
+elif a.cmd == "vlm-finetune":
+    from .vlm_finetune import main
     main(a)
 elif a.cmd == "finetune":
     from .finetune import main

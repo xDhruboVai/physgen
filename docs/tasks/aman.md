@@ -144,6 +144,25 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 
 **A8b. Fine-tune with LoRA** on the same 2,000 M2 training scenes as the other runs. Model selection on synthetic val only.
 
+**A8b commands (status: code ready, not run; no result exists yet).** `baseline/vlm_finetune.py`: LoRA (rank 8, alpha 16) on the
+language model's attention and MLP layers, vision tower frozen; the same 2,000 train scenes, one clip per scene and epoch; best
+adapter by AUROC on 100 synthetic val clips, then 100 clips of each synthetic test split (test_id: the A8a subset). It needs
+`pip install transformers==5.27.1 peft==0.22.0` (peft is not in `requirements.txt`).
+
+```bash
+# Kaggle (after this code is on main; dataset of job 7): smoke first, read the time projection in the log, then one job per seed
+python kaggle/push.py --account <token folder> --user <kaggle_name> push --job job10_vlm_lora.py --dataset xdhrubo/purple-yak-teapot-x7q2
+python kaggle/push.py --account <token folder> --user <kaggle_name> push --job job10_vlm_lora_s0.py --dataset xdhrubo/purple-yak-teapot-x7q2
+# or locally (exit code 3 means paused: run the same line again)
+python -m baseline vlm-finetune --root datasets/m2 --out results/vlm_lora_s0 --seed 0 --epochs 3 --max-train-scenes 2000 --max-minutes 80
+# before/after with identical code and precision, only the adapter differs (also for --videos sets, as in A8a)
+python -m baseline vlm-score --m2 datasets/m2 --split test_id --adapter results/vlm_lora_s0/best_adapter --out results/vlm_lora_s0_test_id
+```
+
+The job trains and scores in fp16 on a T4, while `vlm-score` uses bfloat16 as A8a did: take the figures that are compared with A8a
+from `vlm-score --adapter`. `eval/test_id_zero_shot/` in a run folder is the model without the adapter in the run's own precision.
+The adapter weights are not committed.
+
 Code in its own module (proposal: `baseline/vlm.py`), tests, and results folders with `run.json` and `metrics.json` like the other
 runs. Fix the prompt wording on synthetic val before touching any AI clip.
 
