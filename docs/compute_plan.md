@@ -3,7 +3,7 @@
 Written after the first measured generation test on the RTX 5060. **Measured** means I ran it and the number is in a file or log named
 below. **Estimate** means I computed it from a measured number or a published figure, and it has to be checked by a short pilot
 before anyone plans around it. This is a proposal for the team. Of the generator assignment, only generator 1 has changed
-(LTX-Video, from Gourob to Aman, 23 December 2026).
+(LTX-Video, from Gourob to Aman on 23 December and to Dhrubo on 28 December 2026).
 
 ## 1. What was measured
 
