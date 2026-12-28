@@ -43,6 +43,15 @@ left on the CPU; fixed). No clips yet.
 Done when: the 100 generator 3 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
 says where the raw videos are kept (no `sources.csv`).
 
+## G4. Generate AI test videos on generator 1 (from Aman, 28 December 2026)
+
+LTX-Video 2B, version `2b-0.9.6-distilled`, same rules and "done when" as D2, with a pilot of 7 clips first. Runs on Aman's Kaggle account, with
+Aman's agreement; the notebook is being written. Aman does not need to look at the clips: Aman resolves the labelling disagreements (A7).
+
+## A8b. Fine-tune the VLM (from Aman, 28 December 2026)
+
+Task text and commands: [aman.md](aman.md), A8b. Runs on Aman's Kaggle account.
+
 ## D3. Select 100 real clips from Physics-IQ — DONE (28 December 2026)
 
 Result: `docs/test_ai/physics_iq_selection.csv` and `docs/test_ai/metadata_real.csv`; counts and exclusions in

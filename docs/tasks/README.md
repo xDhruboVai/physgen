@@ -1,6 +1,6 @@
 # Who does what, and in which order
 
-Status on 23 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our own test set is 300 AI clips from three generators (100 each, natural prompts) plus 100 real violation-free clips (D6), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next (stages split across all four members on 21 December): D1 (Dhrubo, reviewed by an independent Claude Opus agent) is done; G6a (Gourob) and M3a (Maidul) are done; A8a (Aman, zero-shot VLM) is done; remaining stage 1: A8b (Aman, VLM fine-tune). Stage 2 generation can start with the pilot of 7 clips per generator (below). All work comes in as PRs.
+Status on 23 December 2026: stages 1-3 done except collecting test videos (stage 3: augmented runs, A4, A5 probe settings, A6, A6b, G7a, G7; PRs #6-#11). A7 adjudication tool done (PR #15), labels pending. After the supervisor meeting of 20 December ([../supervisor/11_meeting_2026-12-20.md](../supervisor/11_meeting_2026-12-20.md)) the plan changed: our own test set is 300 AI clips from three generators (100 each, natural prompts) plus 100 real violation-free clips (D6), real video is not mixed into training (old A8 dropped), a VLM baseline (new A8) is added, and the final evaluation reports every metric per generator. Next (stages split across all four members on 21 December): D1 (Dhrubo, reviewed by an independent Claude Opus agent) is done; G6a (Gourob) and M3a (Maidul) are done; A8a (Aman, zero-shot VLM) is done; remaining stage 1: A8b (VLM fine-tune; Dhrubo since 28 December). Stage 2 generation can start with the pilot of 7 clips per generator (below). All work comes in as PRs.
 
 Updated 22 December 2026, after the supervisor's email answers ([record](../supervisor/11_meeting_2026-12-20.md#email-answers-22-december-2026)): Veo 3.1, Kling 2.5 and Wan 2.2 are approved, 100 clips each, but the team wants to generate for free. The supervisor left the choice to the team, which uses [three open models](#generator-choice-final-23-december-2026) (final, 23 December 2026). The 100 real clips come from the existing dataset Physics-IQ, so nobody films real clips any more. Dhrubo selected them (D3, done 28 December 2026).
 
@@ -13,8 +13,8 @@ Task files: [aman.md](aman.md), [gourob.md](gourob.md), [maidul.md](maidul.md), 
 | 1. Done | ~~A1 setup and data~~, ~~A2 frozen heads on 2,000 scenes~~, ~~A3 real and AI video~~ | ~~G1 LoRA seed 1~~, ~~G2 LoRA seed 2~~ | ~~M0 4-block seed 0~~, ~~M1 seed 1~~, ~~M2 seed 2~~ | | |
 | 2. Done | ~~A4 "before" figures~~, ~~A5 augmentation code~~ (probe settings confirmed) | ~~G3 comparison table~~ (done by Dhrubo) | ~~send 4-block seed 0 `best.pt` + `run.json` to Aman~~ (release `weights-m2_unfreeze4_s0`) | | |
 | 3. Done | ~~A6 augmented run seed 2~~; ~~A6b score augmented runs on real/AI video~~ | ~~G5 augmented run seed 0, weights as a release~~; ~~G7a pack check~~, ~~G7 augmentation table~~ | ~~M4 augmented run seed 1, weights as a release~~; ~~4-block weights as releases~~ | | job 9 files are on `main` |
-| 4. Now (in parallel; "stage 1" of the four-way split) | A8 VLM baseline (~~A8a zero-shot~~ done, A8b LoRA fine-tune) | ~~G6a annotation page~~ done | ~~M3a ingest tool~~ done | ~~D1 prompt list~~ done, reviewed by an independent Claude Opus agent | nothing |
-| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | G4 generate all 100 prompts on generator 1 (moved from Gourob, 23 December); A7 adjudicate labels (400 clips) | G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | D2 generate all 100 prompts on generator 3; ~~D3 select 100 real clips from Physics-IQ~~ done; one common ingest (proposal: Dhrubo, not decided) | pilot of 7 clips before each generator's 100; order: generation and selection, one common ingest, annotation, adjudication |
+| 4. Now (in parallel; "stage 1" of the four-way split) | A8 VLM baseline (~~A8a zero-shot~~ done; A8b LoRA fine-tune moved to Dhrubo, 28 December) | ~~G6a annotation page~~ done | ~~M3a ingest tool~~ done | ~~D1 prompt list~~ done, reviewed by an independent Claude Opus agent | nothing |
+| 5. Next ("stage 2": generate, one generator per person, and select the real clips) | A7 adjudicate labels (400 clips) | G6 annotate all 400 | M3 generate all 100 prompts on generator 2, then M5 annotate all 400 | G4 (from Aman, 28 December) and D2: generate all 100 prompts on generators 1 and 3; ~~D3 select 100 real clips from Physics-IQ~~ done; one common ingest (proposal: Dhrubo, not decided) | pilot of 7 clips before each generator's 100; order: generation and selection, one common ingest, annotation, adjudication |
 | 6 | A9 final evaluation (every model, per generator) | writing | writing | | A7 final labels, A8 results |
 | 7 | writing | writing | writing | writing | results |
 
@@ -32,7 +32,7 @@ pays for a plan. LTX-Video and CogVideoX replace Veo and Kling, and Wan 2.2 is u
 
 | Generator | Who | Model | Hugging Face | Licence |
 |---|---|---|---|---|
-| 1 | Aman (G4, on the RTX 5060) | LTX-Video 2B (Lightricks), version `2b-0.9.6-distilled` | `Lightricks/LTX-Video` | LTX-Video Open Weights License |
+| 1 | Dhrubo (G4, on Aman's Kaggle account) | LTX-Video 2B (Lightricks), version `2b-0.9.6-distilled` | `Lightricks/LTX-Video` | LTX-Video Open Weights License |
 | 2 | Maidul (M3) | CogVideoX-5B (Zhipu AI) | `zai-org/CogVideoX-5b` | CogVideoX License, free for academic research |
 | 3 | Dhrubo (D2) | Wan 2.2 TI2V-5B (Alibaba) | `Wan-AI/Wan2.2-TI2V-5B-Diffusers` | Apache 2.0 |
 | Backup, if one fails the pilot | | Kandinsky 5.0 T2V Lite | | MIT |
@@ -57,9 +57,9 @@ those of the other generators, but still inside the 6-frame tolerance of the pro
 - The ingest is one common run over everyone's folders ([how to](../test_ai/README.md#from-raw-videos-to-the-blind-test-set-m3a)). Whoever
   runs it must not be an annotator, so not Gourob or Maidul. Proposal: Dhrubo; not decided yet.
 - `sources.csv` is committed after both label files are in, the private mapping never.
-- Generator 1 moved from Gourob to Aman on 23 December 2026, so Gourob has seen none of the clips before annotating. Limitations that
-  remain: Maidul makes the generator 2 clips and also annotates them, and Aman, who resolves disagreements, makes the generator 1 clips.
-  State both in the thesis.
+- Dhrubo makes the clips of generators 1 and 3 and neither annotates nor adjudicates; Gourob and Aman should not look at any generated
+  clips before the labels are in. Limitation that remains, to be stated in the thesis: Maidul makes the generator 2 clips and also
+  annotates them.
 
 ## Questions for the supervisor (team, ask early)
 
