@@ -47,7 +47,8 @@ says where the raw videos are kept (no `sources.csv`).
 
 LTX-Video 2B, version `2b-0.9.6-distilled`, same rules and "done when" as D2, with a pilot of 7 clips first. Runs on Aman's Kaggle account, with
 Aman's agreement. Notebook: `kaggle/gen_ltx.ipynb` (1216x704, 97 frames at 24 fps,
-seed 2000 + prompt id; tested with a tiny random model, not yet run on Kaggle). Aman does not need to look at the clips: Aman resolves the labelling disagreements (A7).
+seed 2000 + prompt id). The first Kaggle run (T4 x2) stopped in the self-test: out of memory in attention. Fixed by computing
+attention in fp32 (weights stay bf16); not yet verified on a T4. Aman does not need to look at the clips: Aman resolves the labelling disagreements (A7).
 
 ## A8b. Fine-tune the VLM (from Aman, 28 December 2026)
 

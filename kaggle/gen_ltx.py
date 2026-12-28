@@ -12,6 +12,7 @@ Sampling follows configs/ltxv-2b-0.9.6-distilled.yaml of github.com/Lightricks/L
 written: the official script's prompt enhancement is left out.
 """
 import argparse
+import contextlib
 import csv
 import datetime
 import json
@@ -74,7 +75,7 @@ def settings_text(info):
     return (f"{seed_of(info['prompt_id'])}; {info['width']}x{info['height']}, {info['frames']} frames at {FPS} fps, "
             f"{len(SIGMAS)} steps (official distilled schedule), guidance 1 (no negative prompt), stochastic sampling, "
             f"decode timestep {DECODE_TIMESTEP}, decode noise {DECODE_NOISE_SCALE}, {MAX_TOKENS} text tokens, "
-            f"no prompt enhancement, text encoder bf16, transformer bf16, VAE fp32, "
+            f"no prompt enhancement, text encoder bf16, transformer bf16 (attention in fp32), VAE fp32, "
             f"tiled VAE {'yes' if info['tiled'] else 'no'}; {info['libs']}")
 
 
@@ -180,6 +181,37 @@ def load_denoise_pipe(model, configs, device):
     return pipe
 
 
+@contextlib.contextmanager
+def float32_attention(device):
+    """Inside this block, attention on bf16 tensors is computed in float32 and returned in bf16; the weights stay bf16.
+
+    On GPUs older than Ampere, such as the T4, PyTorch's memory-efficient kernel takes only float16 and float32, so bf16
+    falls back to the math kernel, which builds the whole attention matrix (14 GiB at 1216x704x97). On CUDA the math
+    kernel is switched off here, so that such a fallback is an error. diffusers looks the function up in
+    torch.nn.functional at every call, which is why replacing it there is enough."""
+    import torch
+    real = torch.nn.functional.scaled_dot_product_attention
+
+    def attention(query, key, value, attn_mask=None, *args, **kwargs):
+        dtype = query.dtype
+        if dtype != torch.bfloat16:
+            return real(query, key, value, attn_mask, *args, **kwargs)
+        if attn_mask is not None and attn_mask.is_floating_point():
+            attn_mask = attn_mask.float()
+        return real(query.float(), key.float(), value.float(), attn_mask, *args, **kwargs).to(dtype)
+
+    kernels = contextlib.nullcontext()
+    if torch.device(device).type == "cuda":
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+        kernels = sdpa_kernel([SDPBackend.EFFICIENT_ATTENTION, SDPBackend.FLASH_ATTENTION])
+    torch.nn.functional.scaled_dot_product_attention = attention
+    try:
+        with kernels:
+            yield
+    finally:
+        torch.nn.functional.scaled_dot_product_attention = real
+
+
 def denoise_one(pipe, job, pid, on_step=None):
     """Returns (latents, state of the random generator after them: the decode noise comes from it next)."""
     import torch
@@ -194,9 +226,10 @@ def denoise_one(pipe, job, pid, on_step=None):
             on_step(step + 1)
         return kwargs
 
-    latents = pipe(prompt_embeds=embeds, prompt_attention_mask=mask, width=job["width"], height=job["height"],
-                   num_frames=job["frames"], frame_rate=FPS, num_inference_steps=len(SIGMAS), guidance_scale=1.0,
-                   generator=generator, output_type="latent", callback_on_step_end=callback, return_dict=False)[0]
+    with float32_attention(pipe._execution_device):
+        latents = pipe(prompt_embeds=embeds, prompt_attention_mask=mask, width=job["width"], height=job["height"],
+                       num_frames=job["frames"], frame_rate=FPS, num_inference_steps=len(SIGMAS), guidance_scale=1.0,
+                       generator=generator, output_type="latent", callback_on_step_end=callback, return_dict=False)[0]
     used = pipe.scheduler.sigmas.tolist()
     assert len(used) == len(SIGMAS) + 1 and all(abs(a - b) < 1e-5 for a, b in zip(used, (*SIGMAS, 0.0))), (
         f"the pipeline used other times than the official ones: {used}")

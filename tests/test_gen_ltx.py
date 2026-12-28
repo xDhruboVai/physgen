@@ -1,5 +1,6 @@
 """The pure parts of kaggle/gen_ltx.py. No GPU, no model. The sampler tests need diffusers 0.43.0 and are skipped without it."""
 import ast
+import contextlib
 import json
 import sys
 from pathlib import Path
@@ -114,6 +115,93 @@ def test_embeddings_and_mask_go_to_the_pipeline_device(tmp_path):
     pipe.scheduler.sigmas = torch.linspace(1, 0, 9)  # other times than the official ones must not pass
     with pytest.raises(AssertionError, match="official"):
         L.denoise_one(pipe, job, 3)
+
+
+def spy_on_attention(torch, monkeypatch):
+    """Records what reaches the real function: (query, key, value dtypes; mask dtype)."""
+    seen, real = [], torch.nn.functional.scaled_dot_product_attention
+
+    def spy(query, key, value, attn_mask=None, *args, **kwargs):
+        seen.append(((query.dtype, key.dtype, value.dtype), None if attn_mask is None else attn_mask.dtype))
+        return real(query, key, value, attn_mask, *args, **kwargs)
+
+    monkeypatch.setattr(torch.nn.functional, "scaled_dot_product_attention", spy)
+    return seen, spy
+
+
+def test_attention_is_computed_in_float32(monkeypatch):
+    torch = pytest.importorskip("torch")
+    seen, spy = spy_on_attention(torch, monkeypatch)
+    torch.manual_seed(0)
+    q, k, v = (torch.randn(1, 2, n, 8, dtype=torch.bfloat16) for n in (5, 7, 7))
+    float_mask = torch.zeros(1, 1, 1, 7, dtype=torch.bfloat16)
+    float_mask[..., 5:] = -10000
+    f32 = torch.float32
+    for mask, passed in ((None, None), (float_mask, f32), (float_mask > -1, torch.bool)):
+        plain = spy(q, k, v, attn_mask=mask)
+        with L.float32_attention("cpu"):
+            out = torch.nn.functional.scaled_dot_product_attention(query=q, key=k, value=v, attn_mask=mask, dropout_p=0.0)
+        assert seen[-1] == ((f32, f32, f32), passed) and out.dtype == torch.bfloat16
+        assert torch.allclose(out.float(), plain.float(), atol=0.05)
+    for dtype in (torch.float32, torch.float16, torch.float64):
+        a, b, c = (x.to(dtype) for x in (q, k, v))
+        with L.float32_attention("cpu"):
+            out = torch.nn.functional.scaled_dot_product_attention(a, b, c)
+        assert seen[-1] == ((dtype,) * 3, None) and out.dtype == dtype and torch.equal(out, spy(a, b, c))
+    assert torch.nn.functional.scaled_dot_product_attention is spy  # put back after the block
+
+
+def test_the_math_kernel_is_off_on_cuda_only(monkeypatch):
+    torch = pytest.importorskip("torch")
+    from torch.nn.attention import SDPBackend
+    asked = []
+
+    @contextlib.contextmanager
+    def kernels(backends):
+        asked.append(backends)
+        yield
+
+    monkeypatch.setattr(torch.nn.attention, "sdpa_kernel", kernels)
+    real = torch.nn.functional.scaled_dot_product_attention
+    for device in ("cpu", "mps", "meta"):
+        with L.float32_attention(device):
+            pass
+    assert not asked
+    with pytest.raises(RuntimeError, match="boom"), L.float32_attention("cuda:1"):
+        raise RuntimeError("boom")
+    assert asked == [[SDPBackend.EFFICIENT_ATTENTION, SDPBackend.FLASH_ATTENTION]]
+    assert torch.nn.functional.scaled_dot_product_attention is real
+
+
+def test_denoise_one_runs_the_ltx_attention_in_float32(tmp_path, monkeypatch):
+    """A tiny random bf16 transformer of diffusers, called from inside denoise_one: self- and cross-attention."""
+    torch = pytest.importorskip("torch")
+    diffusers_or_skip()
+    from diffusers import LTXVideoTransformer3DModel
+
+    seen, spy = spy_on_attention(torch, monkeypatch)
+    torch.manual_seed(0)
+    model = LTXVideoTransformer3DModel(in_channels=4, out_channels=4, num_attention_heads=2, attention_head_dim=8,
+                                       cross_attention_dim=16, num_layers=1, caption_channels=16).to(torch.bfloat16)
+    job = {"out": str(tmp_path), "work": str(tmp_path), "width": 64, "height": 64, "frames": 9}
+    torch.save({"embeds": torch.randn(1, 4, 16, dtype=torch.bfloat16),
+                "mask": torch.tensor([[True, True, True, False]])}, tmp_path / "embeds_003.pt")
+
+    class Pipe:
+        _execution_device = torch.device("cpu")
+        scheduler = SimpleNamespace(noise_generator=None, sigmas=torch.tensor([*L.SIGMAS, 0.0]))
+
+        def __call__(self, prompt_embeds, prompt_attention_mask, **kwargs):
+            with torch.no_grad():
+                out = model(torch.randn(1, 8, 4, dtype=torch.bfloat16), prompt_embeds, torch.tensor([500.0]),
+                            prompt_attention_mask, num_frames=2, height=2, width=2, return_dict=False)[0]
+            assert out.dtype == torch.bfloat16
+            return (out.float(),)
+
+    L.denoise_one(Pipe(), job, 3)
+    f32 = torch.float32
+    assert seen == [((f32, f32, f32), None), ((f32, f32, f32), f32)]
+    assert torch.nn.functional.scaled_dot_product_attention is spy
 
 
 def test_decode_noise_and_timestep():
