@@ -37,7 +37,8 @@ videos out of git: use a private Kaggle dataset or a shared drive, and say which
 yourself: it is one common run, see [Ingest and blinding](README.md#ingest-and-blinding).
 
 Notebook: [../../kaggle/gen_wan22.ipynb](../../kaggle/gen_wan22.ipynb) (import it on the Kaggle website, GPU T4 x2, Internet On, Run All).
-It starts with the pilot (prompts 1-7). Not yet run on Kaggle.
+It starts with the pilot (prompts 1-7). First Kaggle run: the self-test stopped in the denoise phase (text embeddings
+left on the CPU; fixed). No clips yet.
 
 Done when: the 100 generator 3 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
 says where the raw videos are kept (no `sources.csv`).

@@ -82,6 +82,55 @@ def test_decode_retries_with_tiling():
         assert tiled and out.sum() == 2
 
 
+def test_embeddings_go_to_the_pipeline_device(tmp_path):
+    """The pipeline does not move embeddings passed in, and the transformer follows their device (first Kaggle failure).
+    "meta" stands in for a GPU."""
+    torch = pytest.importorskip("torch")
+    job = {"out": str(tmp_path), "work": str(tmp_path), "width": 64, "height": 64, "frames": 49, "steps": 2,
+           "guidance": 5.0}
+    for name in ("embeds_001.pt", "embeds_negative.pt"):
+        torch.save(torch.ones(2), tmp_path / name)
+    seen = []
+
+    class Pipe:
+        _execution_device = torch.device("meta")
+
+        def __call__(self, prompt_embeds, negative_prompt_embeds, **kwargs):
+            seen.extend([prompt_embeds.device.type, negative_prompt_embeds.device.type])
+            return (torch.ones(2),)
+
+    g.denoise_one(Pipe(), job, 1)
+    assert seen == ["meta", "meta"]
+
+
+def test_out_of_memory_switches_to_group_offload_once(monkeypatch):
+    torch = pytest.importorskip("torch")
+    calls, offload = [], []
+
+    class Pipe:
+        offloaded = False
+
+        class transformer:
+            @staticmethod
+            def enable_group_offload(**kwargs):
+                offload.append(kwargs["offload_type"])
+
+    def denoise(pipe, job, pid, on_step):
+        calls.append(pid)
+        if len(calls) != 2:  # the first attempt of clip 1 and, after the switch, clip 3 run out
+            if pid in (1, 3):
+                raise torch.OutOfMemoryError("full")
+        return "latents"
+
+    monkeypatch.setattr(g, "denoise_one", denoise)
+    pipe = Pipe()
+    assert g.denoise_with_fallback(pipe, {}, 1, "cpu")[0] == "latents"
+    assert pipe.offloaded and offload == ["block_level"] and calls == [1, 1]
+    with pytest.raises(torch.OutOfMemoryError):  # already offloaded: nothing left to try
+        g.denoise_with_fallback(pipe, {}, 3, "cpu")
+    assert calls == [1, 1, 3] and offload == ["block_level"]
+
+
 def test_peak_memory_line(monkeypatch, capsys):
     torch = pytest.importorskip("torch")
     monkeypatch.setattr(torch.cuda, "max_memory_allocated", lambda: 10 * 2 ** 30)
@@ -107,7 +156,7 @@ def test_outputs_pass_m3_check(tmp_path):
     for pid in (1, 2, 3):  # 3 has no video, so it must not be listed
         (tmp_path / "info" / f"wan22_{pid:03d}.json").write_text(json.dumps({
             "prompt_id": pid, "width": 128, "height": 96, "frames": 49, "steps": 3, "guidance": 5.0, "tiled": False,
-            "scheduler": "UniPCMultistepScheduler", "flow_shift": 5.0, "libs": "torch 0", "version": "2.2 TI2V-5B",
+            "offload": False, "scheduler": "UniPCMultistepScheduler", "flow_shift": 5.0, "libs": "torch 0", "version": "2.2 TI2V-5B",
             "date": "2026-12-23", "gpu": "cpu", "denoise_seconds": 1.0, "decode_seconds": 1.0}))
     assert g.write_tables(tmp_path) == [1, 2]
     rows, problems = m3_ingest.read_folder(tmp_path, PROMPTS)
