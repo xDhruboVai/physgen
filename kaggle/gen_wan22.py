@@ -10,6 +10,7 @@ phase is skipped, so running again after an error continues. Outputs go to --out
 import argparse
 import csv
 import datetime
+import gc
 import json
 import os
 import shutil
@@ -102,7 +103,7 @@ def settings_text(info):
     return (f"{seed_of(info['prompt_id'])}; {info['width']}x{info['height']}, {info['frames']} frames at {FPS} fps, "
             f"{info['steps']} steps, guidance {info['guidance']}, {info['scheduler']} flow_shift {info['flow_shift']}, "
             f"text encoder bf16, transformer fp16, VAE fp32, negative prompt: Wan official default, "
-            f"tiled VAE {'yes' if info['tiled'] else 'no'}; {info['libs']}")
+            f"tiled VAE {'yes' if info['tiled'] else 'no'}, group offload {'yes' if info['offload'] else 'no'}; {info['libs']}")
 
 
 def write_tables(out):
@@ -122,8 +123,9 @@ def write_tables(out):
             w.writerow([row[c] for c in META])
     with open(out / "timing.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["prompt_id", "gpu", "denoise_seconds", "decode_seconds", "tiled"])
-        w.writerows([i["prompt_id"], i["gpu"], i["denoise_seconds"], i["decode_seconds"], i["tiled"]] for i in infos)
+        columns = ["prompt_id", "gpu", "denoise_seconds", "decode_seconds", "tiled", "offload"]
+        w.writerow(columns)
+        w.writerows([i[c] for c in columns] for i in infos)
     return [i["prompt_id"] for i in infos]
 
 
@@ -207,13 +209,26 @@ def load_denoise_pipe(model, device):
     pipe.register_modules(vae=None)
     assert pipe.vae_scale_factor_spatial == vae.config.scale_factor_spatial and pipe.config.expand_timesteps
     pipe.set_progress_bar_config(disable=True)
+    check_on_device(pipe, device)
+    pipe.offloaded = False  # see denoise_with_fallback
     return pipe
+
+
+def check_on_device(pipe, device):
+    """Fail right after loading, with a clear message, if the pipeline would not run where it should."""
+    import torch
+    want = torch.device(device).type
+    model = pipe.transformer
+    stray = [n for n, t in [*model.named_parameters(), *model.named_buffers()] if t.device.type != want]
+    assert not stray, f"{len(stray)} transformer weights are not on {device} after loading, for example {stray[:3]}"
+    assert pipe._execution_device.type == want, f"the pipeline would run on {pipe._execution_device}, not on {device}"
 
 
 def denoise_one(pipe, job, pid, on_step=None):
     import torch
     p = paths(job, pid)
-    embeds, negative = (torch.load(p[k], weights_only=True) for k in ("embeds", "negative"))
+    # The pipeline does not move embeddings that are passed in, and the transformer follows their device.
+    embeds, negative = (torch.load(p[k], weights_only=True).to(pipe._execution_device) for k in ("embeds", "negative"))
 
     def callback(_pipe, step, _t, kwargs):
         if on_step:
@@ -226,6 +241,32 @@ def denoise_one(pipe, job, pid, on_step=None):
                    callback_on_step_end=callback, return_dict=False)[0]
     assert torch.isfinite(latents).all(), "latents contain NaN or infinity (fp16 overflow?)"
     return latents.cpu()
+
+
+def denoise_with_fallback(pipe, job, pid, device, on_step=None):
+    """Denoise one clip; if the GPU runs out of memory, keep the transformer's blocks in host RAM from then on, move them
+    to the GPU one at a time (same computation) and try the clip again. Sets `pipe.offloaded`.
+    Returns (latents, seconds of the attempt that worked)."""
+    import torch
+    start = time.time()
+    try:
+        return denoise_one(pipe, job, pid, on_step), time.time() - start
+    except torch.OutOfMemoryError:
+        if pipe.offloaded:
+            raise
+        print(f"prompt {pid}: out of GPU memory; switching to block-level group offload (slower) and trying again. "
+              "Later clips use it too.")
+    # outside the except block, so that the traceback no longer holds GPU tensors
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    pipe.transformer.enable_group_offload(onload_device=torch.device(device), offload_device=torch.device("cpu"),
+                                          offload_type="block_level", num_blocks_per_group=1)  # no pinned memory
+    pipe.offloaded = True
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    start = time.time()
+    return denoise_one(pipe, job, pid, on_step), time.time() - start
 
 
 def library_versions():
@@ -247,9 +288,8 @@ def phase_denoise(job, ids, device):
             if n == 1 or n % 5 == 0 or n == job["steps"]:
                 print(f"prompt {pid}: step {n}/{job['steps']}, {time.time() - start:.0f} s")
 
-        latents = denoise_one(pipe, job, pid, on_step)
-        seconds = time.time() - start
-        record = {"denoise_seconds": round(seconds, 1), "gpu": job["gpu_name"], "libs": library_versions(),
+        latents, seconds = denoise_with_fallback(pipe, job, pid, device, on_step)
+        record = {"denoise_seconds": round(seconds, 1), "offload": pipe.offloaded, "gpu": job["gpu_name"], "libs": library_versions(),
                   "date": datetime.date.today().isoformat(), "version": job["version"],
                   "scheduler": type(pipe.scheduler).__name__, "flow_shift": pipe.scheduler.config.flow_shift,
                   **{k: job[k] for k in ("width", "height", "frames", "steps", "guidance")}}
@@ -419,7 +459,7 @@ def download():
 def find_gpus(device, workers):
     """GPU ids to pin the children to ([] on CPU), number of workers, a name for the timing table."""
     if device != "cuda":
-        return [], workers, "cpu"
+        return [], workers, device
     import torch
     n = torch.cuda.device_count()
     if not n:
@@ -500,8 +540,8 @@ def main(argv=None):
     ap.add_argument("--guidance", type=float, default=5.0)
     ap.add_argument("--out", default="/kaggle/working/wan22")
     ap.add_argument("--model", help="local model folder instead of the download (for testing)")
-    ap.add_argument("--device", default="cuda", help="cuda, or cpu for testing")
-    ap.add_argument("--workers", type=int, default=1, help="number of processes with --device cpu (for testing)")
+    ap.add_argument("--device", default="cuda", help="cuda, or cpu / mps for testing")
+    ap.add_argument("--workers", type=int, default=1, help="number of processes without cuda (for testing)")
     ap.add_argument("--phase", choices=PHASES, help=argparse.SUPPRESS)
     ap.add_argument("--job", help=argparse.SUPPRESS)
     ap.add_argument("--ids", help=argparse.SUPPRESS)
