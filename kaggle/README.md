@@ -16,5 +16,6 @@ your commits before launching. Step-by-step instructions: [../docs/HANDOFF.md](.
 | `job9_lora4_aug_s0.py`, `job9_lora4_aug_s1.py` | Job 9 wrappers: augmented LoRA on the last 4 blocks, seeds 0 and 1. |
 | `m2_pack.py` | Packs and unpacks the part of M2 that the Kaggle runs need (`m2_subset.pack`, `m2_full_xz.pack`); shards are xz-compressed inside the zip. |
 | `gen_wan22.ipynb`, `gen_wan22.py` | Task D2: test clips with Wan 2.2 TI2V-5B. Import the notebook on the Kaggle website (GPU T4 x2, Internet On) and Run All; not pushed by `push.py`. |
+| `gen_ltx.ipynb`, `gen_ltx.py` | Task G4: test clips with LTX-Video 2B distilled; general helpers come from `gen_wan22.py`. Import the notebook on the Kaggle website (GPU T4 x2, Internet On) and Run All; not pushed by `push.py`. |
 | `job2_pack.py` | Packs and unpacks the part of the pilot dataset that job 2 needs (`job2_pilot.zip`). |
 | `archive/` | Finished or superseded jobs (jobs 2 to 5 and 8, smoke test, work split); see [archive/README.md](archive/README.md). |

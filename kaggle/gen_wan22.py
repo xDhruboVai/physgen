@@ -106,24 +106,25 @@ def settings_text(info):
             f"tiled VAE {'yes' if info['tiled'] else 'no'}, group offload {'yes' if info['offload'] else 'no'}; {info['libs']}")
 
 
-def write_tables(out):
-    """metadata.csv and timing.csv for the videos that exist in `out`. Returns their ids."""
+def write_tables(out, prefix="wan22", generator="Wan", describe=settings_text,
+                 terms=f"Apache 2.0 (open weights, {MODEL})",
+                 columns=("prompt_id", "gpu", "denoise_seconds", "decode_seconds", "tiled", "offload")):
+    """metadata.csv and timing.csv for the videos that exist in `out`. Returns their ids.
+    The arguments are for gen_ltx.py; the defaults are Wan's."""
     sys.path.insert(0, str(REPO / "tools"))
     from m3_ingest import META
     out = Path(out)
-    infos = [json.loads(p.read_text()) for p in (out / "info").glob("wan22_*.json")]
-    infos = sorted((i for i in infos if (out / f"wan22_{i['prompt_id']:03d}.mp4").is_file()), key=lambda i: i["prompt_id"])
+    infos = [json.loads(p.read_text()) for p in (out / "info").glob(f"{prefix}_*.json")]
+    infos = sorted((i for i in infos if (out / f"{prefix}_{i['prompt_id']:03d}.mp4").is_file()), key=lambda i: i["prompt_id"])
     with open(out / "metadata.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(META)
         for i in infos:
-            row = {"original_name": f"wan22_{i['prompt_id']:03d}.mp4", "generator": "Wan", "version": i["version"],
-                   "prompt_id": i["prompt_id"], "date": i["date"], "seed": settings_text(i),
-                   "terms": f"Apache 2.0 (open weights, {MODEL})"}
+            row = {"original_name": f"{prefix}_{i['prompt_id']:03d}.mp4", "generator": generator, "version": i["version"],
+                   "prompt_id": i["prompt_id"], "date": i["date"], "seed": describe(i), "terms": terms}
             w.writerow([row[c] for c in META])
     with open(out / "timing.csv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        columns = ["prompt_id", "gpu", "denoise_seconds", "decode_seconds", "tiled", "offload"]
         w.writerow(columns)
         w.writerows([i[c] for c in columns] for i in infos)
     return [i["prompt_id"] for i in infos]
@@ -318,22 +319,24 @@ def decode_latents(vae, latents):
     return processor.postprocess_video(video, output_type="np")[0], tiled
 
 
-def decode_with_fallback(vae, latents):
-    """Decode without tiling; if the GPU runs out of memory, once more with tiling."""
+def decode_with_fallback(vae, latents, *args):
+    """Decode without tiling; if the GPU runs out of memory, once more with tiling. `args` go to vae.decode (gen_ltx.py
+    passes the decode timestep)."""
     import torch
     vae.use_tiling = False
     try:
         with torch.no_grad():
-            return vae.decode(latents, return_dict=False)[0], False
+            return vae.decode(latents, *args, return_dict=False)[0], False
     except torch.OutOfMemoryError:
         print("out of GPU memory, decoding again with tiling")
     # outside the except block, so that the traceback no longer holds GPU tensors
-    vae.clear_cache()
+    if hasattr(vae, "clear_cache"):  # Wan's VAE keeps a feature cache, LTX's has none
+        vae.clear_cache()
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     vae.enable_tiling()
     with torch.no_grad():
-        return vae.decode(latents, return_dict=False)[0], True
+        return vae.decode(latents, *args, return_dict=False)[0], True
 
 
 def phase_decode(job, ids, device):
@@ -392,8 +395,9 @@ def print_peak_memory():
 
 # ---- parent ----
 
-def run_children(phase, job, shares, gpus):
-    """One child per share, each pinned to one GPU; their output is printed with a GPU prefix."""
+def run_children(phase, job, shares, gpus, script=None):
+    """One child per share, each pinned to one GPU; their output is printed with a GPU prefix. `script` is the file the
+    children run (this one unless another generator passes its own)."""
     procs, readers = [], []
 
     def relay(proc, prefix):
@@ -404,7 +408,7 @@ def run_children(phase, job, shares, gpus):
         env = {**os.environ, "PYTHONUNBUFFERED": "1", "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"}
         if gpus:
             env["CUDA_VISIBLE_DEVICES"] = gpus[n]
-        cmd = [sys.executable, str(Path(__file__).resolve()), "--phase", phase,
+        cmd = [sys.executable, str(Path(script or __file__).resolve()), "--phase", phase,
                "--job", str(Path(job["work"]) / "job.json"), "--ids", ",".join(map(str, ids))]
         proc = subprocess.Popen(cmd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                                 encoding="utf-8", errors="replace")
@@ -469,6 +473,51 @@ def find_gpus(device, workers):
     return gpus, len(gpus), torch.cuda.get_device_name(0)
 
 
+def check_settings(out, work, settings):
+    """Both folders remember the settings, so that deleting only one of them cannot mix settings."""
+    for saved in (out / "settings.json", work / "settings.json"):
+        if saved.is_file() and json.loads(saved.read_text()) != settings:
+            raise SystemExit(f"STOP: {saved.parent} was made with other settings ({saved.read_text()}). Clips with different "
+                             f"settings must not be mixed: delete the folders {out} and {work}, or choose another --out.")
+    for saved in (out / "settings.json", work / "settings.json"):
+        saved.write_text(json.dumps(settings))
+
+
+def finish(out, ids, done, prefix="wan22"):
+    """Zip the clips that exist (`done`), run m3_ingest.py check on them and report failed ones. Returns the exit code."""
+    failed = [i for i in ids if i not in done]
+    check_failed = False
+    if done:
+        with zipfile.ZipFile(out / f"{prefix}_videos.zip", "w") as z:  # videos are already compressed: stored as they are
+            for name in [f"{prefix}_{i:03d}.mp4" for i in done] + ["metadata.csv", "timing.csv"]:
+                z.write(out / name, name)
+        print(f"\n{len(done)} clip(s) in {out}; download {out / f'{prefix}_videos.zip'}")
+        print("\n--- m3_ingest.py check ---", flush=True)
+        check = subprocess.run([sys.executable, str(REPO / "tools" / "m3_ingest.py"), "check", str(out)],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+        check_failed = check.returncode != 0
+        print(check.stdout + (check.stderr if check_failed else ""))
+        if check_failed:
+            print("m3_ingest.py check reported a problem (above)")
+    if failed:
+        print(f"FAILED clips (prompt ids): {failed}. Read the error above; running again retries only these.")
+    return 1 if failed or check_failed else 0
+
+
+def run_phase(phases, a):
+    """What a child process does: one phase for the ids it was given."""
+    job = json.loads(Path(a.job).read_text())
+    import diffusers.utils.logging
+    import transformers.utils.logging
+    diffusers.utils.logging.disable_progress_bar()  # they would fill the notebook with thousands of lines
+    transformers.utils.logging.disable_progress_bar()
+    try:
+        return 1 if phases[a.phase](job, parse_ids(a.ids), job["device"]) else 0
+    finally:  # also after a crash, such as running out of memory while loading
+        if job["device"] == "cuda":
+            print_peak_memory()
+
+
 def generate(a):
     ids = parse_ids(a.prompt_ids)
     validate(a.width, a.height, a.frames, a.steps, ids, read_prompts())
@@ -480,13 +529,7 @@ def generate(a):
     version = "2.2 TI2V-5B, local model" if a.model else f"2.2 TI2V-5B, revision {REVISION[:8]}"
     settings = {"version": version, "width": a.width, "height": a.height, "frames": a.frames, "steps": a.steps,
                 "guidance": a.guidance}
-    # both folders remember the settings, so that deleting only one of them cannot mix settings
-    for saved in (out / "settings.json", work / "settings.json"):
-        if saved.is_file() and json.loads(saved.read_text()) != settings:
-            raise SystemExit(f"STOP: {saved.parent} was made with other settings ({saved.read_text()}). Clips with different "
-                             f"settings must not be mixed: delete the folders {out} and {work}, or choose another --out.")
-    for saved in (out / "settings.json", work / "settings.json"):
-        saved.write_text(json.dumps(settings))
+    check_settings(out, work, settings)
 
     gpus, workers, gpu_name = find_gpus(a.device, a.workers)
     job = {**settings, "out": str(out), "work": str(work), "device": a.device, "workers": workers, "gpu_name": gpu_name}
@@ -510,24 +553,7 @@ def generate(a):
         if to_decode:
             run_children("decode", job, split(to_decode, workers), gpus)
 
-    done = write_tables(out)
-    failed = [i for i in ids if i not in done]
-    check_failed = False
-    if done:
-        with zipfile.ZipFile(out / "wan22_videos.zip", "w") as z:  # videos are already compressed: stored as they are
-            for name in [f"wan22_{i:03d}.mp4" for i in done] + ["metadata.csv", "timing.csv"]:
-                z.write(out / name, name)
-        print(f"\n{len(done)} clip(s) in {out}; download {out / 'wan22_videos.zip'}")
-        print("\n--- m3_ingest.py check ---", flush=True)
-        check = subprocess.run([sys.executable, str(REPO / "tools" / "m3_ingest.py"), "check", str(out)],
-                               capture_output=True, text=True, encoding="utf-8", errors="replace")
-        check_failed = check.returncode != 0
-        print(check.stdout + (check.stderr if check_failed else ""))
-        if check_failed:
-            print("m3_ingest.py check reported a problem (above)")
-    if failed:
-        print(f"FAILED clips (prompt ids): {failed}. Read the error above; running again retries only these.")
-    return 1 if failed or check_failed else 0
+    return finish(out, ids, write_tables(out))
 
 
 def main(argv=None):
@@ -547,16 +573,7 @@ def main(argv=None):
     ap.add_argument("--ids", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     if a.phase:
-        job = json.loads(Path(a.job).read_text())
-        import diffusers.utils.logging
-        import transformers.utils.logging
-        diffusers.utils.logging.disable_progress_bar()  # they would fill the notebook with thousands of lines
-        transformers.utils.logging.disable_progress_bar()
-        try:
-            return 1 if PHASES[a.phase](job, parse_ids(a.ids), job["device"]) else 0
-        finally:  # also after a crash, such as running out of memory while loading
-            if job["device"] == "cuda":
-                print_peak_memory()
+        return run_phase(PHASES, a)
     try:
         return generate(a)
     except ValueError as e:
