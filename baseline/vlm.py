@@ -2,6 +2,7 @@
 
     python -m baseline vlm-score --videos datasets/real_wisa_test --out results/vlm0_real --all-clean
     python -m baseline vlm-score --videos datasets/ai_physion --labels datasets/ai_physion/labels.csv --out results/vlm0_ai
+    python -m baseline vlm-score ... --adapter results/<vlm-finetune run>/best_adapter   # A8b: same code, plus the LoRA
 
 The VLM sees N frames of the clip (resampled to 24 fps, centre-cropped as in `baseline.score`), each labelled with its
 frame number, and is asked two things:
@@ -11,6 +12,7 @@ The VLM has no trained threshold: the flag is whatever the model answers. Nothin
 prompt wording on synthetic validation clips before scoring any AI clip. Frames are labelled with indices into the sampled
 list and mapped back to frames of the 24 fps clip. Outputs match `baseline.score`: scores.csv, summary.json, run.json.
 """
+import hashlib
 import json
 import os
 import re
@@ -25,6 +27,7 @@ import pandas as pd
 from . import score as S
 
 MODEL = "Qwen/Qwen3-VL-2B-Instruct"
+REVISION = "89644892e4d85e24eaac8bacfd4f463576704203"  # pinned: zero-shot and LoRA runs use the same weights
 N_FRAMES = 16
 PROMPT_VERSION = "v1"  # chosen with --prompt; v2 added after v1 scored chance on synthetic val
 
@@ -101,15 +104,48 @@ def build_messages(frames, idx, question):
     return [{"role": "user", "content": content}]
 
 
+def load_model(model_id=MODEL, device="cuda", dtype=None, revision=None):
+    """-> (processor, model in eval mode). The default model is loaded at the pinned REVISION."""
+    import torch
+    from transformers import AutoModelForImageTextToText, AutoProcessor
+    revision = revision or (REVISION if model_id == MODEL else None)
+    proc = AutoProcessor.from_pretrained(model_id, revision=revision)
+    model = AutoModelForImageTextToText.from_pretrained(model_id, revision=revision, dtype=dtype or torch.bfloat16,
+                                                        device_map=device, low_cpu_mem_usage=True).eval()  # weights go straight to the GPU, not through RAM
+    return proc, model
+
+
+def adapter_info(adapter):
+    """What run.json records about a LoRA adapter folder (no absolute paths: the repository is public)."""
+    with open(os.path.join(adapter, "adapter_model.safetensors"), "rb") as f:
+        digest = hashlib.sha256(f.read()).hexdigest()
+    name = os.path.relpath(adapter) if os.path.isabs(adapter) else os.path.normpath(adapter)
+    if name.startswith(".."):
+        name = os.path.join(*os.path.abspath(adapter).split(os.sep)[-2:])
+    return dict(adapter=name.replace(os.sep, "/"), adapter_sha256=digest)
+
+
 class VLM:
-    def __init__(self, model_id=MODEL, device="cuda", prompt=PROMPT_VERSION):
-        self.yesno, self.json_q = PROMPTS[prompt]
+    def __init__(self, model_id=MODEL, device="cuda", prompt=PROMPT_VERSION, adapter=None, dtype=None):
+        if adapter and not os.path.isfile(os.path.join(adapter, "adapter_config.json")):
+            raise SystemExit(f"no adapter_config.json in {adapter}")
+        proc, model = load_model(model_id, device, dtype)
+        if adapter:
+            from peft import PeftModel  # only needed with --adapter
+            model = PeftModel.from_pretrained(model, adapter).eval()
+        self._setup(proc, model, device, prompt)
+
+    @classmethod
+    def wrap(cls, proc, model, device, prompt=PROMPT_VERSION):
+        """The same scoring code around an already loaded (for example partly trained) model."""
+        self = cls.__new__(cls)
+        self._setup(proc, model, device, prompt)
+        return self
+
+    def _setup(self, proc, model, device, prompt):
         import torch
-        from transformers import AutoModelForImageTextToText, AutoProcessor
-        self.torch, self.device = torch, device
-        self.proc = AutoProcessor.from_pretrained(model_id)
-        self.model = AutoModelForImageTextToText.from_pretrained(model_id, dtype=torch.bfloat16, device_map=device,
-                                                               low_cpu_mem_usage=True).eval()  # weights go straight to the GPU, not through RAM
+        self.yesno, self.json_q = PROMPTS[prompt]
+        self.torch, self.device, self.proc, self.model = torch, device, proc, model
         tok = self.proc.tokenizer
         self.yes = [tok.encode(w, add_special_tokens=False)[0] for w in ("yes", "Yes", "YES")]
         self.no = [tok.encode(w, add_special_tokens=False)[0] for w in ("no", "No", "NO")]
@@ -173,8 +209,7 @@ def iter_videos(videos, labels, all_clean, limit, failed):
 
 
 def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FRAMES, limit=None, m2=None, split="val",
-        per_class=25, seed=0, prompt=PROMPT_VERSION):
-    import torch
+        per_class=25, seed=0, prompt=PROMPT_VERSION, adapter=None):
     if labels and all_clean:
         raise SystemExit("use --labels or --all-clean, not both")
     failed = []
@@ -186,7 +221,17 @@ def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FR
     else:
         total = limit or len(S.find_videos(videos))
         items = iter_videos(videos, labels, all_clean, limit, failed)
-    vlm = VLM(model_id, prompt=prompt)
+    vlm = VLM(model_id, prompt=prompt, adapter=adapter)
+    rows = score_items(vlm, items, total, n_frames)
+    if not rows:
+        raise SystemExit("no video could be read")
+    summary = write_results(out, rows, model_id, prompt, n_frames, failed, adapter_info(adapter) if adapter else None)
+    print(json.dumps(summary, indent=1))
+    return summary
+
+
+def score_items(vlm, items, total, n_frames=N_FRAMES, log=True):
+    """[(name, frames, fps, truth)] -> one scores.csv row per clip."""
     rows = []
     for i, (name, frames, fps, t) in enumerate(items, 1):
         idx = sample_indices(len(frames), n_frames)
@@ -198,16 +243,23 @@ def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FR
                    padded=False, reply=text.replace("\n", " ")[:300])
         row.update(t)
         rows.append(row)
-        print(f"[{i}/{total}] {name}: score {score:+.2f} flagged {a['violation']} class {a['cls']}", flush=True)
-    if not rows:
-        raise SystemExit("no video could be read")
+        if log:
+            print(f"[{i}/{total}] {name}: score {score:+.2f} flagged {a['violation']} class {a['cls']}", flush=True)
+    return rows
+
+
+def write_results(out, rows, model_id, prompt, n_frames, failed=(), extra=None):
+    """scores.csv, run.json, summary.json and metrics.json of one scored set."""
+    import torch
+    os.makedirs(out, exist_ok=True)
     P = pd.DataFrame(rows)
     P.to_csv(os.path.join(out, "scores.csv"), index=False, lineterminator="\n")
     settings = dict(model=model_id, prompt_version=prompt, n_frames=n_frames, yes_no_prompt=PROMPTS[prompt][0], json_prompt=PROMPTS[prompt][1],
-                    peak_gpu_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None)
+                    peak_gpu_gb=round(torch.cuda.max_memory_allocated() / 2**30, 2) if torch.cuda.is_available() else None,
+                    **(extra or {}))
     with open(os.path.join(out, "run.json"), "w", newline="\n") as f:
         json.dump(settings, f, indent=1)
-    summary = dict(videos=len(P), failed=failed, flagged=float(P["pred_violation"].mean()),
+    summary = dict(videos=len(P), failed=list(failed), flagged=float(P["pred_violation"].mean()),
                    unreadable_replies=int((~P["reply_ok"]).sum()), **{k: v for k, v in settings.items() if "prompt" not in k})
     if "class" in P.columns:
         summary["metrics"] = S.summarize(P)
@@ -215,9 +267,8 @@ def run(videos, out, labels=None, all_clean=False, model_id=MODEL, n_frames=N_FR
         json.dump(summary, f, indent=1)
     with open(os.path.join(out, "metrics.json"), "w", newline="\n") as f:
         json.dump(summary.get("metrics", {}), f, indent=1)
-    print(json.dumps(summary, indent=1))
     return summary
 
 
 def main(a):
-    run(a.videos, a.out, a.labels, a.all_clean, a.model, a.frames, a.limit, a.m2, a.split, a.per_class, a.seed, a.prompt)
+    run(a.videos, a.out, a.labels, a.all_clean, a.model, a.frames, a.limit, a.m2, a.split, a.per_class, a.seed, a.prompt, a.adapter)
