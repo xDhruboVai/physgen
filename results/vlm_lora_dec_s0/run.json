@@ -1,0 +1,69 @@
+{
+ "features": "Qwen3-VL LoRA rank 8 on language-model attention and MLP, 16 frames",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+ "seed": 0,
+ "epochs": 3,
+ "max_train_scenes": 2000,
+ "train_scenes": 2000,
+ "lora": 8,
+ "lora_alpha": 16,
+ "lr": 0.0001,
+ "weight_decay": 0.01,
+ "warmup": 50,
+ "accum": 8,
+ "per_class": 25,
+ "amp_dtype": "torch.float16",
+ "loss": "decision",
+ "prompt_version": "v1",
+ "n_frames": 16,
+ "augment": false,
+ "aug_strength": 0.0,
+ "lora_targets": ".*language_model\\.layers\\.\\d+\\.(self_attn\\.(q|k|v|o)_proj|mlp\\.(gate|up|down)_proj)",
+ "trainable_params": 8716288,
+ "world_size": 2,
+ "steps_per_epoch": 250,
+ "history": [
+  {
+   "epoch": 0,
+   "loss": 1.1085366830825805,
+   "val_auroc": 0.5165333333333334,
+   "val_false_alarm_rate": 1.0,
+   "val_detection_rate": 1.0
+  },
+  {
+   "epoch": 1,
+   "loss": 0.9805180613994599,
+   "val_auroc": 0.5245333333333333,
+   "val_false_alarm_rate": 0.64,
+   "val_detection_rate": 0.6533333333333333
+  },
+  {
+   "epoch": 2,
+   "loss": 0.9536966555118561,
+   "val_auroc": 0.5338666666666667,
+   "val_false_alarm_rate": 0.0,
+   "val_detection_rate": 0.0
+  }
+ ],
+ "best_epoch": 2,
+ "best_val_auroc": 0.5338666666666667,
+ "val_auroc_zero_shot": 0.5008,
+ "train_minutes": 152.57113074064256,
+ "sec_per_step": 9.943850789842516,
+ "sec_per_scored_clip": 3.4747338104248047,
+ "peak_gpu_gb": 4.8,
+ "nonfinite_steps": 0,
+ "complete": true,
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.27.1",
+  "peft": "0.22.0"
+ },
+ "adapter_max_change": 0.02779202163219452,
+ "adapter": "vlm_lora_dec_s0/best_adapter",
+ "adapter_sha256": "23003c788f9972f5756b7a8513a3c173059234d377d16931488cfdced7a31483",
+ "reload_score": -0.031148791313171387,
+ "reload_score_diff": 0.0
+}

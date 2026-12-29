@@ -107,3 +107,10 @@ that they miss, so "near chance" here is necessary but not sufficient. The probe
    probe cannot see.
 4. Report probe results per scenario as standard, and add a paired probe that compares each violating
    clip only with its own compliant twin.
+
+Status, 29 December 2026: the hard compliant clips of item 1 were not added to M2. `physgen/sampler.py`, `physgen/violations.py`,
+`physgen/pipeline.py` and `physgen/default.yaml` did not change between the pilot (24 October) and M2. Only the subtype weights
+in `configs/full.yaml` changed (commit 224559d, 2 December), which raised rare subtypes such as S2.4 (stops in mid-air; second
+half of item 1, and item 2); the weight of S2.8 (friction) stayed close to 1. This is a limitation to state in the thesis. The
+M2 probes for compliant versus violating clips are at chance ([M2 baselines](../m2_baselines.md#data-checked-before-training)),
+but they are simple models.

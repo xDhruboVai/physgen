@@ -1,7 +1,7 @@
-# A8b: LoRA fine-tuning of the VLM baseline, seed 0 (Qwen3-VL-2B-Instruct, 16 frames, prompt v1)
+# A8b: LoRA fine-tuning of the VLM baseline, seed 0, two loss versions (Qwen3-VL-2B-Instruct, 16 frames, prompt v1)
 
 Code: `baseline/vlm_finetune.py` (`python -m baseline vlm-finetune`, Kaggle job `kaggle/job10_vlm_lora_s0.py`). Run folder:
-`vlm_lora_s0` (29 December 2026). One seed. Zero-shot result: [a8a_vlm_zero_shot_summary.md](a8a_vlm_zero_shot_summary.md).
+`vlm_lora_s0` (29 December 2026). One seed. The sections up to "Second version" describe the first version (`--loss mean`). Zero-shot result: [a8a_vlm_zero_shot_summary.md](a8a_vlm_zero_shot_summary.md).
 
 ## Setup (from `vlm_lora_s0/run.json`)
 
@@ -40,6 +40,37 @@ For comparison, VideoMAE on test_id (3 seeds, same 2,000 train scenes): LoRA on 
 fine-tuning 0.804 ± 0.002 ([m2_sub_comparison.md](m2_sub_comparison.md)). Those are on the full test_id split; the VLM figures
 are on a 100-clip subset of it.
 
+## Second version of seed 0: loss weighted on the decision
+
+Run folder `vlm_lora_dec_s0` (29 December 2026). The one difference from the first version is `--loss decision` (docstring of
+`baseline/vlm_finetune.py`): the loss is the sum over the decision tokens (yes/no; in the JSON answer the values of
+"violation" and "class") plus 0.1 times the mean of the other answer tokens, instead of the mean over all answer tokens.
+The loss values of the two versions are on different scales and cannot be compared. Training took 153 minutes, peak GPU
+memory 4.8 GB, 0 non-finite steps.
+
+| Epoch (from 0) | Loss | Synthetic val AUROC | False alarms | Detection |
+|---|---|---|---|---|
+| before training | - | 0.501 | - | - |
+| 0 | 1.109 | 0.517 | 1.00 | 1.00 |
+| 1 | 0.981 | 0.525 | 0.64 | 0.65 |
+| 2 (best, kept) | 0.954 | 0.534 | 0.00 | 0.00 |
+
+Test splits, same subsets for both versions (mean: first version; decision: second version):
+
+| Split | AUROC mean | AUROC decision | False alarms mean | False alarms decision | Detection mean | Detection decision |
+|---|---|---|---|---|---|---|
+| test_id | 0.515 | 0.502 | 0.64 | 0.00 | 0.88 | 0.03 |
+| test_renderer | 0.457 | 0.561 | 0.92 | 0.04 | 0.91 | 0.01 |
+| test_ood_subtype | 0.580 | 0.492 | 0.80 | 0.04 | 0.83 | 0.03 |
+| test_ood_scenario | 0.468 | 0.505 | 0.72 | 0.12 | 0.74 | 0.08 |
+| test_ood_objects | 0.560 | 0.499 | 0.84 | 0.00 | 0.91 | 0.00 |
+| test_ood_env | 0.559 | 0.504 | 0.84 | 0.00 | 0.83 | 0.00 |
+
+**Finding:** the best synthetic val AUROC is 0.534, against 0.529 for the first version, a difference far below what 100 clips
+can resolve. The model is still at chance on test_id. It now answers "no violation" for almost every clip, whereas the first
+version answered "violation" for most. By the rule fixed beforehand (the higher best synthetic val AUROC) the decision
+version is the one used for seeds 1 and 2.
+
 ## Check of the training code (diagnostic, 28-29 December 2026, one T4 each)
 
 Two small tasks in fp16 with the same training code. The diagnostic notebook is not committed.
@@ -54,9 +85,9 @@ So the pipeline can learn from the pixels.
 ## Limits and next step
 
 - One seed; 100 clips per split (75 for test_ood_scenario).
-- Half of the training clips train the JSON answer, whose loss is a mean over its tokens, so it gives the yes/no decision little weight.
+- In the first version the JSON answer's loss is a mean over its tokens, which gives the yes/no decision little weight; the second
+  version weights the decision and is at chance too.
 - Frozen vision tower, 16 frames, fp16.
 
-Next: a second version of seed 0 with the loss weighted on the decision. The two versions are chosen between by best synthetic
-val AUROC only (never on test, real or AI clips); then seeds 1 and 2 of the chosen version. Not yet done: scoring Physion-Eval
-and WISA with the adapter. The adapter weights are not released yet.
+Next: seeds 1 and 2 of the decision version are running (started 29 December 2026). Not yet done: scoring Physion-Eval and WISA
+with the adapter. The adapter weights are not released yet.

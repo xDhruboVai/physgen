@@ -16,6 +16,9 @@ window 16, stride 8, temporal head, 60 epochs, best epoch and thresholds chosen 
   duration averages 0.42 / 0.25 / 0.16. Class 3 is always a short "event" by construction, and class 2 mixes event, persistent and
   transient timing, so the weak onset and duration signals come from how each class is defined, not from a rendering artefact.
   They only help to tell violation classes apart, never compliant from violating clips (binary probes at 0.500).
+- Limitation to state in the thesis: the hard compliant clips (fast, bouncy or heavy objects) planned in the
+  [shortcut audit](supervisor/03_shortcut_audit.md#6-what-i-will-change-for-the-next-dataset-m2) were not added to M2. The
+  compliant-versus-violating probes are at chance (0.500, `datasets/m2/stats/probes.csv`), but they are simple models.
 - The six run folders first held only `model.pt` and `run.json`; `baseline evaluate` was run on 6 December to create the metrics.
 
 ## Headline numbers (AUROC / 4-class F1, three seeds)

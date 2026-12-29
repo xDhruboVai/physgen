@@ -144,7 +144,7 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 
 **A8b. Fine-tune with LoRA** on the same 2,000 M2 training scenes as the other runs. Model selection on synthetic val only.
 
-**A8b commands (status: seed 0 run, 29 December 2026: `results/a8b_vlm_lora_summary.md`).** `baseline/vlm_finetune.py`: LoRA (rank 8, alpha 16) on the
+**A8b commands (status, 29 December 2026: `results/a8b_vlm_lora_summary.md`; `--loss decision` chosen, seeds 1 and 2 running).** `baseline/vlm_finetune.py`: LoRA (rank 8, alpha 16) on the
 language model's attention and MLP layers, vision tower frozen; the same 2,000 train scenes, one clip per scene and epoch; best
 adapter by AUROC on 100 synthetic val clips, then 100 clips of each synthetic test split (test_id: the A8a subset). It needs
 `pip install transformers==5.27.1 peft==0.22.0` (peft is not in `requirements.txt`).
