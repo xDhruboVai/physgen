@@ -37,22 +37,28 @@ videos out of git: use a private Kaggle dataset or a shared drive, and say which
 yourself: it is one common run, see [Ingest and blinding](README.md#ingest-and-blinding).
 
 Notebook: [../../kaggle/gen_wan22.ipynb](../../kaggle/gen_wan22.ipynb) (import it on the Kaggle website, GPU T4 x2, Internet On, Run All).
-It starts with the pilot (prompts 1-7). First Kaggle run: the self-test stopped in the denoise phase (text embeddings
-left on the CPU; fixed). No clips yet.
+Its default is the pilot (prompts 1-7). Settings: 1280x704, 81 frames at 24 fps, seed 1000 + prompt id; about 21 minutes per clip
+on T4 x2. Status, 29 December 2026: clips 1-47 done, 48-67 running, 68-100 after the Kaggle hours reset on 2 January 2027.
 
 Done when: the 100 generator 3 clips exist, and the PR contains your `metadata.csv` and the pasted output of `m3_ingest.py check` and
 says where the raw videos are kept (no `sources.csv`).
 
-## G4. Generate AI test videos on generator 1 (from Aman, 28 December 2026)
+## G4. Generate AI test videos on generator 1 (from Aman, 28 December 2026) — DONE (29 December 2026)
 
 LTX-Video 2B, version `2b-0.9.6-distilled`, same rules and "done when" as D2, with a pilot of 7 clips first. Runs on Aman's Kaggle account, with
 Aman's agreement. Notebook: `kaggle/gen_ltx.ipynb` (1216x704, 97 frames at 24 fps,
 seed 2000 + prompt id). The first Kaggle run (T4 x2) stopped in the self-test: out of memory in attention. Fixed by computing
-attention in fp32 (weights stay bf16); not yet verified on a T4. Aman does not need to look at the clips: Aman resolves the labelling disagreements (A7).
+attention in fp32 (weights stay bf16), verified on a T4.
+
+Done: 100 clips, 1216x704, 97 frames at 24 fps. `python tools/m3_ingest.py check` on the folder: 100 ok, 0 rejected. Metadata:
+`docs/test_ai/metadata_ltx.csv`. The raw videos are on Dhrubo's computer and in the output of the private Kaggle notebooks, not
+in git. The clips were checked by still frames only. Aman does not need to look at the clips: Aman resolves the labelling disagreements (A7).
 
 ## A8b. Fine-tune the VLM (from Aman, 28 December 2026)
 
-Task text and commands: [aman.md](aman.md), A8b. Runs on Aman's Kaggle account.
+Task text and commands: [aman.md](aman.md), A8b. Runs on Aman's Kaggle account. Seed 0 is done (29 December 2026):
+[results/a8b_vlm_lora_summary.md](../../results/a8b_vlm_lora_summary.md). Next: a second version of seed 0 with the loss weighted
+on the decision, chosen by synthetic val AUROC, then seeds 1 and 2 of the chosen version.
 
 ## D3. Select 100 real clips from Physics-IQ — DONE (28 December 2026)
 

@@ -1,4 +1,4 @@
-# Handoff: start here (updated 22 December 2026)
+# Handoff: start here (updated 29 December 2026)
 
 For **Aman, Gourob, Maidul and Dhrubo**, and for the Claude (or other assistant) each of you works with. This file and your task file
 are all you need:
@@ -48,6 +48,9 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Scoring ordinary video files | done, used for A4 | `python -m baseline score`, `tests/test_score.py` |
 | Real / AI test set annotation protocol | updated 22 December for the 400-clip set (300 AI from three generators, 100 real from Physics-IQ) | `docs/real_test_protocol.md`; meeting record and the email answers of 22 December: `docs/supervisor/11_meeting_2026-12-20.md` |
 | Label agreement and adjudication tool (A7) | done (tool only; no labels yet) | `tools/a7_adjudicate.py`, `tests/test_a7_adjudicate.py`; needs Gourob's and Maidul's `labels.csv` |
+| VLM zero-shot (A8a) | done | `results/a8a_vlm_zero_shot_summary.md` |
+| VLM LoRA fine-tune (A8b), seed 0 | done; a second version of seed 0 is next | `results/a8b_vlm_lora_summary.md`, `results/vlm_lora_s0/`; at chance on physics violations: synthetic test_id subset AUROC 0.515 (without the adapter, same precision: 0.527) |
+| LTX-Video test clips (G4, generator 1) | done, 29 December 2026 (100 of 100) | `docs/test_ai/metadata_ltx.csv`; `tools/m3_ingest.py check`: 100 ok, 0 rejected; videos not in git |
 | Annotation page (G6a) | done | `tools/annotate.html`, `tests/test_annotate_html.py`; writes each annotator's `labels.csv` as in protocol sections 4 and 5 |
 
 ## 3. What is left
@@ -55,12 +58,12 @@ Checked against the files on 16 December (after merging PRs #6-#10), not copied 
 | Item | Who | Blocked by |
 |---|---|---|
 | ~~Prompt list (D1, 100 natural prompts)~~ done, `docs/test_ai/prompts.csv`, checked by `tools/check_prompts.py`; reviewed by an independent Claude Opus agent, 21 December 2026. ~~Ingest tool (M3a)~~ done, `tools/m3_ingest.py`, how to use it in `docs/test_ai/README.md`. ~~Annotation page (G6a)~~ done, `tools/annotate.html`, 22 December 2026 | Maidul, Gourob | done |
-| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 and D2 generator 3 Dhrubo, M3 generator 2 Maidul) | Dhrubo, Maidul | nothing; pilot of 7 clips first: [tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026) |
+| Our own test set, AI part: 300 clips from three generators, 100 each, one generator per person, all 100 prompts (G4 generator 1 and D2 generator 3 Dhrubo, M3 generator 2 Maidul) | Dhrubo, Maidul | LTX-Video: 100 of 100 done. Wan 2.2: clips 1-47 done, 48-67 running on 29 December, 68-100 after the Kaggle hours reset on 2 January 2027. CogVideoX: waiting for Maidul's pilot ([tasks/README.md](tasks/README.md#generator-choice-final-23-december-2026)) |
 | ~~Our own test set, real part (D3)~~ done: 100 clips selected from Physics-IQ, `docs/test_ai/physics_iq_selection.csv` | Dhrubo | done |
 | One common ingest of everyone's folders (`tools/m3_ingest.py ingest`). `sources.csv` shows the generators, so it is committed only after both label files are in; the private mapping never | one person who is not an annotator (proposal: Dhrubo, not decided) | the 300 AI clips and the 100 real clips, each folder checked with `m3_ingest.py check` |
 | Annotate all 400 clips (G6, M5), adjudicate (A7) | Gourob, Maidul, Aman | the common ingest |
 | Old A8 (mixing real clips into training) | dropped by the supervisor, 20 December 2026 | training stays synthetic only |
-| VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py`) | Aman (A8a), Dhrubo (A8b) | A8a zero-shot done: `results/a8a_vlm_zero_shot_summary.md`, `baseline/vlm.py`; A8b not started |
+| VLM baseline (new A8: zero-shot, then LoRA fine-tune; `baseline/vlm.py`) | Aman (A8a), Dhrubo (A8b) | A8a zero-shot done: `results/a8a_vlm_zero_shot_summary.md`, `baseline/vlm.py`; A8b seed 0 done: `results/a8b_vlm_lora_summary.md`; a second version of seed 0 next, then seeds 1 and 2 |
 | Final evaluation (A9): every model including the VLMs, on synthetic splits, WISA real test clips, Physion-Eval, the 300 AI clips (every metric per generator: domain generalisation) and the 100 real clips (own group) | Aman | the rows above |
 | Thesis writing | all four | results |
 

@@ -1,0 +1,24 @@
+{
+ "all": {
+  "videos": 75,
+  "clean": 25,
+  "violating": 50,
+  "false_alarm_rate": 0.72,
+  "detection_rate": 0.74,
+  "class_accuracy": 0.1,
+  "auroc": 0.4684,
+  "mean_tiou": 0.12266234256436295
+ },
+ "by_source": {
+  "projectile_bin": {
+   "videos": 75,
+   "clean": 25,
+   "violating": 50,
+   "false_alarm_rate": 0.72,
+   "detection_rate": 0.74,
+   "class_accuracy": 0.1,
+   "auroc": 0.4684,
+   "mean_tiou": 0.12266234256436295
+  }
+ }
+}
