@@ -77,6 +77,8 @@ w.add_argument("--per-class", type=int, default=25, help="clips per class in the
 w.add_argument("--test-reference", default="results/vlm0_v1_synth_test_id/subset.csv",
                help="A8a's test_id subset, checked when --per-class is 25 ('none' to skip)")
 w.add_argument("--check-reload", action="store_true", help="reload the saved adapter and compare one score")
+w.add_argument("--loss", choices=("mean", "decision"), default="mean",
+               help="mean over the answer tokens, or weighted on the violation decision")
 a = p.parse_args()
 _cap = os.environ.get("PHYSGEN_VRAM_GB")  # optional hard cap on this process's PyTorch GPU memory (allocation fails instead)
 if _cap:

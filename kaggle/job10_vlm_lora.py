@@ -1,12 +1,14 @@
 """Job 10 (task A8b): LoRA fine-tuning of Qwen3-VL-2B on the M2 subset (baseline/vlm_finetune.py), on two T4s.
 
 Needs the job 7 dataset (m2_subset.pack) attached as input. Mode: the JOB10_MODE variable, "smoke" (default) or
-"full <seed>"; the job10_vlm_lora_s<seed>.py wrappers set it for `push.py --job`.
+"full <seed> [mean|decision]" (the loss, default mean); the job10_vlm_lora*_s<seed>.py wrappers set it for
+`push.py --job`.
 smoke: one shard each of train, val and test_id; 20 scenes, 1 epoch, 8 val and 8 test clips. Prints seconds per
        training step and per scored clip, peak memory and a projection for the full run; fails unless the loss is finite,
        the adapter changed and the reloaded adapter gives the same score.
 full <seed>: 2000 scenes, 3 epochs. After --max-minutes it pauses; to resume, attach this run's output (as a
-       dataset) as a second input and run the same job again.
+       dataset) as a second input and run the same job again. With decision (vlm-finetune --loss decision) the output
+       folder is vlm_lora_dec_s<seed> instead of vlm_lora_s<seed>.
 """
 import json
 import math
@@ -24,7 +26,8 @@ EPOCHS, SCENES, ACCUM = 3, 2000, 8
 cfg = (os.environ.get("JOB10_MODE") or "smoke").split()
 mode = cfg[0]
 SEED = int(cfg[1]) if mode == "full" else 0
-assert mode in ("smoke", "full"), cfg
+LOSS = cfg[2] if mode == "full" and len(cfg) > 2 else "mean"
+assert mode in ("smoke", "full") and len(cfg) <= 3 and LOSS in ("mean", "decision"), cfg
 
 
 def sh(cmd, check=True):
@@ -59,14 +62,17 @@ if mode == "smoke":
         os.symlink(ROOT / "shards" / split / name, data / "shards" / split / name)
     flags = "--epochs 1 --max-train-scenes 20 --per-class 2 --check-reload"
 else:
-    data, out = ROOT, Path(f"/kaggle/working/vlm_lora_s{SEED}")
-    old = sorted(Path("/kaggle/input").rglob(f"vlm_lora_s{SEED}/ckpt.pt"))
+    name = f"vlm_lora_dec_s{SEED}" if LOSS == "decision" else f"vlm_lora_s{SEED}"
+    data, out = ROOT, Path("/kaggle/working") / name
+    old = sorted(Path("/kaggle/input").rglob(f"{name}/ckpt.pt"))
     if old and not out.exists():
         assert len(old) == 1, old
         shutil.copytree(old[0].parent, out)
         print(f"resuming from {old[0].parent}", flush=True)
     (out / "PAUSED").unlink(missing_ok=True)  # one copied from the earlier run would hide a failure
     flags = f"--epochs {EPOCHS} --max-train-scenes {SCENES} --max-minutes 540 --check-reload"
+    if LOSS == "decision":
+        flags += " --loss decision"
 
 rc = sh(f"{launch} vlm-finetune --root {data} --out {out} --seed {SEED} --accum {ACCUM} {flags}", check=False)
 paused = (out / "PAUSED").exists()  # torchrun does not pass exit code 3 on

@@ -120,6 +120,41 @@ def test_vlm_score_without_adapter_is_unchanged():
     assert len(vlm.REVISION) == 40
 
 
+def weighted_tokens(tok, text):
+    """The decision tokens of `text`, decoded."""
+    ids, w = tok.encode(text, add_special_tokens=False), V.decision_weights(tok, text)
+    assert len(w) == len(ids) + 1 and w[-1] < 1  # end-of-turn is never a decision
+    assert [x for x in w if x != 1] == pytest.approx([V.REST_WEIGHT / w.count(w[-1])] * w.count(w[-1]))
+    return [tok.decode([i]) for i, x in zip(ids, w) if x == 1]
+
+
+def test_decision_tokens():
+    tok = cached_processor().tokenizer
+    idx = vlm.sample_indices(64)
+    for cls, yesno, value in ((0, "no", "false"), (2, "yes", "true")):
+        assert "".join(weighted_tokens(tok, V.yesno_target(cls))) == yesno
+        onset, offset = (9, 30) if cls else (float("nan"), float("nan"))
+        got = weighted_tokens(tok, V.json_target(cls, onset, offset, 64, idx))
+        assert len(got) == 2 and value in got[0] and str(cls) in got[1], got
+        assert not any(c in "".join(got) for c in "_violationframe" if c not in value), got
+    with pytest.raises(ValueError):
+        V.decision_weights(tok, '{"class":1}')
+
+
+def test_answer_loss_mean_and_decision():
+    import torch
+    from types import SimpleNamespace
+    ids, logits = [1, 2, 3], torch.randn(1, 4, 5, generator=torch.Generator().manual_seed(0))
+    model = lambda **kw: SimpleNamespace(logits=logits)
+    inputs = {"input_ids": torch.tensor([[0, 4]])}
+    ce = [float(torch.logsumexp(logits[0, k], 0) - logits[0, k, i]) for k, i in enumerate(ids)]
+    mean = V.answer_loss(model, inputs, ids, "cpu")
+    assert torch.equal(mean, torch.nn.functional.cross_entropy(logits[0, :3], torch.tensor(ids)))
+    assert float(mean) == pytest.approx(sum(ce) / 3)
+    got = V.answer_loss(model, inputs, ids, "cpu", [1.0, 0.05, 0.05])
+    assert float(got) == pytest.approx(ce[0] + 0.1 * (ce[1] + ce[2]) / 2)
+
+
 # ---- tiny model, end to end --------------------------------------------------------------------------------------
 
 def cached_processor():
@@ -201,12 +236,21 @@ def test_tiny_model_overfits_resumes_and_reloads(tmp):
     adapter = lambda out: load_file(os.path.join(out, "best_adapter", "adapter_model.safetensors"))
     state = lambda out: torch.load(os.path.join(out, "ckpt.pt"), weights_only=False)
 
+    # --loss decision is part of the settings; the default adds nothing to them
+    dec = os.path.join(tmp, "dec")
+    assert V.finetune(data, dec, epochs=1, pause_after=1, loss_kind="decision", **kw) == V.PAUSED
+    assert state(dec)["settings"]["loss"] == "decision"
+    assert json.load(open(os.path.join(dec, "run.json")))["loss"] == "decision"
+    with pytest.raises(SystemExit, match="loss"):
+        V.finetune(data, dec, epochs=1, **kw)
+
     # overfit, then the saved adapter gives the same score after reloading
     full = os.path.join(tmp, "full")
     assert V.finetune(data, full, epochs=15, check_reload=True, **kw) == 0
     run = json.load(open(os.path.join(full, "run.json")))
     loss = [h["loss"] for h in run["history"]]
     print("loss by epoch", [round(x, 3) for x in loss])
+    assert "loss" not in run and "loss" not in state(full)["settings"]
     assert run["complete"] and run["adapter_max_change"] > 0 and run["reload_score_diff"] < 1e-5
     assert np.mean(loss[-3:]) < 0.5 * loss[0]
     m = json.load(open(os.path.join(full, "metrics.json")))
