@@ -45,6 +45,11 @@ Label only what a careful viewer can see at normal playback speed (rewatching is
 | 3 causality | an effect that starts before its cause (a target moves before it is hit, a domino falls before it is touched) | the effect starting a few frames late |
 
 If a clip shows several violations, label the first one and note the others in `notes`.
+
+A clip in which the event of its prompt does not happen (for example, the dominoes never fall, or an object is missing or
+stays still) is not a violation for that reason. Label a violation only if something visible breaks physics, as in the table.
+Judge the clip by what it shows, not by what the prompt may have asked for (decided 29 December 2026).
+
 Rendering artefacts (texture flicker, morphing shapes, objects appearing from nowhere) go into
 `artefact = 1` and are reported separately; they are not one of the three classes.
 
