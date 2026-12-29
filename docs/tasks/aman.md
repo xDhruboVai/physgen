@@ -135,7 +135,7 @@ The new A8 adds a vision-language model (VLM, a multimodal LLM) as another model
 It is an extra baseline next to them, not a replacement (confirmed by the supervisor on 22 December 2026). Model choice, output format
 and zero-shot before fine-tuning are assumed until confirmed (see `docs/tasks/README.md`).
 
-**A8a. Zero-shot — DONE (23 December 2026).** Result: `results/a8a_vlm_zero_shot_summary.md`; Qwen3-VL-2B-Instruct, 16 frames, prompt v1 (v2 tried on synthetic val, same AUROC). Physion-Eval AUROC 0.655, synthetic test_id subset 0.545, real WISA false alarms 0 of 295; the model's own flag almost never fires. Folders `results/vlm0_v1_*`, `results/vlm_tune_val_v{1,2}`. A8b not started.
+**A8a. Zero-shot — DONE (23 December 2026).** Result: `results/a8a_vlm_zero_shot_summary.md`; Qwen3-VL-2B-Instruct, 16 frames, prompt v1 (v2 tried on synthetic val, same AUROC). Physion-Eval AUROC 0.655, synthetic test_id subset 0.545, real WISA false alarms 0 of 295; the model's own flag almost never fires. Folders `results/vlm0_v1_*`, `results/vlm_tune_val_v{1,2}`.
 
 **A8a (task text).** Choose a small open VLM that fits the compute (Kaggle T4 x2, your RTX 5060; for example Qwen2.5-VL 3B or 7B).
 Give it the clip frames and ask for JSON `{violation, class, onset_frame, offset_frame}`. Evaluate on a fixed subset of the
@@ -144,7 +144,7 @@ synthetic test splits (write the subset down), the 295 held-out WISA real clips 
 
 **A8b. Fine-tune with LoRA** on the same 2,000 M2 training scenes as the other runs. Model selection on synthetic val only.
 
-**A8b commands (status: code ready, not run; no result exists yet).** `baseline/vlm_finetune.py`: LoRA (rank 8, alpha 16) on the
+**A8b commands (status: seed 0 run, 29 December 2026: `results/a8b_vlm_lora_summary.md`).** `baseline/vlm_finetune.py`: LoRA (rank 8, alpha 16) on the
 language model's attention and MLP layers, vision tower frozen; the same 2,000 train scenes, one clip per scene and epoch; best
 adapter by AUROC on 100 synthetic val clips, then 100 clips of each synthetic test split (test_id: the A8a subset). It needs
 `pip install transformers==5.27.1 peft==0.22.0` (peft is not in `requirements.txt`).

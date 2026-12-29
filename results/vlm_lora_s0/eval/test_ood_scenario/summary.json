@@ -1,0 +1,35 @@
+{
+ "videos": 75,
+ "failed": [],
+ "flagged": 0.7333333333333333,
+ "unreadable_replies": 0,
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "n_frames": 16,
+ "peak_gpu_gb": 4.8,
+ "adapter": "vlm_lora_s0/best_adapter",
+ "adapter_sha256": "0a053a7c22086e5faa70093a144993290a310aaf1c9e98701d7d52a3496c0b87",
+ "metrics": {
+  "all": {
+   "videos": 75,
+   "clean": 25,
+   "violating": 50,
+   "false_alarm_rate": 0.72,
+   "detection_rate": 0.74,
+   "class_accuracy": 0.1,
+   "auroc": 0.4684,
+   "mean_tiou": 0.12266234256436295
+  },
+  "by_source": {
+   "projectile_bin": {
+    "videos": 75,
+    "clean": 25,
+    "violating": 50,
+    "false_alarm_rate": 0.72,
+    "detection_rate": 0.74,
+    "class_accuracy": 0.1,
+    "auroc": 0.4684,
+    "mean_tiou": 0.12266234256436295
+   }
+  }
+ }
+}

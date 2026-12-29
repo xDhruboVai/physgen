@@ -57,6 +57,12 @@ Sound is removed as well, because not every generator makes sound.
 
 Check the file with `python tools/check_prompts.py` (prints OK or the problems); it also checks that every prompt contains "static camera" and "shadow". The list was reviewed under D1 by an independent Claude Opus agent on 21 December 2026.
 
+## Generator 1 clips (G4)
+
+`metadata_ltx.csv`: the `metadata.csv` of the 100 LTX-Video clips (`2b-0.9.6-distilled`), one per prompt id 1-100, with version,
+date, seed (2000 + prompt id), settings and licence; copy it next to the videos under that name. The videos (`ltx_001.mp4` to
+`ltx_100.mp4`) stay out of git.
+
 ## Real clips (D3)
 
 The 100 real clips come from Physics-IQ (Google DeepMind, 2025; Motamed et al., *Do generative video models understand physical
