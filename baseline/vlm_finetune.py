@@ -8,8 +8,10 @@ Same frames, frame labels, prompts (v1) and scoring code as A8a; the only differ
 Training data: the first --max-train-scenes train scenes (those of the other runs), one clip per scene and epoch
 (half violation-free, half violating, classes 1-3 balanced), each with one of the two questions. LoRA on the
 language model's attention and MLP layers; the vision tower is frozen. The loss is on the answer tokens and the
-end-of-turn token only. After each epoch a fixed synthetic val subset is scored; the adapter with the best val AUROC
-is kept and scored on a fixed subset of every synthetic test split. Real and AI-generated clips are never read.
+end-of-turn token only: their mean cross-entropy (--loss mean, the default), or with --loss decision the sum over the
+decision tokens (yes/no; in the JSON answer the values of "violation" and "class") plus 0.1 times the mean of the rest.
+After each epoch a fixed synthetic val subset is scored; the adapter with the best val AUROC is kept and scored on a
+fixed subset of every synthetic test split. Real and AI-generated clips are never read.
 
 --max-minutes pauses cleanly (exit code 3, and a file out/PAUSED, because torchrun does not pass the code on);
 the same command resumes from out/ckpt.pt, in the middle of an epoch if necessary.
@@ -19,6 +21,7 @@ import json
 import math
 import os
 import platform
+import re
 import sys
 import time
 from datetime import timedelta
@@ -38,6 +41,7 @@ PAUSED = 3  # as baseline.finetune
 TARGETS = r".*language_model\.layers\.\d+\.(self_attn\.(q|k|v|o)_proj|mlp\.(gate|up|down)_proj)"
 TEST_SPLITS = ("test_id", "test_ood_objects", "test_ood_env", "test_ood_scenario", "test_ood_subtype", "test_renderer")
 SUBSET_COLUMNS = ["clip_id", "class", "scenario", "shard"]
+REST_WEIGHT = 0.1  # --loss decision: weight of the mean cross-entropy of the other answer tokens
 
 
 # ---- targets -----------------------------------------------------------------------------------------------------
@@ -64,6 +68,34 @@ def json_target(cls, onset, offset, num_frames, idx):
 
 def yesno_target(cls):
     return "yes" if int(cls) > 0 else "no"  # the lower-case tokens VLM.yes_no_score reads first
+
+
+def target_text(row, num_frames, idx):
+    """The answer to the row's question."""
+    if row["question"] == "yesno":
+        return yesno_target(row["class"])
+    return json_target(row["class"], row["onset_frame"], row["offset_frame"], num_frames, idx)
+
+
+def decision_weights(tok, text):
+    """--loss decision: one weight per answer token and one for end-of-turn. 1 for a token that overlaps a decision
+    value (the whole of "yes"/"no"; the values of "violation" and "class" in the JSON answer), REST_WEIGHT shared
+    equally among the others."""
+    if text in ("yes", "no"):
+        spans = [(0, len(text))]
+    else:
+        found = [re.search(p, text) for p in (r'"violation":(true|false)', r'"class":(\d+)')]
+        spans = [m.span(1) for m in found if m]
+        if len(spans) != len(found):
+            raise ValueError(f"no decision value in the answer {text!r}")
+    enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
+    if list(enc["input_ids"]) != tok.encode(text, add_special_tokens=False):
+        raise ValueError(f"token offsets do not belong to the trained ids of {text!r}")
+    hit = [any(a < end and start < b for start, end in spans) for a, b in enc["offset_mapping"]] + [False]
+    if not any(hit):
+        raise ValueError(f"no decision token in the answer {text!r}")
+    rest = REST_WEIGHT / (len(hit) - sum(hit))
+    return [1.0 if h else rest for h in hit]
 
 
 # ---- which clip, which question, in which order ------------------------------------------------------------------
@@ -156,15 +188,15 @@ def example(proc, frames, row, idx):
     question = vlm.PROMPTS["v1"][0 if row["question"] == "yesno" else 1]
     inputs = proc.apply_chat_template(vlm.build_messages(frames, idx, question), add_generation_prompt=True,
                                       tokenize=True, return_dict=True, return_tensors="pt")
-    text = (yesno_target(row["class"]) if row["question"] == "yesno" else
-            json_target(row["class"], row["onset_frame"], row["offset_frame"], len(frames), idx))
+    text = target_text(row, len(frames), idx)
     tok = proc.tokenizer
     ids = tok.encode(text, add_special_tokens=False) + [tok.convert_tokens_to_ids("<|im_end|>")]
     return inputs, ids
 
 
-def answer_loss(model, inputs, ids, device):
-    """Mean cross-entropy of the answer tokens (and end-of-turn) after the prompt."""
+def answer_loss(model, inputs, ids, device, weights=None):
+    """Cross-entropy of the answer tokens (and end-of-turn) after the prompt: their mean, or with `weights` (one per
+    id) the weighted sum."""
     import torch
     n, L = len(ids), inputs["input_ids"].shape[1]
     target = torch.tensor([ids])
@@ -175,11 +207,14 @@ def answer_loss(model, inputs, ids, device):
             v = torch.cat([v, tail], 1)
         batch[k] = v.to(device)
     logits = model(**batch, logits_to_keep=n + 1, use_cache=False).logits[0, -(n + 1):-1].float()
-    return torch.nn.functional.cross_entropy(logits, target[0].to(device))
+    if weights is None:
+        return torch.nn.functional.cross_entropy(logits, target[0].to(device))
+    ce = torch.nn.functional.cross_entropy(logits, target[0].to(device), reduction="none")
+    return (ce * ce.new_tensor(weights)).sum()
 
 
-def stream_examples(proc, root, items):
-    """items: plan rows in training order -> (inputs, answer ids) per row."""
+def stream_examples(proc, root, items, loss_kind="mean"):
+    """items: plan rows in training order -> (inputs, answer ids, token weights or None for the mean) per row."""
     cache, shard = {}, None
     for j, (_, row) in enumerate(items.iterrows()):
         if row["shard"] != shard:
@@ -187,7 +222,10 @@ def stream_examples(proc, root, items):
             rest = items.iloc[j:]
             cache = {r.name: s for r, s in iter_clips(root, rest[rest["shard"] == shard])}
         frames = writer.decode(cache.pop(row["clip_id"]))
-        yield example(proc, frames, row, vlm.sample_indices(len(frames)))
+        idx = vlm.sample_indices(len(frames))
+        weights = (decision_weights(proc.tokenizer, target_text(row, len(frames), idx))
+                   if loss_kind == "decision" else None)
+        yield (*example(proc, frames, row, idx), weights)
 
 
 # ---- scoring -----------------------------------------------------------------------------------------------------
@@ -214,7 +252,8 @@ def _csv(frame, path):
 
 def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=None, model_id=vlm.MODEL, rank=8,
              alpha=16, lr=1e-4, accum=8, warmup=50, per_class=25, test_reference=None, check_reload=False,
-             device=None, ckpt_every=50, pause_after=None):
+             device=None, ckpt_every=50, pause_after=None, loss_kind="mean"):
+    assert loss_kind in ("mean", "decision"), loss_kind
     import torch
     import torch.distributed as dist
     from peft import __version__ as peft_version, set_peft_model_state_dict
@@ -271,6 +310,8 @@ def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=Non
                     epochs=epochs, max_train_scenes=max_train_scenes, train_scenes=int(n_scenes), lora=rank,
                     lora_alpha=alpha, lr=lr, weight_decay=0.01, warmup=warmup, accum=accum, per_class=per_class,
                     amp_dtype=str(dtype))
+    if loss_kind != "mean":  # not stored for the mean, so that earlier checkpoints still resume
+        settings["loss"] = loss_kind
     if os.path.basename(str(model_id)) != str(model_id) and os.path.isdir(model_id):
         settings["model"] = os.path.basename(os.path.normpath(model_id))  # no local paths in a public repository
     state = dict(epoch=0, step=0, global_step=0, loss_sum=0.0, loss_n=0, history=[], best_score=-1.0, best_epoch=-1,
@@ -279,7 +320,8 @@ def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=Non
     if os.path.exists(ck_path):
         ck = torch.load(ck_path, map_location="cpu", weights_only=False)
         if ck["settings"] != settings:
-            diff = {k: (ck["settings"].get(k), v) for k, v in settings.items() if ck["settings"].get(k) != v}
+            diff = {k: (ck["settings"].get(k), settings.get(k)) for k in {**ck["settings"], **settings}
+                    if ck["settings"].get(k) != settings.get(k)}
             raise SystemExit(f"{ck_path} was made with other settings (saved, now): {diff}")
         with torch.no_grad():
             for n, p in params.items():
@@ -354,7 +396,7 @@ def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=Non
         batches = [plan.iloc[s * accum:(s + 1) * accum] for s in range(steps_per_epoch)]
         rest = batches[state["step"]:]
         mine = pd.concat([b.iloc[me::world] for b in rest]) if rest else plan.iloc[:0]
-        stream = features._prefetch(stream_examples(proc, root, mine), 2) if len(mine) else iter(())
+        stream = features._prefetch(stream_examples(proc, root, mine, loss_kind), 2) if len(mine) else iter(())
         model.train()
         t = time.time()
         first = True
@@ -366,8 +408,8 @@ def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=Non
                 p.grad = torch.zeros_like(p)
             stats = torch.zeros(2, device=device)  # sum of losses, clips
             for _ in range(len(batch.iloc[me::world])):
-                inputs, ids = next(stream)
-                loss = answer_loss(model, inputs, ids, device)
+                inputs, ids, weights = next(stream)
+                loss = answer_loss(model, inputs, ids, device, weights)
                 scaler.scale(loss / len(batch)).backward()
                 stats += torch.stack([loss.detach(), loss.new_tensor(1.0)])
             if world > 1:  # sum of the clips' gradients, as if one GPU had seen the whole batch
@@ -478,4 +520,5 @@ def finetune(root, out, seed=0, epochs=3, max_train_scenes=2000, max_minutes=Non
 
 def main(a):
     sys.exit(finetune(a.root, a.out, a.seed, a.epochs, a.max_train_scenes, a.max_minutes, a.model, a.rank, a.alpha,
-                      a.lr, a.accum, a.warmup, a.per_class, a.test_reference, a.check_reload))
+                      a.lr, a.accum, a.warmup, a.per_class, a.test_reference, a.check_reload,
+                      loss_kind=a.loss))
